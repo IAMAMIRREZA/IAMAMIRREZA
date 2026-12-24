@@ -146,6 +146,15 @@ html, body { height: 100%; }
   }
   .composer { flex-shrink: 0; }
 
+  /* iOS may leave the layout viewport unchanged when the keyboard appears.
+     Fit the whole chat to the visual viewport, not just the input itself. */
+  body.kb-open .chat-pane {
+    top: var(--visual-top, 0px);
+    bottom: auto;
+    height: var(--visual-height, 100dvh) !important;
+  }
+  body.kb-open .chat-ui { height: 100% !important; }
+
   :root { --epanel-h: 46vh; }
   .emoji-panel, .sticker-panel, .gif-panel, #emoji-panel {
     position: fixed;
