@@ -1,18 +1,21 @@
-# Messenger 14.1.1 — source release
+# Messenger 14.1.2 — source release
 
-This GitHub-oriented source package includes the Node.js server, web/PWA client, native Android project, Capacitor project, and optional Cloudflare Worker source.
+This release contains the Node.js server, web/PWA client, and Android and Capacitor source projects. It builds on 14.1.1 with web interface and reliability improvements.
 
-## Fresh-install changes
+## What changed
 
-- Excludes the prior installation's database, uploaded files, account configuration and bundled Node.js executables.
-- Supplies a sanitized Cloudflare configuration template, runtime-data ignore rules, a persistent Docker volume and an English setup guide.
-- Retains the existing repository-root `index.html`; the messaging client is under `public/`.
-- Updates one older timed-media regression assertion to match the current hard-removal behavior also covered by the newer regression suite.
+- Improved profile transitions, dialog motion, profile layout, and the readability of the default chat background.
+- Preserved the Liquid Glass folder selection indicator during list updates so it moves immediately when changing folders.
+- Avoided saving or marking a message as edited when its text has not changed.
+- Adjusted mobile chat layout to fit the visual viewport when the on-screen keyboard opens.
+- Updated web build metadata to 14104 and application version metadata to 14.1.2.
+
+## Android download: older version
+
+`messenger-android-14.0.91-legacy.apk` is the pre-existing Android APK from the supplied source archive. Its package metadata identifies version 14.0.91 (version code 14091); it is **not** built from this 14.1.2 source and does not include the new web UI fixes. No 14.1.2 Android APK was built or tested for this release. Installing over another build depends on signing-key compatibility.
 
 ## Verification and limitations
 
-- The server and browser JavaScript passed the included syntax check.
-- A fresh Node.js runtime was started with an isolated temporary data directory; `/api/health` and the web entry point responded successfully.
-- Selected Node server regression checks were run using synthetic data. See the repository README for commands and scope.
-- Docker, Cloudflare deployment, Android and iOS builds were not validated. The archive does not contain a signed APK or the original signing key. The bundled updater references an APK which is not included.
-- This release is not a security audit. Confirm licensing and rights to all bundled third-party assets before redistribution.
+- JavaScript syntax checks and selected browser tests ran against an isolated local data directory using synthetic accounts. Tests covered folder selection, unchanged and changed message edits, profile menu motion, and mobile viewport simulation. An actual iPhone keyboard was not tested.
+- Android/iOS builds and Docker or Cloudflare deployment were not validated. The source archive excludes the previous installation's database, uploaded files, signing keys, and bundled Node.js executables.
+- This is not a security audit. Confirm licensing and rights to bundled third-party assets before redistribution.
