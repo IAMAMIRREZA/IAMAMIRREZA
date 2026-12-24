@@ -1384,3 +1384,32 @@ html.webk .wk-ep-cat-g .ep-item { width: 100%; height: auto; aspect-ratio: 1; mi
     opacity: 1; transform: none;
   }
 }
+
+/* Profile readability: quiet default wallpaper, larger action targets and
+   a consistent information card on both narrow and wide layouts. */
+html.webk body:not(.light) { --wk-pat-op: .22; }
+html.webk .info-profile:not(.wk-exp) { padding: 16px 20px 20px; gap: 6px; }
+html.webk .info-profile:not(.wk-exp) > .avatar,
+html.webk .info-profile:not(.wk-exp) .info-avatar-wrap > .avatar {
+  width: 104px !important; height: 104px !important; font-size: 40px; margin-bottom: 8px;
+}
+html.webk .info-profile > .name { font-size: 21px; letter-spacing: -.01em; }
+html.webk .wk-tiles { gap: 8px; padding: 0 16px 18px; }
+html.webk .wk-tile { height: 68px; gap: 6px; font-size: 14px; }
+html.webk .wk-tile:focus-visible, html.webk .info-head .icon-btn:focus-visible {
+  outline: 2px solid var(--wk-primary); outline-offset: 2px;
+}
+@media (min-width: 821px) {
+  html.webk #info-body > .info-row, html.webk #info-body > .member-row {
+    margin: 0 12px; border-radius: 0;
+    background: color-mix(in srgb, var(--wk-text) 4%, var(--wk-surface));
+  }
+  html.webk #info-body > .info-row:not(.info-row + .info-row),
+  html.webk #info-body > .member-row:not(.member-row + .member-row) {
+    border-start-start-radius: 14px; border-start-end-radius: 14px; padding-top: 12px;
+  }
+  html.webk #info-body > .info-row:not(:has(+ .info-row)),
+  html.webk #info-body > .member-row:not(:has(+ .member-row)) {
+    border-end-start-radius: 14px; border-end-end-radius: 14px; padding-bottom: 12px; margin-bottom: 12px;
+  }
+}
