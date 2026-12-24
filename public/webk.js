@@ -434,24 +434,63 @@
     } catch (e) {}
   })
 
-  /* right column (profile) */
-  function infoFloats (p) {
-    var pos = W.getComputedStyle(p).position
-    return pos === 'fixed' || pos === 'absolute'
+  /* Profile: the same anchored, reversible surface motion as menus.
+     The app still owns visibility and focus; only a non-interactive snapshot
+     is used for closing so a quick reopen never delays navigation. */
+  function rememberInfoBox (p) {
+    var r = p.getBoundingClientRect()
+    if (r.width && r.height) p.__wkInfoBox = { left:r.left, top:r.top, width:r.width, height:r.height }
   }
   function infoIn (p) {
     if (!canAnim(p)) return
+    if (p.__wkInfoGhost && p.__wkInfoGhost.parentNode) p.__wkInfoGhost.remove()
+    p.__wkInfoGhost = null
+    rememberInfoBox(p)
+    var r = p.getBoundingClientRect()
+    p.__wkInfoOrigin = originFor(r)
+    p.style.transformOrigin = p.__wkInfoOrigin
     var d = pageShift()
-    if (infoFloats(p)) anim(p, [{ transform: 'translate3d(' + (d * (narrow() ? 100 : 104)) + '%,0,0)' }, { transform: 'none' }], { duration: 300, easing: DECEL })
-    else anim(p, [{ transform: 'translate3d(' + (d * 36) + 'px,0,0)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: DECEL })
+    anim(p, [
+      { transform:'translate3d(' + (d * 18) + 'px,0,0) scale(.96)', opacity:0 },
+      { transform:'translate3d(0,0,0) scale(1)', opacity:1 }
+    ], { duration:280, easing:'cubic-bezier(.16,1,.3,1)' })
   }
   function infoOut (p) {
-    if (!canAnim(p)) return
-    if (!infoFloats(p)) return
-    var g = ghost(p)
+    if (!canAnim(p) || !p.__wkInfoBox) return
+    var r = p.__wkInfoBox, g = ghost(p)
     if (!g) return
+    p.__wkInfoGhost = g
+    /* A fixed, measured ghost never takes up a second flex column. */
+    g.removeAttribute('id')
+    g.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id') })
+    g.style.cssText += ';position:fixed!important;inset:auto!important;margin:0!important;left:' + r.left + 'px!important;top:' + r.top + 'px!important;width:' + r.width + 'px!important;max-width:none!important;height:' + r.height + 'px!important;z-index:95!important;transform-origin:' + (p.__wkInfoOrigin || 'center center') + ';pointer-events:none!important'
     var d = pageShift()
-    drop(anim(g, [{ transform: 'none' }, { transform: 'translate3d(' + (d * 104) + '%,0,0)' }], { duration: 250, easing: EASE, fill: 'forwards' }), g, 250)
+    drop(anim(g, [
+      { transform:'translate3d(0,0,0) scale(1)', opacity:1 },
+      { transform:'translate3d(' + (d * 12) + 'px,0,0) scale(.96)', opacity:0 }
+    ], { duration:180, easing:EASE, fill:'forwards' }), g, 180)
+  }
+
+  /* Secondary profile / group dialogs are made dynamically by other modules.
+     Mark only those known surfaces, leaving their close handlers untouched. */
+  function wireSecondaryDialogs () {
+    if (!D.body || !W.MutationObserver) return
+    function prepare (back) {
+      if (!isOn() || reduced() || !back.classList || !back.matches('.sec-back, .gm-back')) return
+      var card = back.querySelector('.sec-modal, .gm-card')
+      if (!card) return
+      var r = card.getBoundingClientRect()
+      card.style.transformOrigin = r.width && r.height ? originFor(r) : 'center center'
+      back.classList.add('wk-motion-dialog')
+    }
+    new MutationObserver(function (changes) {
+      changes.forEach(function (change) {
+        for (var i = 0; i < change.addedNodes.length; i++) {
+          var n = change.addedNodes[i]
+          if (n.nodeType === 1) prepare(n)
+        }
+      })
+    }).observe(D.body, { childList:true })
   }
 
   /* emoji / sticker panel */
@@ -1928,6 +1967,7 @@
     wrapRenderMsg()
     wrapBuildInfo()
     wirePanels()
+    wireSecondaryDialogs()
     observeChat()
     msgsWatch()
     infoWatch()
@@ -1939,7 +1979,7 @@
     var rq = 0
     W.addEventListener('resize', function () {
       if (rq) return
-      rq = (W.requestAnimationFrame || setTimeout)(function () { rq = 0; syncNarrow(); sideVar(); measureSoon() })
+      rq = (W.requestAnimationFrame || setTimeout)(function () { rq = 0; syncNarrow(); sideVar(); measureSoon(); var p = $('info-pane'); if (p && !p.classList.contains('hidden')) rememberInfoBox(p) })
     })
     W.addEventListener('webk-changed', onStyleChanged)
     if (W.ResizeObserver) {
