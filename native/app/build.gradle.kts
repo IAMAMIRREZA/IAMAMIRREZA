@@ -20,8 +20,8 @@ android {
         applicationId = "ir.local.messenger"
         minSdk = 21
         targetSdk = 34
-        versionCode = 14101
-        versionName = "14.1.1"
+        versionCode = 14102
+        versionName = "14.1.2"
         resourceConfigurations += listOf("fa", "en")
     }
 
