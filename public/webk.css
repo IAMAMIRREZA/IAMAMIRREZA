@@ -1367,3 +1367,20 @@ html.webk .wk-ep-cat-t {
 }
 html.webk .wk-ep-cat-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 2px; }
 html.webk .wk-ep-cat-g .ep-item { width: 100%; height: auto; aspect-ratio: 1; min-height: 0; }
+
+
+/* Anchored open/close motion for profile, settings and group dialogs.
+   Their existing .on state and synchronous handlers remain authoritative. */
+@media (prefers-reduced-motion: no-preference) {
+  html.webk:not(.lite-mode) body:not(.no-anim):not(.power-saving) .wk-motion-dialog {
+    opacity: 0; transition: opacity 180ms ease;
+  }
+  html.webk:not(.lite-mode) body:not(.no-anim):not(.power-saving) .wk-motion-dialog.on { opacity: 1; }
+  html.webk:not(.lite-mode) body:not(.no-anim):not(.power-saving) .wk-motion-dialog :is(.sec-modal,.gm-card) {
+    animation: none; opacity: .55; transform: translate3d(0,12px,0) scale(.92);
+    transition: transform 180ms cubic-bezier(.2,.8,.2,1), opacity 180ms ease;
+  }
+  html.webk:not(.lite-mode) body:not(.no-anim):not(.power-saving) .wk-motion-dialog.on :is(.sec-modal,.gm-card) {
+    opacity: 1; transform: none;
+  }
+}
