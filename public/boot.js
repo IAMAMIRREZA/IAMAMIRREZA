@@ -47,7 +47,7 @@
   for (var i = 0; i < list.length; i++) {
     var s = D.createElement('script')
     var buildMeta = D.querySelector('meta[name="app-build"]')
-    s.src = list[i] + '?v=' + encodeURIComponent(buildMeta ? buildMeta.content : '14102')
+    s.src = list[i] + '?v=' + encodeURIComponent(buildMeta ? buildMeta.content : '14103')
     s.async = false /* keeps the original execution order */
     D.head.appendChild(s)
   }
