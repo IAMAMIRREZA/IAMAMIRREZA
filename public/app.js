@@ -1154,6 +1154,9 @@ function renderFolders () {
      actually changed get touched. */
   const chips = new Map()
   for (const el of [...bar.children]) {
+    // Decorative selection layers are owned by the motion runtime, not folders.
+    // Keeping the glass drop attached lets it animate immediately on selection.
+    if (el.classList.contains('lq-drop') || el.classList.contains('tab-morph-indicator')) continue
     const k = el.dataset ? el.dataset.fid : null
     if (k && !chips.has(k)) chips.set(k, el)
     else el.remove()
@@ -5481,10 +5484,13 @@ async function send () {
   if (S.editSeq) {
     if (!text) return
     const seq = S.editSeq
+    const original = (S.msgs.get(S.active) || []).find(x => x.seq === seq)
+    const unchanged = original && !original.deleted && String(original.text || '').trim() === text
     hideReplyBar()
     $('input').value = DRAFTS[S.active] || ''
     autoGrow(); updateSendBtn()
     try { $('input').focus() } catch (_) {}
+    if (unchanged) return
     try {
       await api('edit', { chatId: S.active, seq, text })
       const mm = (S.msgs.get(S.active) || []).find(x => x.seq === seq)
