@@ -20,6 +20,8 @@
     function onResize () {
       var gap = Math.max(0, W.innerHeight - vv.height - vv.offsetTop)
       D.documentElement.style.setProperty('--kb', gap + 'px')
+      D.documentElement.style.setProperty('--visual-height', vv.height + 'px')
+      D.documentElement.style.setProperty('--visual-top', vv.offsetTop + 'px')
       var open = gap > 120
       D.body.classList.toggle('kb-open', open)
       if (open && vv.height < lastH) scrollToBottom(false)
