@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layoutDirection="locale"
+    android:background="@drawable/sheet_bg"
+    android:paddingTop="14dp"
+    android:paddingBottom="10dp">
+
+    <View
+        android:layout_width="38dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/grabber" />
+
+    <LinearLayout
+        android:id="@+id/new_group_row"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="?android:attr/selectableItemBackground"
+        android:paddingHorizontal="18dp">
+
+            <ImageView
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/file_circle"
+            android:padding="8dp"
+            android:tint="@color/white"
+            android:src="@drawable/ic_group"
+            android:contentDescription="@string/new_group" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:text="@string/new_group"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/new_channel_row"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="?android:attr/selectableItemBackground"
+        android:paddingHorizontal="18dp">
+
+            <ImageView
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/file_circle"
+            android:padding="8dp"
+            android:tint="@color/white"
+            android:src="@drawable/ic_channel"
+            android:contentDescription="@string/new_channel" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:text="@string/new_channel"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/new_contact_row"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="?android:attr/selectableItemBackground"
+        android:paddingHorizontal="18dp">
+
+            <ImageView
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/file_circle"
+            android:padding="8dp"
+            android:tint="@color/white"
+            android:src="@drawable/ic_person_add"
+            android:contentDescription="@string/new_contact" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:text="@string/new_contact"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+    <TextView android:tag="accent"
+        android:id="@+id/new_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center"
+        android:text="@string/cancel"
+        android:textColor="@color/accent"
+        android:textSize="15.5sp"
+        android:background="?android:attr/selectableItemBackground" />
+
+</LinearLayout>

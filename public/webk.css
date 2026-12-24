@@ -1,0 +1,1369 @@
+/* =====================================================================
+   webk.css — v14.0.88
+   «طراحی تلگرام وب»: ستون‌های چسبیده با خط جداکننده روی کاغذدیواری نقش‌دار، منوهای
+   شیشه‌ای، حباب‌های گروه‌بندی‌شده با دُم، نوار نوشتن شناور و …
+
+   زبان طراحی (اندازه‌ها، رنگ‌ها، زمان‌بندی‌ها) از Telegram WebK (tweb)
+   الهام گرفته شده، اما همهٔ قاعده‌ها از نو نوشته شده‌اند و هیچ بخشی از
+   کد tweb (GPL-3.0) کپی نشده است.
+
+   همه‌چیز زیر html.webk است؛ با طرح «کلاسیک» یا «شیشه‌ای» این فایل
+   هیچ اثری ندارد. آخرین فایل CSS است تا بر لایه‌های قبلی غلبه کند.
+   ===================================================================== */
+
+/* ---------- tokens ---------- */
+html.webk body {
+  --wk-ease: cubic-bezier(.4, 0, .2, 1);
+  --wk-decel: cubic-bezier(.2, .8, .2, 1);
+  --wk-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --wk-r-col: 24px;
+  --wk-r-md: 16px;
+  --wk-r-sm: 12px;
+  --wk-gap: 16px;
+  --wk-cw: 760px;
+  --wk-primary: var(--accent);
+  --wk-surface: var(--panel);
+  --wk-bg: var(--bg);
+  --wk-text: var(--text);
+  --wk-sub: var(--sub);
+  --wk-danger: var(--danger);
+  --wk-hover: rgba(255, 255, 255, .06);
+  --wk-hover-2: rgba(255, 255, 255, .09);
+  --wk-ripple: rgba(255, 255, 255, .08);
+  --wk-sep: rgba(255, 255, 255, .07);
+  --wk-line: #0f0f0f;
+  --wk-input-bg: #181818;
+  --wk-input-border: #2f2f2f;
+  --wk-menu-bg: rgba(33, 33, 33, .78);
+  --wk-menu-shadow: 0 4px 10px 1px rgba(0, 0, 0, .3);
+  --wk-col-shadow: 0 1px 2px rgba(0, 0, 0, .24), 0 4px 22px rgba(0, 0, 0, .2);
+  --wk-bar-shadow: 0 1px 5px -1px rgba(0, 0, 0, .3);
+  --wk-input-shadow: 0 1px 8px 1px rgba(0, 0, 0, .18);
+  --wk-badge-muted: #707579;
+  --wk-pill: color-mix(in srgb, var(--accent) 17%, transparent);
+  --wk-light-primary: color-mix(in srgb, var(--accent) 12%, transparent);
+  --wk-tile: rgba(255, 255, 255, .06);
+  --wk-out-text: #fff;
+  --wk-out-meta: rgba(255, 255, 255, .62);
+  --wk-in-meta: var(--sub);
+  --wk-g1: #fec496; --wk-g2: #dd6cb9; --wk-g3: #962fbf; --wk-g4: #4f5bd5;
+  --wk-wall-bg: #0f0f0f;
+  --wk-pat-op: .5;
+  background: var(--wk-bg);
+  color: var(--wk-text);
+}
+html.webk body.light {
+  --wk-hover: rgba(0, 0, 0, .04);
+  --wk-hover-2: rgba(0, 0, 0, .06);
+  --wk-ripple: rgba(0, 0, 0, .08);
+  --wk-sep: rgba(0, 0, 0, .08);
+  --wk-line: #dadce0;
+  --wk-input-bg: #fff;
+  --wk-input-border: #dfe1e5;
+  --wk-menu-bg: rgba(255, 255, 255, .86);
+  --wk-menu-shadow: 0 4px 10px 1px rgba(0, 0, 0, .12);
+  --wk-col-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 18px rgba(0, 0, 0, .07);
+  --wk-bar-shadow: 0 1px 5px -1px rgba(0, 0, 0, .21);
+  --wk-input-shadow: 0 1px 8px 1px rgba(0, 0, 0, .12);
+  --wk-badge-muted: #c4c9cc;
+  --wk-tile: rgba(0, 0, 0, .04);
+  --wk-out-text: #000;
+  --wk-out-meta: #4fae4e;
+  --wk-g1: #dbddbb; --wk-g2: #6ba587; --wk-g3: #d5d88d; --wk-g4: #88b884;
+  --wk-wall-bg: #c4d6b0;
+  --wk-pat-op: .14;
+}
+/* the WebK palette (a picked colour theme keeps its own colours) */
+html.webk body:not(.themed) {
+  --bg: #0f0f0f; --panel: #212121; --panel-2: #2c2c2c; --panel-3: #181818;
+  --text: #fff; --sub: #aaaaaa; --accent: #8774e1; --accent-2: #9f8ff0;
+  --bubble-in: #212121; --bubble-out: var(--accent);
+  --on-in: #fff; --on-out: #fff;
+  --border: #303030; --danger: #ff595a;
+}
+html.webk body.light:not(.themed) {
+  --bg: #f4f4f5; --panel: #fff; --panel-2: #f4f4f5; --panel-3: #fafafa;
+  --text: #000; --sub: #707579; --accent: #3390ec; --accent-2: #3390ec;
+  --bubble-in: #fff; --bubble-out: #eeffde;
+  --on-in: #000; --on-out: #000;
+  --border: #dfe1e5; --danger: #df3f40;
+}
+html.webk body[data-accent='teal']:not(.themed) { --accent: #00a884; --accent-2: #00a884 }
+html.webk body[data-accent='violet']:not(.themed) { --accent: #7d5bf0; --accent-2: #9a80f5 }
+html.webk body[data-accent='rose']:not(.themed) { --accent: #f0518b; --accent-2: #f0518b }
+html.webk body[data-accent='amber']:not(.themed) { --accent: #e0912b; --accent-2: #e0912b }
+html.webk body[data-accent='slate']:not(.themed) { --accent: #6b7f96; --accent-2: #8aa0b8 }
+html.webk body.themed { --wk-wall-bg: var(--bg) }
+
+html.webk, html.webk body { background: var(--wk-bg, #0f0f0f); }
+html.webk #boot-skel { background: #0f0f0f; }
+html.webk #boot-skel .bs-top { background: #212121; margin: 8px; border-radius: 22px; }
+html.webk #boot-skel .bs-dot, html.webk #boot-skel .bs-line, html.webk #boot-skel .bs-av { background: #2c2c2c; }
+@media (prefers-color-scheme: light) {
+  html.webk #boot-skel { background: #fff; }
+  html.webk #boot-skel .bs-top { background: #f4f4f5; }
+  html.webk #boot-skel .bs-dot, html.webk #boot-skel .bs-line, html.webk #boot-skel .bs-av { background: #e9e9eb; }
+}
+
+/* ---------- wallpaper ---------- */
+.wk-wall { display: none; }
+html.webk .wk-wall {
+  display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  pointer-events: none; background-color: var(--wk-wall-bg); contain: strict;
+}
+html.webk .wk-wall-pat {
+  position: absolute; inset: 0; opacity: var(--wk-pat-op);
+  -webkit-mask: url(webk-pattern.svg) 0 0 / 420px 420px repeat;
+  mask: url(webk-pattern.svg) 0 0 / 420px 420px repeat;
+}
+html.webk .wk-wall-grad {
+  position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  background:
+    radial-gradient(circle at 30% 30%, var(--wk-g1) 0, transparent 34%),
+    radial-gradient(circle at 70% 30%, var(--wk-g2) 0, transparent 34%),
+    radial-gradient(circle at 70% 70%, var(--wk-g3) 0, transparent 34%),
+    radial-gradient(circle at 30% 70%, var(--wk-g4) 0, transparent 34%),
+    linear-gradient(135deg, var(--wk-g1), var(--wk-g2) 35%, var(--wk-g3) 65%, var(--wk-g4));
+  transform: rotate(var(--wk-wall-rot, 0deg));
+  transition: transform .9s var(--wk-ease);
+  will-change: transform;
+}
+/* daylight: the gradient is the paper, the doodles are drawn on it */
+html.webk body.light .wk-wall-pat { opacity: 1; -webkit-mask: none; mask: none; }
+html.webk body.light .wk-wall-pat::after {
+  content: ''; position: absolute; inset: 0; background: #000; opacity: var(--wk-pat-op);
+  -webkit-mask: url(webk-pattern.svg) 0 0 / 420px 420px repeat;
+  mask: url(webk-pattern.svg) 0 0 / 420px 420px repeat;
+}
+/* a picked wallpaper replaces the default one */
+html.webk .wk-wall.custom > .wk-wall-pat { display: none; }
+html.webk body.themed .wk-wall:not(.custom) .wk-wall-grad { opacity: .55; }
+html.webk body.no-anim .wk-wall-grad, html.webk body.power-saving .wk-wall-grad { transition: none; }
+
+/* ---------- desktop: flush columns split by a hairline (as in WebK) ---------- */
+@media (min-width: 821px) {
+  html.webk body { --wk-gap: 0px; --wk-r-col: 0px; }
+  html.webk .main {
+    position: relative; padding: 0; gap: 0;
+    background: transparent !important; box-sizing: border-box;
+  }
+  html.webk #sidebar {
+    position: relative; z-index: 2; border: 0 !important; border-inline-end: 1px solid var(--wk-line) !important;
+    border-radius: 0; background: var(--wk-surface); box-shadow: none; overflow: hidden;
+  }
+  html.webk .chat-pane { background: transparent !important; background-image: none !important; z-index: 1; overflow: visible; }
+  html.webk #chat-pane-bg { display: none !important; }
+  html.webk .no-chat > span {
+    background: rgba(0, 0, 0, .28); color: #fff; padding: 6px 14px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  html.webk body.light .no-chat > span { background: rgba(0, 0, 0, .18); }
+  html.webk .info-pane {
+    position: relative; z-index: 2; border: 0 !important; border-inline-start: 1px solid var(--wk-line) !important;
+    border-radius: 0; background: var(--wk-surface); box-shadow: none; overflow: hidden;
+    width: 360px; max-width: 360px;
+  }
+  html.webk #pane-resizer { inset-inline-start: calc(var(--pane-w, 390px) - 4px); top: 0; bottom: 0; }
+  html.webk #pane-resizer::after { border-radius: 2px; }
+  /* settings sit exactly over the chat list column */
+  html.webk .settings {
+    top: 0; bottom: 0; inset-inline-start: 0;
+    width: var(--wk-side-w, 390px); border-radius: 0; overflow: hidden;
+    box-shadow: none; border-inline-end: 1px solid var(--wk-line); background: var(--wk-bg); animation: none;
+  }
+}
+/* mid-size desktop: the profile floats over the chat */
+@media (min-width: 821px) and (max-width: 1100px) {
+  html.webk .info-pane {
+    position: fixed; top: 0; bottom: 0; inset-inline-end: 0;
+    width: min(360px, 100vw); max-width: none; z-index: 40;
+    box-shadow: 0 0 40px rgba(0, 0, 0, .3);
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 820px) {
+  html.webk { --wk-gap: 8px; }
+  html.webk body { --wk-gap: 8px; --wk-r-col: 0px; }
+  html.webk .wk-wall { display: none; }
+  html.webk .main { background: var(--wk-surface); }
+  html.webk #sidebar { background: var(--wk-surface); border: 0 !important; }
+  html.webk .chat-pane { background: var(--wk-wall-bg) !important; background-image: none !important; }
+  html.webk #chat-pane-bg { display: block; overflow: hidden; }
+  html.webk #chat-pane-bg:not([style*="background-image"]) { background-color: var(--wk-wall-bg); }
+  html.webk #chat-pane-bg:not([style*="background-image"])::before {
+    content: ''; position: absolute; inset: 0; opacity: var(--wk-pat-op);
+    background:
+      radial-gradient(circle at 20% 15%, var(--wk-g1) 0, transparent 45%),
+      radial-gradient(circle at 85% 30%, var(--wk-g2) 0, transparent 45%),
+      radial-gradient(circle at 75% 85%, var(--wk-g3) 0, transparent 45%),
+      radial-gradient(circle at 15% 75%, var(--wk-g4) 0, transparent 45%),
+      linear-gradient(160deg, var(--wk-g1), var(--wk-g2) 35%, var(--wk-g3) 65%, var(--wk-g4));
+    -webkit-mask: url(webk-pattern.svg) 0 0 / 360px 360px repeat;
+    mask: url(webk-pattern.svg) 0 0 / 360px 360px repeat;
+  }
+  html.webk body.light #chat-pane-bg:not([style*="background-image"]) {
+    background-image: radial-gradient(circle at 20% 15%, var(--wk-g1) 0, transparent 45%),
+      radial-gradient(circle at 85% 30%, var(--wk-g2) 0, transparent 45%),
+      radial-gradient(circle at 75% 85%, var(--wk-g3) 0, transparent 45%),
+      radial-gradient(circle at 15% 75%, var(--wk-g4) 0, transparent 45%),
+      linear-gradient(160deg, var(--wk-g1), var(--wk-g2) 35%, var(--wk-g3) 65%, var(--wk-g4));
+  }
+  html.webk body.light #chat-pane-bg:not([style*="background-image"])::before { background: #000; opacity: .13; }
+  html.webk .info-pane { border: 0 !important; background: var(--wk-bg); }
+  html.webk .settings { background: var(--wk-bg); animation: none; }
+}
+/* phone navigation shade (webk.js) */
+.wk-shade { display: none; }
+html.webk.wk-nav .wk-shade {
+  display: block; position: fixed; inset: 0; z-index: 29; pointer-events: none;
+  background: rgba(0, 0, 0, .32); opacity: 0;
+}
+html.webk.wk-nav #sidebar { pointer-events: none; }
+html.webk.wk-nav #chat-pane { box-shadow: 0 0 24px rgba(0, 0, 0, .35); will-change: transform; }
+
+/* ---------- ripple ---------- */
+html.webk .wk-rip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 0; contain: strict; }
+html.webk .wk-rip-w { position: absolute; border-radius: 50%; background: var(--wk-ripple); pointer-events: none; will-change: transform, opacity; }
+html.webk .chat-item.active .wk-rip-w, html.webk .fab .wk-rip-w, html.webk .btn .wk-rip-w,
+html.webk .row-actions .primary .wk-rip-w { background: rgba(255, 255, 255, .2); }
+.wk-ghost { pointer-events: none !important; }
+html.webk .wk-page-ghost { position: absolute !important; inset-inline: 0; bottom: 0; top: var(--wk-sh-h, 56px); overflow: hidden !important; z-index: 2; background: inherit; }
+
+/* ---------- scrollbars ---------- */
+html.webk ::-webkit-scrollbar { width: 6px; height: 6px; }
+html.webk ::-webkit-scrollbar-track { background: transparent; }
+html.webk ::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+html.webk *:hover::-webkit-scrollbar-thumb { background: rgba(127, 127, 127, .35); }
+html.webk * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+html.webk *:hover { scrollbar-color: rgba(127, 127, 127, .35) transparent; }
+
+/* ---------- chat list column ---------- */
+html.webk .side-head {
+  background: transparent; padding: calc(8px + var(--sat, 0px)) 12px 6px; gap: 8px; min-height: calc(56px + var(--sat, 0px)); border: 0; box-shadow: none;
+}
+html.webk .side-head .icon-btn { color: var(--wk-sub); width: 40px; height: 40px; }
+html.webk .side-head .icon-btn:hover { background: var(--wk-hover); color: var(--wk-text); }
+html.webk #search {
+  height: 42px; padding-block: 0; border-radius: 22px; font-size: 15px;
+  background: var(--wk-input-bg); border: 2px solid var(--wk-input-border); color: var(--wk-text);
+  padding-inline: 44px 16px;
+  transition: border-color .2s var(--wk-ease), background .2s var(--wk-ease), box-shadow .2s var(--wk-ease);
+}
+html.webk #search::placeholder { color: var(--wk-sub); opacity: .9; }
+html.webk #search:hover { border-color: color-mix(in srgb, var(--wk-input-border) 50%, var(--wk-sub)); }
+html.webk #search:focus { border-color: var(--wk-primary); background: var(--wk-input-bg); }
+html.webk .search-wrap:focus-within .search-icon { color: var(--wk-primary); }
+html.webk .search-icon { inset-inline-start: 14px; transition: color .2s var(--wk-ease); }
+
+/* folder tabs → WebK pills, the selected pill slides (webk.js) */
+html.webk .fold-scroll { background: transparent; border: 0; box-shadow: none; }
+html.webk .folders {
+  background: transparent; border: 0 !important; gap: 2px; padding: 2px 8px 8px;
+  box-shadow: none; scroll-behavior: smooth;
+}
+html.webk .folder-tab {
+  position: relative; isolation: isolate; background: transparent !important; border: 0 !important;
+  color: var(--wk-sub); font-size: 15px; font-weight: 500; padding: 0 14px; height: 36px; border-radius: 18px;
+  gap: 6px; box-shadow: none !important;
+  transition: color .2s var(--wk-ease), background-color .2s var(--wk-ease), transform .16s var(--wk-ease);
+}
+html.webk .folder-tab:hover { background: var(--wk-hover) !important; color: var(--wk-text); }
+html.webk .folder-tab.active { color: var(--wk-primary) !important; background: transparent !important; }
+html.webk .folder-tab.active::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--wk-pill);
+  z-index: -1; transform-origin: 0 50%; pointer-events: none;
+}
+html.webk .folder-tab.active::after { content: none !important; }
+html.webk .folder-tab.wk-pill-go::before { animation: wkPill .3s var(--wk-ease); }
+@keyframes wkPill { from { transform: translateX(var(--wk-pill-x, 0)) scaleX(var(--wk-pill-s, 1)); } }
+html.webk .folder-tab .ft-ic { display: none; }
+html.webk .folder-tab .f-badge {
+  background: var(--wk-badge-muted); color: #fff; min-width: 20px; height: 20px; line-height: 20px;
+  border-radius: 10px; font-size: 12px; font-weight: 600; padding: 0 6px;
+}
+html.webk body.light .folder-tab .f-badge { color: #fff; }
+html.webk .folder-tab.active .f-badge { background: var(--wk-primary); color: #fff; }
+
+/* rows */
+html.webk .chat-list { padding: 0 8px 8px; }
+html.webk .chat-item {
+  gap: 12px; padding: 9px 10px; border-radius: var(--wk-r-sm); min-height: 72px;
+  transition: background-color .15s var(--wk-ease);
+}
+html.webk .chat-item:active { transform: none; }
+html.webk .chat-item:hover { background: var(--wk-hover); }
+html.webk .chat-item.active, html.webk .chat-item.active:hover { background: var(--wk-primary) !important; }
+html.webk .chat-item > .avatar { width: 54px; height: 54px; font-size: 21px; }
+html.webk .chat-item .ci-top .name { font-size: 16px; font-weight: 600; color: var(--wk-text); }
+html.webk .chat-item .ci-top .time { font-size: 12px; color: var(--wk-sub); }
+html.webk .chat-item .ci-last { margin-top: 4px; }
+html.webk .chat-item .ci-last .sub, html.webk .chat-item .ci-last .typing-hint { font-size: 15px; line-height: 1.35; }
+html.webk .chat-item .badge {
+  min-width: 22px; height: 22px; border-radius: 11px; font-size: 13px; font-weight: 600; padding: 0 7px;
+  background: var(--wk-primary); color: #fff;
+}
+html.webk .chat-item .badge.muted { background: var(--wk-badge-muted); }
+html.webk .chat-item .ci-pin { color: var(--wk-badge-muted); }
+html.webk .chat-item .avatar .dot { width: 14px; height: 14px; border: 3px solid var(--wk-surface); bottom: 0; background: #0ac630; }
+html.webk .chat-item.active .avatar .dot { border-color: var(--wk-primary); background: #fff; }
+html.webk .chat-item.active .ci-top .name, html.webk .chat-item.active .ci-top .time,
+html.webk .chat-item.active .ci-last .sub, html.webk .chat-item.active .typing-hint, html.webk .chat-item.active .draft,
+html.webk .chat-item.active .ci-type-icon, html.webk .chat-item.active .ci-pin { color: #fff !important; }
+html.webk .chat-item.active .ci-last .sub { opacity: .82; }
+html.webk .chat-item.active .badge { background: #fff; color: var(--wk-primary); }
+html.webk .chat-item.active .badge.muted { background: rgba(255, 255, 255, .6); color: var(--wk-primary); }
+html.webk .chat-item.has-mention .ci-last::after { background: var(--wk-primary); }
+html.webk #search-results .chat-item { min-height: 60px; }
+
+/* pencil button → WebK FAB (the menu opens from it, the icon turns into ×) */
+html.webk .fab {
+  width: 54px; height: 54px; inset-inline-start: auto; inset-inline-end: 20px; bottom: 20px;
+  background: var(--wk-primary); color: #fff; overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+  transition: transform .28s var(--wk-ease), box-shadow .2s var(--wk-ease), background-color .2s;
+}
+html.webk .fab:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, .3); }
+html.webk .fab > svg { transition: transform .3s var(--wk-ease), opacity .2s var(--wk-ease); }
+html.webk .fab::after {
+  content: ''; position: absolute; width: 24px; height: 24px; left: 50%; top: 50%; margin: -12px 0 0 -12px;
+  background: currentColor; opacity: 0; transform: rotate(-90deg) scale(.5);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 24px no-repeat;
+  transition: transform .3s var(--wk-ease), opacity .2s var(--wk-ease);
+}
+html.webk .fab.wk-open > svg { transform: rotate(90deg) scale(.5); opacity: 0; }
+html.webk .fab.wk-open::after { transform: none; opacity: 1; }
+html.webk .fab.wk-hide:not(.wk-open) { transform: translate3d(0, calc(100% + 28px), 0); }
+@media (max-width: 680px) {
+  html.webk .fab { bottom: calc(20px + var(--sab, 0px)); inset-inline-end: calc(16px + var(--sar, 0px)); }
+}
+
+/* ---------- hamburger → dropdown menu ---------- */
+html.webk .drawer-wrap { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.webk .drawer {
+  position: fixed; top: var(--wk-dd-y, 60px); bottom: auto; inset-inline-start: var(--wk-dd-x, 16px);
+  width: 268px; max-width: calc(100vw - 16px); max-height: calc(100% - var(--wk-dd-y, 60px) - 12px);
+  border-radius: var(--wk-r-sm); padding: 6px 0 4px; overflow-y: auto; overflow-x: hidden;
+  background: var(--wk-menu-bg); color: var(--wk-text);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6); backdrop-filter: blur(40px) saturate(1.6);
+  box-shadow: var(--wk-menu-shadow); animation: none !important; border: 0;
+  display: block;
+}
+html.webk .wk-dd-pages { position: relative; overflow: hidden; }
+html.webk .wk-dd-page { display: none; }
+html.webk .wk-dd-page.on { display: block; }
+html.webk .wk-dd-page.wk-dd-leaving { display: block; position: absolute; top: 0; inset-inline: 0; }
+html.webk .drawer .drawer-item, html.webk .drawer .drawer-me {
+  position: relative; display: flex; align-items: center; gap: 16px; min-height: 36px;
+  margin: 0 4px; padding: 6px 12px; border-radius: 10px; font-size: 14px; font-weight: 500;
+  color: var(--wk-text); cursor: pointer; background: transparent; border: 0;
+  transition: background-color .15s var(--wk-ease);
+}
+html.webk .drawer .drawer-item:hover, html.webk .drawer .drawer-me:hover { background: var(--wk-hover-2); }
+html.webk .drawer .drawer-item .di-icon { color: var(--wk-text); opacity: .8; display: flex; flex: none; }
+html.webk .drawer .drawer-item .di-icon svg { width: 20px; height: 20px; }
+html.webk .drawer .drawer-item > span:not(.di-icon):not(.wk-dd-arrow):not(.wk-rip) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.webk .drawer .drawer-item .di-end { margin-inline-start: auto; }
+html.webk .drawer .drawer-item.wk-danger, html.webk .drawer .drawer-item.wk-danger .di-icon { color: var(--wk-danger); }
+html.webk .drawer .wk-dd-arrow { display: flex; color: var(--wk-sub); margin-inline-start: auto; }
+html.webk .drawer .wk-dd-back { color: var(--wk-sub); }
+html.webk .drawer .wk-dd-back .di-icon { opacity: 1; }
+html.webk .wk-dd-sep, html.webk .drawer hr { height: 1px; background: var(--wk-sep); margin: 4px 0; border: 0; }
+html.webk .drawer .drawer-me {
+  display: grid; grid-template-columns: 32px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 0;
+  padding: 8px 12px; margin-bottom: 4px;
+}
+html.webk .drawer .drawer-me .avatar { width: 32px; height: 32px; font-size: 13px; grid-row: 1 / 3; align-self: center; }
+html.webk .drawer .drawer-me .name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.webk .drawer .drawer-me .sub { font-size: 12.5px; }
+html.webk .drawer .drawer-footer {
+  font-size: 12px; color: var(--wk-sub); text-align: center; padding: 8px 12px 4px; margin: 4px 0 0;
+  border-top: 1px solid var(--wk-sep); background: transparent; opacity: .9;
+}
+html.webk .drawer .switch { transform: scale(.86); }
+@media (pointer: coarse) {
+  html.webk .drawer .drawer-item, html.webk .drawer .drawer-me { min-height: 44px; }
+}
+
+/* ---------- context menus (#menu) ---------- */
+html.webk .menu {
+  border-radius: var(--wk-r-sm); padding: 4px 0; min-width: 200px; border: 0;
+  background: var(--wk-menu-bg); color: var(--wk-text);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6); backdrop-filter: blur(40px) saturate(1.6);
+  box-shadow: var(--wk-menu-shadow); animation: none !important; overflow-x: hidden; overflow-y: auto;
+  z-index: 9999;
+}
+html.webk .menu .mi {
+  position: relative; display: flex; align-items: center; gap: 16px; width: calc(100% - 8px);
+  min-height: 36px; margin: 0 4px; padding: 6px 12px; border-radius: 10px;
+  font-size: 14px; font-weight: 500; color: var(--wk-text); background: transparent; border: 0;
+  text-align: start; transition: background-color .15s var(--wk-ease);
+}
+html.webk .menu .mi:hover { background: var(--wk-hover-2); }
+html.webk .menu .mi .mi-icon { display: flex; color: var(--wk-text); opacity: .8; flex: none; }
+html.webk .menu .mi .mi-icon svg { width: 20px; height: 20px; }
+html.webk .menu .mi.danger, html.webk .menu .mi.danger .mi-icon { color: var(--wk-danger); opacity: 1; }
+html.webk .menu .mi-header { color: var(--wk-sub) !important; }
+html.webk .menu .quick-reacts {
+  display: flex; gap: 2px; padding: 4px 8px 6px; margin-bottom: 4px; border-bottom: 1px solid var(--wk-sep); overflow-x: auto;
+}
+html.webk .menu .quick-reacts button { width: 36px; height: 36px; border-radius: 50%; flex: none; transition: transform .18s var(--wk-spring), background-color .15s; }
+html.webk .menu .quick-reacts button:hover { background: var(--wk-hover-2); transform: scale(1.18); }
+html.webk .menu.as-sheet {
+  border-radius: 20px 20px 0 0; padding: 8px 0 calc(8px + var(--sab, 0px));
+}
+@media (pointer: coarse) {
+  html.webk .menu .mi { min-height: 44px; }
+}
+
+/* ---------- chat column: flush header & bars ---------- */
+html.webk .chat-ui { background: transparent; }
+html.webk .chat-head,
+html.webk .chat-ui > .chat-search,
+html.webk .chat-ui > .pin-bar {
+  position: relative; z-index: 6; background: var(--wk-surface); border: 0 !important;
+  box-shadow: var(--wk-bar-shadow);
+}
+html.webk .chat-head { min-height: 56px; padding: 0 8px 0 12px; gap: 6px; }
+html.webk .chat-head .icon-btn { color: var(--wk-sub); width: 40px; height: 40px; }
+html.webk .chat-head .icon-btn:hover { background: var(--wk-hover); color: var(--wk-text); }
+html.webk #chat-avatar, html.webk #chat-avatar .avatar { width: 42px; height: 42px; }
+html.webk .chat-head-main { gap: 12px; border-radius: 12px; }
+html.webk .chat-head-info .name { font-size: 16px; font-weight: 600; color: var(--wk-text); }
+html.webk .chat-head-info .sub { font-size: 14px; color: var(--wk-sub); }
+html.webk .chat-head-info .sub.online { color: var(--wk-primary); }
+html.webk .chat-ui > .pin-bar { padding: 6px 8px 6px 12px; gap: 10px; min-height: 48px; cursor: pointer; }
+html.webk .chat-ui > .pin-bar .pin-body { border-inline-start: 2px solid var(--wk-primary); padding-inline-start: 10px; border-radius: 1px; }
+html.webk .chat-ui > .pin-bar .pin-label { color: var(--wk-primary); font-size: 14px; font-weight: 600; }
+html.webk .chat-ui > .pin-bar #pin-text, html.webk .chat-ui > .pin-bar #cbar-name { font-size: 14px; color: var(--wk-text); opacity: .85; }
+html.webk .chat-ui > .pin-bar .icon-btn { color: var(--wk-sub); }
+html.webk .contact-bar .cbar-add {
+  background: var(--wk-primary); color: #fff; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 600;
+  border: 0; box-shadow: none;
+}
+html.webk .chat-ui > .chat-search { padding: 6px 8px; gap: 6px; min-height: 52px; }
+html.webk .chat-ui > .chat-search input {
+  height: 40px; border-radius: 20px; background: var(--wk-input-bg); border: 2px solid var(--wk-input-border);
+  padding: 0 16px; font-size: 15px;
+}
+html.webk .chat-ui > .chat-search input:focus { border-color: var(--wk-primary); }
+html.webk .sel-bar { background: var(--wk-surface); }
+
+@media (min-width: 821px) {
+  html.webk .chat-head { border-radius: 0; }
+  html.webk .chat-ui > .chat-search, html.webk .chat-ui > .pin-bar { border-radius: 0; margin: 0; border-top: 1px solid var(--wk-sep) !important; }
+}
+@media (max-width: 820px) {
+  html.webk .chat-head { padding-top: var(--sat, 0px); min-height: calc(56px + var(--sat, 0px)); padding-inline: 4px 8px; }
+  html.webk .chat-head .back { display: inline-flex; }
+  html.webk .chat-ui > .pin-bar { margin: 0; border-radius: 0; border-top: 1px solid var(--wk-sep) !important; }
+  html.webk .chat-ui > .chat-search { box-shadow: var(--wk-bar-shadow); }
+}
+
+/* ---------- messages: the list runs under the floating bars ---------- */
+html.webk #messages, html.webk .messages {
+  background: none !important; background-image: none !important;
+}
+html.webk #messages {
+  position: relative; z-index: 1; gap: 2px;
+  margin-top: calc(-1 * var(--wk-top, 0px)); padding-top: calc(var(--wk-top, 0px) + 10px);
+  margin-bottom: calc(-1 * var(--wk-bot, 0px)); padding-bottom: calc(var(--wk-bot, 0px) + 10px);
+  padding-inline: max(10px, calc((100% - 728px) / 2));
+  scroll-padding-top: calc(var(--wk-top, 0px) + 10px);
+  scroll-padding-bottom: calc(var(--wk-bot, 0px) + 10px);
+  overflow-anchor: auto;
+}
+/* v14.0.89: the bar heights are measured onto #chat-ui and registered as
+   non-inherited, so when the composer grows a line only these few direct
+   children restyle (a custom property on <html> restyled every bubble) */
+@property --wk-top { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --wk-bot { syntax: '<length>'; inherits: false; initial-value: 0px; }
+html.webk .chat-ui > #messages, html.webk .chat-ui > .date-pill,
+html.webk .chat-ui > .jump-bottom, html.webk .chat-ui > .emoji-panel { --wk-top: inherit; --wk-bot: inherit; }
+html.webk .date-pill { top: calc(var(--wk-top, 56px) + 8px); }
+html.webk .date-pill, html.webk .day-sep {
+  background: rgba(0, 0, 0, .3); color: #fff; font-size: 14px; font-weight: 500;
+  padding: 3px 10px; border-radius: 13px; line-height: 1.4;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+html.webk body.light .date-pill, html.webk body.light .day-sep { background: rgba(0, 0, 0, .22); }
+html.webk .day-sep { margin: 10px 0 6px; position: relative; z-index: 2; }
+
+/* message rows: outgoing at the inline-end side, everywhere */
+html.webk .msg { max-width: min(480px, 85%); }
+html.webk .msg.out { align-self: flex-end !important; flex-direction: row-reverse; }
+html.webk .msg.in { align-self: flex-start !important; flex-direction: row; }
+html.webk .msg.grp-last { margin-bottom: 6px; }
+html.webk .msg.grp-tight { margin-bottom: 0; }
+html.webk .msg .g-avatar { width: 34px; height: 34px; font-size: 14px; margin-inline-start: 0; margin-inline-end: 8px; align-self: flex-end; }
+html.webk .msg .av-spacer { width: 34px; min-width: 34px; margin-inline-end: 8px; }
+html.webk .msg:has(.media-album) { max-width: min(480px, 85%); }
+@media (max-width: 820px) {
+  html.webk .msg { max-width: 88%; }
+}
+
+/* bubbles */
+html.webk body .msg .bubble {
+  border-radius: 15px !important; padding: 6px 10px 7px; min-width: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .14);
+  background: var(--bubble-in); color: var(--on-in, var(--wk-text));
+}
+html.webk body .msg.out .bubble { background: var(--bubble-out); color: var(--on-out, var(--wk-out-text)); }
+html.webk body.light .msg .bubble { box-shadow: 0 1px 2px rgba(16, 35, 47, .15); }
+html.webk body .msg.out:not(.grp-first) .bubble { border-start-end-radius: 6px !important; }
+html.webk body .msg.out:not(.grp-last) .bubble { border-end-end-radius: 6px !important; }
+html.webk body .msg.out.grp-last .bubble { border-end-end-radius: 0 !important; }
+html.webk body .msg.in:not(.grp-first) .bubble { border-start-start-radius: 6px !important; }
+html.webk body .msg.in:not(.grp-last) .bubble { border-end-start-radius: 6px !important; }
+html.webk body .msg.in.grp-last .bubble { border-end-start-radius: 0 !important; }
+html.webk body[data-bubble='sharp'] .msg .bubble { border-radius: 8px !important; }
+/* the old triangle tails go, WebK's curved tail is drawn instead */
+html.webk .msg.grp-last .bubble::after { border: 0 !important; }
+html.webk .msg.grp-last:not(.selected):not(.e2e-msg) .bubble::after { content: none !important; }
+html.webk .msg.grp-last > .bubble::before {
+  content: ''; position: absolute; bottom: 0; width: 9px; height: 18px; pointer-events: none;
+  background: inherit; z-index: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 18'%3E%3Cpath d='M0 0c.6 5.7 3.2 11 8.4 15.3.7.6.4 1.7-.5 1.9C5.2 17.9 2.4 18 0 18z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 18'%3E%3Cpath d='M0 0c.6 5.7 3.2 11 8.4 15.3.7.6.4 1.7-.5 1.9C5.2 17.9 2.4 18 0 18z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+html.webk .msg.out.grp-last > .bubble::before { inset-inline-end: -8.5px; }
+html.webk .msg.in.grp-last > .bubble::before { inset-inline-start: -8.5px; }
+html[dir='rtl'].webk .msg.out.grp-last > .bubble::before,
+html[dir='ltr'].webk .msg.in.grp-last > .bubble::before { transform: scaleX(-1); }
+/* no tail on stickers, big emoji, media-only bubbles and the 'sharp' style */
+html.webk .msg.grp-last > .bubble.huge::before,
+html.webk .msg.grp-last > .bubble.wk-mo::before,
+html.webk .msg.grp-last > .bubble[class*='jumbo']::before,
+html.webk .msg.grp-last > .bubble:has(.sticker-msg)::before,
+html.webk body[data-bubble='sharp'] .msg.grp-last > .bubble::before { content: none; }
+html.webk body .msg.grp-last > .bubble.huge, html.webk body .msg.grp-last > .bubble.wk-mo,
+html.webk body .msg.grp-last > .bubble:has(.sticker-msg) { border-radius: 15px !important; }
+html.webk body .msg > .bubble.huge, html.webk body .msg > .bubble:has(.sticker-msg) { box-shadow: none !important; }
+/* the time of a sticker / big emoji is a small pill at the end corner, not a full-width strip */
+html.webk .msg > .bubble:has(> .sticker-msg) > .meta {
+  display: flex; width: fit-content; margin: 2px 0 0 auto;
+  padding: 2px 7px; border-radius: 10px; background: rgba(0, 0, 0, .38); color: #fff !important;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+html.webk .msg > .bubble:has(> .sticker-msg) > .meta .ticks { color: #fff !important; }
+/* the outgoing meta colours (green ticks in the light theme) must not leak into the dark pill */
+html.webk body.light .msg.out > .bubble:has(> .sticker-msg) > .meta,
+html.webk body.light .msg.out > .bubble:has(> .sticker-msg) > .meta .ticks.read,
+html.webk body .msg > .bubble:has(> .sticker-msg) > .meta { color: #fff !important; }
+html.webk[dir='rtl'] .msg > .bubble:has(> .sticker-msg) > .meta { margin: 2px auto 0 0; }
+
+/* text, meta, ticks */
+html.webk .bubble .text { font-size: var(--msg-fs, 15px); line-height: 1.4; }
+html.webk .bubble .author { font-size: 14px; font-weight: 600; margin-bottom: 1px; }
+html.webk .bubble .meta, html.webk .wk-mspace { font-size: 12px; gap: 3px; }
+html.webk .bubble .meta { margin-top: 1px; line-height: 1.2; opacity: 1 !important; }
+html.webk .msg.in .bubble .meta { color: var(--wk-in-meta) !important; }
+html.webk .msg.out .bubble .meta { color: var(--wk-out-meta) !important; }
+html.webk .msg.out .bubble .meta .ticks, html.webk .msg.out .bubble .meta .ticks.read { color: inherit !important; }
+html.webk body.light .msg.out .bubble .meta .ticks.read { color: #4fae4e !important; }
+html.webk .msg.out .bubble .text a { color: inherit; text-decoration: underline; }
+html.webk body.light .msg.out .bubble .text a { color: #3a8e26; }
+/* accent-coloured rich text (hashtags, mentions, h3, quotes, list bullets) must stay readable on the outgoing bubble */
+html.webk body:not(.light) .msg.out .bubble :is(.md-tag, .md-mention, .md-h3) { color: #fff; }
+html.webk body:not(.light) .msg.out .bubble :is(.md-tag, .md-mention) { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; }
+html.webk body:not(.light) .msg.out .bubble .md-quote { border-inline-start-color: #fff; background: rgba(255, 255, 255, .12); }
+html.webk body:not(.light) .msg.out .bubble .md-li::before { color: #fff; }
+html.webk body.light .msg.out .bubble :is(.md-tag, .md-mention, .md-h3), html.webk body.light .msg.out .bubble .md-li::before { color: #3a8e26; }
+html.webk body.light .msg.out .bubble .md-quote { border-inline-start-color: #4fae4e; background: rgba(79, 174, 78, .1); }
+html.webk .msg .bubble .text a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+html.webk .msg.in .bubble .text a { color: var(--wk-primary); }
+/* reply quote / forwarded header inside a bubble */
+html.webk .bubble .reply-ref {
+  border-inline-start: 3px solid var(--wk-primary); border-radius: 4px; padding: 3px 8px 4px; margin: 2px 0 5px;
+  background: color-mix(in srgb, var(--wk-primary) 10%, transparent); font-size: 14px;
+}
+html.webk .bubble .reply-ref .rr-name { color: var(--wk-primary); font-weight: 600; }
+html.webk .bubble .reply-ref .rr-text { color: inherit; opacity: .85; }
+html.webk .bubble .fwd { color: var(--wk-primary); font-size: 14px; }
+html.webk body:not(.light) .msg.out .bubble .reply-ref { border-color: #fff; background: rgba(255, 255, 255, .12); }
+html.webk body:not(.light) .msg.out .bubble .reply-ref .rr-name,
+html.webk body:not(.light) .msg.out .bubble .fwd { color: #fff; }
+html.webk body.light .msg.out .bubble .reply-ref { border-color: #4fae4e; background: rgba(79, 174, 78, .12); }
+html.webk body.light .msg.out .bubble .reply-ref .rr-name, html.webk body.light .msg.out .bubble .fwd { color: #3a8e26; }
+
+/* the time sits at the end of the last line (webk.js adds an invisible copy) */
+html.webk .wk-mspace { display: none; }
+@supports selector(:has(*)) {
+  html.webk .bubble.wk-inl .wk-mspace {
+    display: inline-flex; align-items: center; visibility: hidden; pointer-events: none;
+    user-select: none; -webkit-user-select: none; direction: ltr; height: 12px; line-height: 1;
+    margin-inline-start: 10px; vertical-align: baseline; white-space: nowrap; overflow: hidden;
+  }
+  html.webk .bubble:not(:has(> .text + .meta)) .wk-mspace { display: none; }
+  html.webk .bubble.wk-inl:has(> .text > .wk-mspace):has(> .text + .meta) > .meta {
+    position: absolute; bottom: 6px; margin: 0; z-index: 1;
+  }
+  html.webk .bubble.wk-inl.wk-mltr:has(> .text > .wk-mspace):has(> .text + .meta) > .meta { right: 10px; left: auto; }
+  html.webk .bubble.wk-inl.wk-mrtl:has(> .text > .wk-mspace):has(> .text + .meta) > .meta { left: 10px; right: auto; }
+}
+/* media without caption: the time floats on the picture */
+html.webk .bubble.wk-mo { padding: 3px; }
+html.webk .bubble.wk-mo > .meta {
+  position: absolute; bottom: 8px; inset-inline-end: 8px; margin: 0; z-index: 2;
+  background: rgba(0, 0, 0, .45); color: #fff !important; padding: 2px 7px; border-radius: 10px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+html.webk .bubble.wk-mo > .meta .ticks { color: #fff !important; }
+html.webk body.light .msg.out .bubble.wk-mo > .meta,
+html.webk body.light .msg.out .bubble.wk-mo > .meta .ticks.read,
+html.webk body .msg .bubble.wk-mo > .meta { color: #fff !important; }
+
+/* touch devices: no backdrop blur on anything that scrolls with the messages
+   (CLAUDE.md §14, Android WebView re-renders it every frame); a denser fill
+   keeps the same look */
+@media (pointer: coarse) {
+  html.webk .day-sep,
+  html.webk .bubble.wk-mo > .meta,
+  html.webk .msg > .bubble:has(> .sticker-msg) > .meta,
+  html.webk .msg > .w14-quick-share,
+  html.webk .lp-play { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.webk .day-sep { background: rgba(0, 0, 0, .42); }
+  html.webk body.light .day-sep { background: rgba(0, 0, 0, .3); }
+  html.webk .bubble.wk-mo > .meta { background: rgba(0, 0, 0, .52); }
+  html.webk .msg > .bubble:has(> .sticker-msg) > .meta { background: rgba(0, 0, 0, .46); }
+}
+
+/* reactions → WebK pills */
+html.webk .bubble .reactions { gap: 5px; margin-top: 6px; }
+html.webk .bubble .react-chip {
+  height: 30px; border-radius: 15px; padding: 0 10px 0 7px; gap: 5px; font-size: 14px; font-weight: 600;
+  border: 0 !important; background: color-mix(in srgb, var(--wk-primary) 14%, transparent); color: var(--wk-primary);
+  transition: transform .2s var(--wk-spring), background-color .2s;
+}
+html.webk .bubble .react-chip.mine { background: var(--wk-primary); color: #fff; }
+html.webk body:not(.light) .msg.out .bubble .react-chip { background: rgba(255, 255, 255, .18); color: #fff; }
+html.webk body:not(.light) .msg.out .bubble .react-chip.mine { background: #fff; color: var(--wk-primary); }
+html.webk body.light .msg.out .bubble .react-chip { background: rgba(79, 174, 78, .16); color: #3a8e26; }
+html.webk body.light .msg.out .bubble .react-chip.mine { background: #4fae4e; color: #fff; }
+html.webk .bubble .react-chip .rc-em img, html.webk .bubble .react-chip .rc-em .e-img { width: 20px; height: 20px; }
+html.webk .bubble .react-chip .rc-ic { color: inherit; }
+
+/* quick forward circle: only on hover (desktop) - positioned outside bubble so flex width never shifts */
+html.webk .msg > .w14-quick-share {
+  position: absolute; bottom: 4px; z-index: 3;
+  opacity: 0; pointer-events: none; transform: scale(.8); transition: opacity .15s var(--wk-ease), transform .15s var(--wk-ease);
+  background: rgba(0, 0, 0, .28); color: #fff; border: 0;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html.webk .msg.out > .w14-quick-share { inset-inline-start: -40px; inset-inline-end: auto; }
+html.webk .msg.in > .w14-quick-share { inset-inline-end: -40px; inset-inline-start: auto; }
+html.webk .msg:hover > .w14-quick-share, html.webk .msg > .w14-quick-share:focus-visible { opacity: 1; pointer-events: auto; transform: none; }
+@media (hover: none) { html.webk .msg > .w14-quick-share { display: none !important; } }
+
+/* selection */
+html.webk .msg.selected { background: color-mix(in srgb, var(--wk-primary) 18%, transparent) !important; border-radius: 12px; }
+html.webk .msg.selected .bubble { box-shadow: 0 0 0 2px var(--wk-primary) !important; }
+html.webk .msg .sel-tick { border-color: #fff; }
+html.webk .msg.selected .sel-tick { background: var(--wk-primary); }
+
+/* ---------- composer: a floating pill and a round send button ---------- */
+html.webk .chat-ui { --wk-cw2: min(calc(100% - 20px), 728px); --wk-cpb: 0px; }
+html.webk .chat-ui > .composer {
+  position: relative; z-index: 7; display: flex; align-items: flex-end; gap: 0;
+  width: var(--wk-cw2); margin: 0 auto; box-sizing: border-box; min-height: 48px;
+  padding: 0 0 var(--wk-cpb) !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.webk .chat-ui > .composer::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; bottom: var(--wk-cpb); inset-inline-start: 0; inset-inline-end: 56px;
+  background: var(--wk-surface); border-radius: 24px; box-shadow: var(--wk-input-shadow);
+  transition: border-radius .2s var(--wk-ease);
+}
+html.webk .chat-ui > .composer > .icon-btn {
+  width: 44px; height: 48px; min-width: 44px; min-height: 48px; border-radius: 24px; flex: none;
+  color: var(--wk-sub); background: transparent !important; align-self: flex-end;
+  transition: color .15s var(--wk-ease), transform .15s var(--wk-ease);
+}
+html.webk .chat-ui > .composer > .icon-btn:hover { color: var(--wk-primary); }
+html.webk .chat-ui > .composer > .icon-btn:active { transform: scale(.9); }
+html.webk .chat-ui > .composer > #emoji-btn { margin-inline-start: 4px; }
+html.webk .chat-ui > .composer > #attach-btn { margin-inline-end: 4px; }
+html.webk .chat-ui > .composer > #input {
+  min-height: 48px; height: 48px; padding: 13px 6px; line-height: 22px; font-size: 16px;
+  color: var(--wk-text); background: none !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 0; align-self: flex-end;
+}
+html.webk .chat-ui > .composer > #input::placeholder { color: var(--wk-sub); opacity: .9; }
+html.webk .chat-ui > .composer > .send {
+  width: 48px; height: 48px; min-width: 48px; border-radius: 50%; flex: none; align-self: flex-end;
+  margin-inline-start: 8px !important; background: var(--wk-surface) !important; color: var(--wk-primary);
+  box-shadow: var(--wk-input-shadow); border: 0;
+  transition: background-color .2s var(--wk-ease), color .2s var(--wk-ease), transform .15s var(--wk-ease);
+}
+html.webk .chat-ui > .composer > .send.voice { color: var(--wk-sub); }
+html.webk .chat-ui > .composer > .send:hover { color: var(--wk-primary); }
+html.webk .chat-ui > .composer > .send:active { transform: scale(.92); }
+html.webk .chat-ui > .composer > .send.voice.recording { background: var(--wk-primary) !important; color: #fff; animation: wkRec 1.4s ease-in-out infinite; }
+@keyframes wkRec { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wk-primary) 45%, transparent) } 50% { box-shadow: 0 0 0 12px transparent } }
+html.webk body:not(.no-anim) .chat-ui > .composer > .send > svg { animation: wkSendIn .24s var(--wk-spring); }
+@keyframes wkSendIn { from { transform: scale(.4) rotate(-35deg); opacity: 0 } }
+
+/* the reply / link-preview / recording strips are the top of the same pill */
+html.webk .chat-ui > .reply-bar,
+html.webk .chat-ui > .recbar.on {
+  position: relative; z-index: 7; box-sizing: border-box;
+  width: calc(var(--wk-cw2) - 56px); margin: 0; margin-inline-start: calc((100% - var(--wk-cw2)) / 2);
+  background: var(--wk-surface) !important; border: 0 !important; border-radius: 18px 18px 0 0;
+  padding: 8px 8px 2px 14px; padding-inline: 14px 6px; min-height: 48px; gap: 10px;
+  box-shadow: 0 -3px 8px -4px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.webk .chat-ui > .reply-bar:not(.hidden) ~ .reply-bar:not(.hidden),
+html.webk .chat-ui > .reply-bar:not(.hidden) ~ .recbar.on { border-radius: 0; box-shadow: none; }
+html.webk .chat-ui > .reply-bar:not(.hidden) ~ .composer::before,
+html.webk .chat-ui > .recbar.on ~ .composer::before {
+  border-start-start-radius: 0; border-start-end-radius: 0; clip-path: inset(0 -30px -30px -30px);
+}
+html.webk .chat-ui > .reply-bar .reply-body { border-inline-start: 2px solid var(--wk-primary); padding-inline-start: 10px; border-radius: 1px; }
+html.webk .chat-ui > .reply-bar #reply-name, html.webk .chat-ui > .reply-bar .lp-bar-title { color: var(--wk-primary); font-size: 14px; font-weight: 600; }
+html.webk .chat-ui > .reply-bar #reply-text, html.webk .chat-ui > .reply-bar .lp-bar-sub { font-size: 14px; color: var(--wk-text); opacity: .8; }
+html.webk .chat-ui > .reply-bar .icon-btn { color: var(--wk-sub); width: 36px; height: 36px; }
+html.webk .chat-ui > .reply-bar .icon-btn:hover { color: var(--wk-primary); background: var(--wk-hover); }
+html.webk .chat-ui > .recbar.on { padding-bottom: 2px; font-size: 14px; }
+html.webk body:not(.no-anim) .chat-ui > .reply-bar:not(.hidden),
+html.webk body:not(.no-anim) .chat-ui > .recbar.on { animation: wkStripIn .22s var(--wk-decel); }
+@keyframes wkStripIn { from { opacity: 0; transform: translate3d(0, 12px, 0) } }
+
+/* suggestions and mentions float just above the pill */
+html.webk .chat-ui > .emoji-suggest-bar {
+  position: relative; z-index: 8; align-self: flex-start;
+  margin: 0 0 8px; margin-inline-start: calc((100% - var(--wk-cw2)) / 2);
+  background: var(--wk-menu-bg); border: 0; box-shadow: var(--wk-menu-shadow); border-radius: 22px;
+  -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+}
+html.webk .chat-ui > .mn-pop {
+  position: relative; z-index: 8; box-sizing: border-box;
+  width: calc(var(--wk-cw2) - 56px); margin: 0 0 8px; margin-inline-start: calc((100% - var(--wk-cw2)) / 2);
+  background: var(--wk-menu-bg); border: 0; border-radius: 16px; box-shadow: var(--wk-menu-shadow); padding: 4px;
+  -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+}
+html.webk .mn-pop .mn-item { border-radius: 10px; border: 0 !important; padding: 6px 8px; }
+html.webk .mn-pop .mn-item.on, html.webk .mn-pop .mn-item:hover { background: var(--wk-hover-2); }
+
+/* scroll-down circle, above the send button */
+html.webk .chat-ui > .jump-bottom {
+  bottom: calc(var(--wk-bot, 64px) + 12px); inset-inline-end: calc((100% - var(--wk-cw2)) / 2);
+  width: 48px; height: 48px; z-index: 8; border: 0;
+  background: var(--wk-surface); color: var(--wk-sub); box-shadow: var(--wk-input-shadow);
+  transition: color .15s var(--wk-ease), transform .15s var(--wk-ease);
+}
+html.webk .chat-ui > .jump-bottom:hover { color: var(--wk-primary); }
+html.webk .chat-ui > .jump-bottom:active { transform: scale(.92); }
+html.webk body:not(.no-anim) .chat-ui > .jump-bottom:not(.hidden) { animation: wkPopIn .22s var(--wk-spring); }
+@keyframes wkPopIn { from { opacity: 0; transform: scale(.5) } }
+
+/* nothing may be sent: the bar becomes a pill too */
+html.webk .chat-ui > .ch-locked {
+  position: relative; z-index: 7; box-sizing: border-box;
+  width: var(--wk-cw2); margin: 0 auto var(--wk-cpb); min-height: 48px; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--wk-surface); color: var(--wk-sub); border: 0 !important; border-radius: 24px;
+  box-shadow: var(--wk-input-shadow); font-size: 15px;
+}
+html.webk .chat-ui > .ch-locked.hidden { display: none !important; }
+html.webk .chat-ui > .ch-locked.ch-unblock { color: var(--wk-danger); font-weight: 600; text-transform: none; }
+html.webk .chat-ui > .ch-locked.ch-unblock:hover { background: color-mix(in srgb, var(--wk-danger) 8%, var(--wk-surface)); }
+html.webk .chat-ui > .ch-locked.channel-action-bar {
+  height: auto; padding: 0; gap: 8px; background: transparent; box-shadow: none; justify-content: center;
+}
+html.webk .channel-action-bar .cab-pill-mute {
+  flex: 1 1 auto; max-width: none; height: 48px; border-radius: 24px; margin: 0;
+  background: var(--wk-surface); color: var(--wk-primary); border: 0; box-shadow: var(--wk-input-shadow);
+  font-size: 15px; font-weight: 600; text-transform: none;
+}
+html.webk .channel-action-bar .cab-pill-mute.unmuted { color: var(--wk-primary); }
+html.webk .channel-action-bar .cab-pill-mute:hover { transform: none; background: color-mix(in srgb, var(--wk-primary) 7%, var(--wk-surface)); box-shadow: var(--wk-input-shadow); }
+html.webk .channel-action-bar .cab-btn {
+  width: 48px; height: 48px; border: 0; background: var(--wk-surface); color: var(--wk-sub); box-shadow: var(--wk-input-shadow);
+}
+html.webk .channel-action-bar .cab-btn:hover { color: var(--wk-primary); background: var(--wk-surface); transform: none; }
+
+/* emoji, sticker & gif panels: a floating card over the chat */
+html.webk .chat-ui > .emoji-panel {
+  bottom: calc(var(--wk-bot, 64px) + 8px); inset-inline-start: calc((100% - var(--wk-cw2)) / 2);
+  width: min(420px, calc(100% - 20px)); height: min(420px, 60vh); z-index: 20;
+  background: var(--wk-surface); border: 0; border-radius: 16px; box-shadow: var(--wk-menu-shadow), 0 8px 30px rgba(0, 0, 0, .25);
+}
+html.webk .emoji-panel .ep-search { border: 0; margin: 8px 8px 2px; padding: 0 12px; height: 40px; border-radius: 20px; background: var(--wk-input-bg); }
+html.webk .emoji-panel .ep-tabs { border-top: 1px solid var(--wk-sep); }
+html.webk .emoji-panel .ep-tab.on { color: var(--wk-primary); background: var(--wk-light-primary); }
+html.webk .emoji-panel .ep-tab.on::after { content: none; }
+html.webk .emoji-panel .ep-item { border-radius: 10px; }
+html.webk .emoji-panel .ep-item:hover { background: var(--wk-hover-2); }
+html.webk .emoji-panel .ep-reacts { border-top: 1px solid var(--wk-sep); }
+
+@media (max-width: 820px) {
+  html.webk .chat-ui { --wk-cw2: calc(100% - 16px); --wk-cpb: calc(8px + var(--sab, 0px)); }
+  html.webk body.kb-open .chat-ui { --wk-cpb: 8px; }
+  html.webk .chat-ui > .composer > .icon-btn { width: 42px; min-width: 42px; }
+  html.webk .chat-ui > .composer > #input { font-size: 16px; }
+  html.webk .chat-ui > .emoji-panel { width: 100%; inset-inline-start: 0; bottom: 0; height: auto; border-radius: 18px 18px 0 0; }
+}
+
+/* ---------- overlays & popups ---------- */
+html.webk .overlay { background: rgba(0, 0, 0, .42); }
+html.webk .modal {
+  background: var(--wk-surface); color: var(--wk-text); border: 0; border-radius: 20px; padding: 20px 22px 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+html.webk body.light .modal { box-shadow: 0 10px 40px rgba(0, 0, 0, .16); }
+html.webk .modal h3 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+html.webk .modal-hint, html.webk .modal .set-hint { color: var(--wk-sub); }
+html.webk .modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),
+html.webk .modal textarea, html.webk .modal select {
+  background: transparent; border: 1px solid var(--wk-input-border); border-radius: 12px;
+  min-height: 48px; padding: 11px 15px; font-size: 16px; color: var(--wk-text);
+  transition: border-color .2s var(--wk-ease), box-shadow .2s var(--wk-ease);
+}
+html.webk .modal textarea { min-height: 96px; }
+html.webk .modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):hover,
+html.webk .modal textarea:hover, html.webk .modal select:hover { border-color: color-mix(in srgb, var(--wk-input-border) 40%, var(--wk-sub)); }
+html.webk .modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):focus,
+html.webk .modal textarea:focus, html.webk .modal select:focus { border-color: var(--wk-primary); box-shadow: inset 0 0 0 1px var(--wk-primary); }
+html.webk .modal input[type=checkbox], html.webk .modal input[type=radio], html.webk .settings input[type=checkbox] { accent-color: var(--wk-primary); }
+html.webk .modal .row-actions { gap: 6px; margin-top: 18px; }
+html.webk .modal .row-actions button {
+  min-height: 40px; padding: 8px 16px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  color: var(--wk-primary); background: transparent; transition: background-color .15s var(--wk-ease);
+}
+html.webk .modal .row-actions button:hover { background: var(--wk-light-primary); }
+html.webk .modal .row-actions button.primary { background: var(--wk-primary); color: #fff; }
+html.webk .modal .row-actions button.primary:hover { background: color-mix(in srgb, var(--wk-primary) 88%, #000); }
+html.webk .modal .row-actions button.danger-btn { color: var(--wk-danger); }
+html.webk .modal .row-actions button.danger-btn:hover { background: color-mix(in srgb, var(--wk-danger) 10%, transparent); }
+html.webk .modal .row-check { border-radius: 12px; }
+html.webk .modal .row-check:hover { background: var(--wk-hover); }
+html.webk .btn {
+  min-height: 48px; border-radius: 12px; font-size: 15px; font-weight: 600; background: var(--wk-primary); color: #fff;
+  box-shadow: none; border: 0;
+}
+html.webk .btn:hover { filter: none; background: color-mix(in srgb, var(--wk-primary) 88%, #000); }
+html.webk .btn.danger { background: var(--wk-danger); }
+
+/* toggles: a slim track and a round knob */
+html.webk .switch {
+  width: 36px; height: 14px; border-radius: 7px; margin: 4px 3px; background: var(--wk-badge-muted);
+  transition: background-color .2s var(--wk-ease);
+}
+html.webk .switch::after {
+  top: -3px; inset-inline-start: -1px; width: 20px; height: 20px; box-sizing: border-box;
+  background: var(--wk-surface); border: 2px solid var(--wk-badge-muted); box-shadow: none;
+  transition: transform .2s var(--wk-ease), border-color .2s var(--wk-ease);
+}
+html.webk .switch.on { background: var(--wk-primary); }
+html.webk .switch.on::after { border-color: var(--wk-primary); transform: translateX(-18px); }
+html[dir='ltr'].webk .switch.on::after { transform: translateX(18px); }
+html.webk .set-row .sr-end .radio { border-color: var(--wk-badge-muted); transition: box-shadow .2s var(--wk-ease), border-color .2s var(--wk-ease); }
+html.webk .set-row .sr-end .radio.on { border-color: var(--wk-primary); box-shadow: inset 0 0 0 4px var(--wk-primary); }
+
+/* the style picker reads well in every style */
+.wk-style-row .wk-radio {
+  width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--sub); display: inline-block;
+  box-sizing: border-box; transition: border-color .2s, box-shadow .2s; flex: none;
+}
+.wk-style-row.on .wk-radio { border-color: var(--accent); box-shadow: inset 0 0 0 4px var(--accent); }
+.wk-style-row.on .sr-icon { color: var(--accent); }
+
+/* ---------- toast ---------- */
+html.webk .toast {
+  background: rgba(0, 0, 0, .72); color: #fff; border: 0; border-radius: 12px; padding: 10px 16px;
+  font-size: 15px; box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  bottom: calc(24px + var(--sab, 0px));
+}
+
+/* ---------- settings ---------- */
+html.webk .settings { --wk-sec: var(--wk-surface); background: var(--wk-bg2, var(--wk-bg)); color: var(--wk-text); }
+html.webk .settings-head {
+  min-height: 56px; padding: 0 8px; gap: 12px; background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+html.webk .settings-head .name { font-size: 20px; font-weight: 600; }
+html.webk .settings-head .icon-btn { width: 40px; height: 40px; color: var(--wk-sub); }
+html.webk .settings-head .icon-btn:hover { background: var(--wk-hover); color: var(--wk-text); }
+html.webk .settings-body { padding: 0 8px 16px; background: transparent; }
+html.webk .settings .set-profile {
+  background: var(--wk-sec); border-radius: 20px; margin: 4px 0 10px; padding: 22px 16px 16px;
+  box-shadow: var(--wk-sec-shadow);
+}
+html.webk .settings .set-profile .name { font-size: 20px; font-weight: 600; }
+html.webk .settings .set-search {
+  margin: 0 0 10px; height: 44px; padding: 0 14px; border-radius: 22px;
+  background: var(--wk-input-bg); border: 2px solid var(--wk-input-border); box-sizing: border-box;
+  transition: border-color .2s var(--wk-ease);
+}
+html.webk .settings .set-search:focus-within { border-color: var(--wk-primary); }
+html.webk .settings .set-search:focus-within .ss-ic { color: var(--wk-primary); }
+html.webk .settings .set-head {
+  padding: 12px 16px 6px; color: var(--wk-primary); font-size: 15px; font-weight: 600; background: transparent; border: 0;
+}
+html.webk .settings .set-block {
+  background: var(--wk-sec); border: 0 !important; border-radius: 20px; padding: 6px 0; margin: 0 0 10px;
+  box-shadow: var(--wk-sec-shadow); overflow: hidden;
+}
+html.webk .settings .set-block + .set-block { margin-top: 0; }
+html.webk .settings .set-row {
+  margin: 0 6px; padding: 9px 12px; min-height: 52px; gap: 22px; border-radius: 12px; font-size: 16px;
+  position: relative; transition: background-color .15s var(--wk-ease);
+}
+html.webk .settings .set-row:hover { background: var(--wk-hover); }
+html.webk .settings .set-row .sr-icon { color: var(--wk-sub); }
+html.webk .settings .set-row .sr-sub { font-size: 14px; color: var(--wk-sub); }
+html.webk .settings .set-row .sr-end { font-size: 15px; color: var(--wk-primary); }
+html.webk .settings .set-row.danger, html.webk .settings .set-row.danger .sr-icon { color: var(--wk-danger); }
+html.webk .settings .set-hint, html.webk .settings .set-foot, html.webk .settings .sec-note { color: var(--wk-sub); font-size: 14px; }
+html.webk .settings .set-card { background: var(--wk-sec); border: 0; border-radius: 20px; box-shadow: var(--wk-sec-shadow); }
+html.webk .settings .seg { background: var(--wk-tile); border-radius: 12px; padding: 3px; }
+html.webk .settings .seg-b { border-radius: 10px; }
+html.webk .settings .seg-b.on { background: var(--wk-primary); color: #fff; }
+html.webk .settings .text-input, html.webk .settings .set-field input, html.webk .settings .set-field textarea {
+  background: transparent; border: 1px solid var(--wk-input-border); border-radius: 12px; min-height: 48px; font-size: 16px;
+}
+html.webk .settings .text-input:focus, html.webk .settings .set-field input:focus, html.webk .settings .set-field textarea:focus {
+  border-color: var(--wk-primary); box-shadow: inset 0 0 0 1px var(--wk-primary); outline: 0;
+}
+html.webk body { --wk-bg2: #0f0f0f; --wk-sec-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+html.webk body.light { --wk-bg2: #f4f4f5; --wk-sec-shadow: 0 1px 4px rgba(0, 0, 0, .06); }
+html.webk body.themed { --wk-bg2: var(--bg); }
+
+/* ---------- profile column ---------- */
+html.webk .info-pane { color: var(--wk-text); }
+html.webk .info-head {
+  min-height: 56px; padding: 0 8px; gap: 12px; background: transparent !important; border: 0 !important; box-shadow: none !important;
+  position: relative; z-index: 3;
+}
+html.webk .info-head .name { font-size: 20px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.webk .info-head .icon-btn { width: 40px; height: 40px; color: var(--wk-sub); flex: none; }
+html.webk .info-head .icon-btn:hover { background: var(--wk-hover); color: var(--wk-text); }
+html.webk .info-body { padding-bottom: 12px; }
+html.webk .info-profile { padding: 8px 16px 16px; gap: 4px; position: relative; overflow: hidden; }
+html.webk .info-profile > .avatar, html.webk .info-profile .info-avatar-wrap > .avatar {
+  width: 120px !important; height: 120px !important; font-size: 44px; margin-bottom: 10px; flex: none;
+}
+html.webk .info-profile > .avatar img, html.webk .info-profile .info-avatar-wrap > .avatar img { width: 100%; height: 100%; object-fit: cover; }
+html.webk .info-profile .info-avatar-wrap .cam { width: 32px; height: 32px; bottom: 12px; inset-inline-start: 2px; left: auto; background: var(--wk-primary); border: 2px solid var(--wk-surface); }
+html.webk .info-profile > .name { font-size: 20px; font-weight: 600; line-height: 1.3; text-align: center; }
+html.webk .info-profile > .sub { font-size: 14px; color: var(--wk-sub); }
+html.webk .info-profile > .wk-exp-shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .22), transparent 22%, transparent 62%, rgba(0, 0, 0, .55));
+}
+/* the photo opens into a full-width square */
+html.webk .info-profile.wk-exp { padding: 0; align-items: stretch; gap: 0; }
+html.webk .info-profile.wk-exp > .avatar {
+  width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; border-radius: 0 !important; margin: 0; cursor: zoom-in;
+}
+html.webk .info-profile.wk-exp > .avatar img { border-radius: 0 !important; }
+html.webk .info-profile.wk-exp > .wk-exp-shade { opacity: 1; }
+html.webk .info-profile.wk-exp > .name, html.webk .info-profile.wk-exp > .sub {
+  position: absolute; z-index: 2; inset-inline: 20px; text-align: start; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+}
+html.webk .info-profile.wk-exp > .name { bottom: 34px; }
+html.webk .info-profile.wk-exp > .sub { bottom: 12px; color: rgba(255, 255, 255, .82); }
+/* action tiles */
+html.webk .wk-tiles { display: flex; gap: 8px; padding: 0 16px 14px; }
+html.webk .wk-tile {
+  position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; height: 58px; border: 0; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: var(--wk-tile); color: var(--wk-primary); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background-color .15s var(--wk-ease), transform .15s var(--wk-ease);
+}
+html.webk .wk-tile:hover { background: color-mix(in srgb, var(--wk-primary) 10%, var(--wk-tile)); }
+html.webk .wk-tile:active { transform: scale(.96); }
+html.webk .wk-tile-ic { display: flex; }
+html.webk .wk-tile-tx { max-width: 100%; padding: 0 4px; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2; }
+/* rows */
+html.webk .info-row { min-height: 56px; padding: 8px 12px; margin: 0 8px; gap: 24px; border-radius: 12px; box-sizing: border-box; }
+html.webk .info-row.info-action { cursor: pointer; transition: background-color .15s var(--wk-ease); }
+html.webk .info-row.info-action:hover { background: var(--wk-hover); }
+html.webk .info-row .ir-icon { color: var(--wk-sub); }
+html.webk .info-row .ir-value { font-size: 16px; line-height: 1.35; }
+html.webk .info-row .ir-label { font-size: 14px; color: var(--wk-sub); margin-top: 1px; }
+html.webk .info-row.info-action:not(.info-danger) .ir-value { color: var(--wk-text); }
+html.webk .info-row.info-danger, html.webk .info-row.info-danger .ir-icon, html.webk .info-row.info-danger .ir-value { color: var(--wk-danger); }
+html.webk .info-section-title { color: var(--wk-primary); font-size: 15px; font-weight: 600; padding: 14px 20px 6px; }
+html.webk .info-note { color: var(--wk-sub); font-size: 14px; padding: 4px 20px 12px; }
+html.webk .info-sep { height: 12px; background: var(--wk-bg2); border: 0; margin: 8px 0; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12), inset 0 -1px 2px rgba(0, 0, 0, .12); }
+html.webk .member-row { margin: 0 8px; padding: 6px 12px; border-radius: 12px; min-height: 56px; box-sizing: border-box; }
+html.webk .member-row:hover { background: var(--wk-hover); }
+html.webk .member-row .avatar { width: 42px; height: 42px; }
+html.webk .member-row .m-name { font-size: 16px; }
+html.webk .member-row .owner-tag { color: var(--wk-primary); }
+/* media / files / voice / links */
+html.webk .mt-tabs {
+  gap: 4px; padding: 4px 12px 8px; overflow-x: auto; scrollbar-width: none; position: relative;
+}
+html.webk .mt-tabs::-webkit-scrollbar { display: none; }
+html.webk .mt-tab {
+  flex: 1 0 auto; min-width: max-content; overflow: visible; text-overflow: clip;
+  position: relative; isolation: isolate; height: 34px; padding: 0 12px; border: 0 !important; border-radius: 17px;
+  color: var(--wk-sub); font-size: 14px; font-weight: 500; background: transparent !important;
+  transition: color .2s var(--wk-ease);
+}
+html.webk .mt-tab:hover:not(:disabled) { color: var(--wk-text); background: var(--wk-hover) !important; }
+html.webk .mt-tab.on { color: var(--wk-primary) !important; font-weight: 600; }
+html.webk .mt-tab.on::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--wk-pill);
+  z-index: -1; transform-origin: 0 50%; pointer-events: none;
+}
+html.webk .mt-tab.wk-pill-go::before { animation: wkPill .3s var(--wk-ease); }
+html.webk .mt-body { padding: 0 0 6px; }
+html.webk .mt-body[data-wk='photos'] { padding: 0; }
+html.webk .media-grid { gap: 2px; padding: 0; grid-template-columns: repeat(3, 1fr); }
+html.webk .media-grid > img, html.webk .media-grid > video, html.webk .media-grid > .wk-mg-cell { border-radius: 0; aspect-ratio: 1 / 1; width: 100%; }
+html.webk .media-grid > img { transition: opacity .2s; }
+html.webk .media-grid > img:hover { opacity: .9; }
+html.webk .wk-mg-cell { position: relative; overflow: hidden; background: #000; }
+html.webk .wk-mg-cell > video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; aspect-ratio: auto; }
+html.webk .wk-dur {
+  position: absolute; top: 6px; inset-inline-start: 6px; z-index: 1; pointer-events: none; direction: ltr;
+  background: rgba(0, 0, 0, .45); color: #fff; font-size: 12px; font-weight: 500; line-height: 18px; padding: 0 6px; border-radius: 9px;
+  opacity: 0; transition: opacity .2s;
+}
+html.webk .wk-dur.on { opacity: 1; }
+html.webk .ir-icon.wk-letter, html.webk .ir-icon.wk-ext, html.webk .ir-icon.wk-play {
+  width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 600; flex: none; margin-inline-end: -8px;
+}
+html.webk .ir-icon.wk-letter { background: var(--wk-primary); font-size: 22px; }
+html.webk .ir-icon.wk-letter > svg, html.webk .ir-icon.wk-ext > svg { display: none; }
+html.webk .ir-icon.wk-letter::before { content: attr(data-l); }
+html.webk .ir-icon.wk-ext { background: #4a95d6; font-size: 13px; }
+html.webk .ir-icon.wk-ext::before { content: attr(data-ext); }
+html.webk .ir-icon.wk-ext[data-ext='PDF'] { background: #df3f40; }
+html.webk .ir-icon.wk-ext[data-ext='ZIP'], html.webk .ir-icon.wk-ext[data-ext='RAR'], html.webk .ir-icon.wk-ext[data-ext='7Z'] { background: #e0912b; }
+html.webk .ir-icon.wk-ext[data-ext='APK'], html.webk .ir-icon.wk-ext[data-ext='XLS'], html.webk .ir-icon.wk-ext[data-ext='XLSX'], html.webk .ir-icon.wk-ext[data-ext='CSV'] { background: #4fae4e; }
+html.webk .ir-icon.wk-ext[data-ext=''] { background: var(--wk-primary); }
+html.webk .ir-icon.wk-ext[data-ext='']::before { content: '•••'; font-size: 12px; letter-spacing: 1px; }
+html.webk .ir-icon.wk-play { border-radius: 50%; background: var(--wk-primary); }
+html.webk .mt-body .info-row .wk-url { font-size: 14px; color: var(--wk-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+html.webk .mt-body .info-row .ir-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.webk .mt-empty { color: var(--wk-sub); font-size: 14px; padding: 24px 12px; }
+
+/* phones: the profile is a page of rounded cards */
+@media (max-width: 820px) {
+  html.webk .info-pane { background: var(--wk-bg2) !important; }
+  html.webk .info-head { padding-top: var(--sat, 0px); min-height: calc(56px + var(--sat, 0px)); background: var(--wk-bg2) !important; }
+  html.webk .info-profile.wk-exp { margin: 0; }
+  html.webk .wk-tiles .wk-tile { background: var(--wk-surface); box-shadow: var(--wk-sec-shadow); }
+  html.webk .wk-tiles .wk-tile:hover { background: color-mix(in srgb, var(--wk-primary) 8%, var(--wk-surface)); }
+  html.webk #info-body > .info-row, html.webk #info-body > .member-row {
+    background: var(--wk-surface); margin: 0 8px; border-radius: 0;
+  }
+  html.webk #info-body > .info-row.info-action:hover, html.webk #info-body > .member-row:hover { background: color-mix(in srgb, var(--wk-text) 4%, var(--wk-surface)); }
+  html.webk #info-body > .info-row:not(.info-row + .info-row),
+  html.webk #info-body > .member-row:not(.member-row + .member-row) { border-start-start-radius: 20px; border-start-end-radius: 20px; padding-top: 12px; min-height: 64px; }
+  html.webk #info-body > .info-row:not(:has(+ .info-row)),
+  html.webk #info-body > .member-row:not(:has(+ .member-row)) { border-end-start-radius: 20px; border-end-end-radius: 20px; padding-bottom: 12px; min-height: 64px; margin-bottom: 10px; }
+  html.webk #info-body > .info-sep { background: transparent; box-shadow: none; height: 0; margin: 0; }
+  html.webk #info-body > .mt-tabs { background: var(--wk-surface); margin: 0 8px; border-radius: 20px 20px 0 0; padding-top: 10px; }
+  html.webk #info-body > .mt-body { background: var(--wk-surface); margin: 0 8px 10px; border-radius: 0 0 20px 20px; overflow: hidden; }
+  html.webk #info-body > .mt-body > .info-row { margin: 0 6px; }
+  html.webk #info-body > .info-section-title { padding: 10px 24px 6px; }
+}
+
+/* ---------- sign-in card ---------- */
+html.webk .auth-card { background: var(--wk-surface); border-radius: 24px; box-shadow: var(--wk-col-shadow); }
+html.webk .auth-card input {
+  min-height: 54px; border-radius: 12px; background: transparent; border: 1px solid var(--wk-input-border); font-size: 16px;
+}
+html.webk .auth-card input:focus { border-color: var(--wk-primary); box-shadow: inset 0 0 0 1px var(--wk-primary); }
+html.webk .auth-card .btn { min-height: 54px; }
+
+/* ---------- less motion ---------- */
+html.webk body.no-anim *, html.webk body.no-anim *::before, html.webk body.no-anim *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  html.webk *, html.webk *::before, html.webk *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* =====================================================================
+   v14.0.89 — the new Telegram Web layout
+   • desktop: the columns float over the wallpaper as rounded cards with
+     the page padding around them; a translucent folders rail at the
+     window's inline-start edge (webk.js), the chat header a floating plate
+   • phones: folder tabs on a rounded plate, the chat header floats too,
+     the emoji panel opens where the keyboard would
+   ===================================================================== */
+html.webk body {
+  --wk-pad: 16px;
+  --wk-rail-w: 0px;
+  --wk-col-sh: 0 0 4px rgba(0, 0, 0, .24);
+  --wk-plate-sh: 0 0 0 1px rgba(255, 255, 255, .04), 0 2px 8px rgba(0, 0, 0, .32);
+  --wk-head-sh: 0 1px 5px -1px rgba(0, 0, 0, .3);
+}
+html.webk body.light {
+  --wk-col-sh: 0 0 4px rgba(0, 0, 0, .1);
+  --wk-plate-sh: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 10px rgba(0, 0, 0, .07);
+  --wk-head-sh: 0 1px 5px -1px rgba(0, 0, 0, .21);
+}
+
+/* ---------- desktop: floating columns ---------- */
+@media (min-width: 821px) {
+  html.webk .main { padding: 0; gap: 0; }
+  html.webk #sidebar {
+    margin: var(--wk-pad) 0; margin-inline-start: calc(var(--wk-pad) + var(--wk-rail-w));
+    border: 0 !important; border-radius: 24px; box-shadow: var(--wk-col-sh);
+    background: var(--wk-surface); overflow: hidden;
+  }
+  html.webk .info-pane {
+    margin: var(--wk-pad); margin-inline-start: 0;
+    border: 0 !important; border-radius: 24px; box-shadow: var(--wk-col-sh); overflow: hidden;
+  }
+  html.webk .settings {
+    top: var(--wk-pad); bottom: var(--wk-pad); inset-inline-start: var(--wk-side-x, var(--wk-pad));
+    width: var(--wk-side-w, 360px); border: 0 !important; border-radius: 24px;
+    box-shadow: var(--wk-col-sh), 0 8px 30px rgba(0, 0, 0, .18); overflow: hidden;
+  }
+  html.webk #pane-resizer {
+    inset-inline-start: calc(var(--wk-side-x, var(--wk-pad)) + var(--pane-w, 360px) + 2px);
+    top: calc(var(--wk-pad) + 24px); bottom: calc(var(--wk-pad) + 24px); width: 12px;
+  }
+  html.webk #pane-resizer::after { inset-inline-start: 5px; border-radius: 2px; }
+
+  /* the chat: header and pinned bars float as plates, as wide as the composer */
+  html.webk .chat-ui { --wk-cw2: min(calc(100% - 2 * var(--wk-pad)), 728px); --wk-cpb: var(--wk-pad); }
+  html.webk body .chat-head {
+    width: var(--wk-cw2); margin: var(--wk-pad) auto 0; box-sizing: border-box;
+    min-height: 52px; padding: 0 6px 0 8px; border-radius: 24px; box-shadow: var(--wk-head-sh);
+  }
+  html.webk .chat-ui > .chat-search, html.webk .chat-ui > .pin-bar {
+    width: var(--wk-cw2); margin: 8px auto 0; box-sizing: border-box;
+    border-radius: 20px; border-top: 0 !important; box-shadow: var(--wk-head-sh);
+  }
+}
+@media (min-width: 821px) and (max-width: 1100px) {
+  html.webk .info-pane {
+    position: fixed; top: var(--wk-pad); bottom: var(--wk-pad); inset-inline-end: var(--wk-pad);
+    margin: 0; width: min(360px, calc(100vw - 2 * var(--wk-pad))); z-index: 40;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+  }
+}
+
+/* ---------- folders rail ---------- */
+#wk-rail { display: none; }
+@media (min-width: 1000px) {
+  html.webk body.wk-has-rail { --wk-rail-w: 80px; }
+  html.webk body.wk-has-rail #wk-rail {
+    display: flex; flex-direction: column; position: absolute; z-index: 3;
+    top: var(--wk-pad); bottom: var(--wk-pad); inset-inline-start: var(--wk-pad); width: 72px;
+    border-radius: 24px; overflow: hidden; isolation: isolate;
+    color: rgba(255, 255, 255, .5); user-select: none; -webkit-user-select: none;
+  }
+  html.webk body.wk-has-rail .fold-scroll,
+  html.webk body.wk-has-rail #folders { display: none !important; }
+  html.webk body.wk-has-rail .side-head > #menu-btn { display: none; }
+  html.webk body.wk-has-rail .side-head { padding-inline-start: 12px; }
+}
+html.webk .wk-rail-bg {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(0, 0, 0, .2);
+  -webkit-backdrop-filter: blur(40px) saturate(1.5); backdrop-filter: blur(40px) saturate(1.5);
+}
+html.webk body:not(.light) .wk-rail-bg { background: rgba(0, 0, 0, .32); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.webk .wk-rail-bg { background: rgba(0, 0, 0, .45); }
+}
+html.webk .wk-rail-list {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: none; overscroll-behavior: contain;
+}
+html.webk .wk-rail-list::-webkit-scrollbar { display: none; }
+html.webk .wk-rail-item {
+  position: relative; flex: none; width: 100%; min-height: 56px; padding: 12px 0; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer;
+  font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: .01em;
+  transition: color .2s var(--wk-ease), background-color .2s var(--wk-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+html.webk .wk-rail-item:hover { background: rgba(255, 255, 255, .08); }
+html.webk .wk-rail-item.on { color: #fff; }
+html.webk .wk-rail-item:focus-visible { outline: 2px solid rgba(255, 255, 255, .7); outline-offset: -4px; border-radius: 16px; }
+html.webk .wk-rail-ic { width: 30px; height: 30px; display: grid; place-items: center; pointer-events: none; }
+html.webk .wk-rail-ic svg { width: 30px; height: 30px; display: block; }
+html.webk .wk-rail-item.on .wk-rail-ic { animation: wkRailOn .32s var(--wk-spring); }
+@keyframes wkRailOn { 0% { transform: scale(.86) } 60% { transform: scale(1.08) } 100% { transform: none } }
+html.webk .wk-rail-emo { font-size: 25px; line-height: 30px; }
+html.webk .wk-rail-tx { max-width: 84%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+html.webk .wk-rail-burger { min-height: 60px; flex: none; }
+html.webk .wk-rail-burger .wk-rail-ic svg { width: 24px; height: 24px; }
+html.webk .wk-rail-burger:hover, html.webk .wk-rail-burger:focus-visible { color: #fff; }
+html.webk .wk-rail-badge {
+  position: absolute; top: 6px; inset-inline-end: 10px; box-sizing: border-box;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: #fff; color: rgba(0, 0, 0, .55); font-size: 12px; line-height: 18px; font-weight: 600;
+  text-align: center; pointer-events: none;
+}
+html.webk body.no-anim .wk-rail-item.on .wk-rail-ic { animation: none; }
+
+/* ---------- folder tabs on a plate (phones, and desktop without the rail) ---------- */
+html.webk .fold-scroll, html.webk #sidebar > .folders {
+  margin: 2px 8px 8px; border-radius: 24px; background: var(--wk-surface);
+  box-shadow: var(--wk-plate-sh); overflow: hidden;
+}
+html.webk .fold-scroll > .folders { margin: 0; border-radius: 0; box-shadow: none; }
+html.webk .folders { padding: 4px; gap: 0; min-height: 48px; box-sizing: border-box; align-items: center; }
+html.webk .folder-tab {
+  height: 40px; padding: 0 14px; margin: 0 2px; border-radius: 20px;
+  font-size: 15px; font-weight: 600; flex: 1 0 auto; justify-content: center;
+}
+html.webk .folder-tab.active::before { background: var(--wk-pill); }
+html.webk .fold-scroll::before { background: linear-gradient(to right, var(--wk-surface), transparent); }
+html.webk .fold-scroll::after { background: linear-gradient(to left, var(--wk-surface), transparent); }
+
+/* ---------- phones: floating chat header & compact bars ---------- */
+@media (max-width: 820px) {
+  html.webk body .chat-head {
+    width: var(--wk-cw2); margin: calc(8px + var(--sat, 0px)) auto 0; box-sizing: border-box;
+    min-height: 52px; padding: 0 4px; padding-top: 0; border-radius: 24px; box-shadow: var(--wk-head-sh);
+  }
+  html.webk .chat-head .back { width: 40px; height: 40px; }
+  html.webk .chat-ui > .chat-search, html.webk .chat-ui > .pin-bar {
+    width: var(--wk-cw2); margin: 8px auto 0; box-sizing: border-box;
+    border-radius: 20px; border-top: 0 !important; box-shadow: var(--wk-head-sh);
+  }
+  html.webk .chat-ui > .pin-bar { min-height: 44px; padding-block: 4px; }
+  /* "not in your contacts": one slim row of actions */
+  html.webk .chat-ui > .pin-bar.contact-bar { min-height: 44px; padding: 2px 4px; gap: 4px; justify-content: center; }
+  html.webk .chat-ui > .pin-bar.contact-bar .pin-body { display: none; }
+  html.webk .contact-bar .cbar-add {
+    flex: 1 1 auto; background: transparent; color: var(--wk-primary); border-radius: 16px;
+    padding: 8px 12px; font-size: 14px; font-weight: 600; letter-spacing: .01em;
+  }
+  html.webk .contact-bar .cbar-add:hover, html.webk .contact-bar .cbar-add:active { background: var(--wk-light-primary); }
+  html.webk .contact-bar .cbar-close { flex: none; width: 36px; height: 36px; }
+}
+@media (min-width: 821px) {
+  html.webk .chat-ui > .pin-bar.contact-bar { padding-block: 4px; min-height: 48px; }
+  html.webk .chat-ui > .pin-bar.contact-bar .pin-label { font-size: 13px; }
+}
+
+/* ---------- emoji / sticker panel (webk.js adds .wk-ep) ---------- */
+html.webk .emoji-panel.wk-ep {
+  display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden;
+  width: min(392px, calc(100% - 20px)); height: min(420px, 62vh);
+  border-radius: 20px; box-shadow: 0 5px 10px 5px rgba(16, 35, 47, .14);
+}
+html.webk body:not(.light) .emoji-panel.wk-ep { box-shadow: 0 5px 18px 4px rgba(0, 0, 0, .4); }
+html.webk .emoji-panel.wk-ep.hidden { display: none; }
+/* v14.0.89: the closed panel keeps its boxes instead of display:none, so
+   opening it again does not rebuild ~1100 emoji cells; content-visibility
+   skips their style, layout and paint while it is closed */
+html.webk #emoji-panel.emoji-panel.wk-ep.hidden {
+  display: flex !important; content-visibility: hidden; visibility: hidden; opacity: 0;
+  pointer-events: none; box-shadow: none !important; transition: none !important; animation: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.webk .wk-ep > .wk-ep-top {
+  order: 1; flex: none; display: flex; align-items: center; gap: 2px;
+  height: 48px; padding: 0 4px; box-sizing: border-box; border-bottom: 1px solid var(--wk-sep);
+}
+html.webk .wk-ep .wk-ep-sbtn, html.webk .wk-ep .wk-ep-qx {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  display: grid; place-items: center; background: transparent; color: var(--wk-sub);
+  transition: background-color .15s var(--wk-ease), color .15s var(--wk-ease);
+}
+html.webk .wk-ep .wk-ep-sbtn:hover, html.webk .wk-ep .wk-ep-qx:hover { background: var(--wk-hover); color: var(--wk-text); }
+html.webk .wk-ep .ep-tabs.wk-ep-cats {
+  flex: 1 1 auto; min-width: 0; height: 100%; display: flex; align-items: center; gap: 2px;
+  border: 0 !important; padding: 0; margin: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  scroll-behavior: smooth; overscroll-behavior: contain;
+}
+html.webk .wk-ep .ep-tabs.wk-ep-cats::-webkit-scrollbar { display: none; }
+html.webk .wk-ep .ep-tab {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--wk-sub);
+  transition: background-color .15s var(--wk-ease), color .15s var(--wk-ease);
+}
+html.webk .wk-ep .ep-tab:hover { background: var(--wk-hover); color: var(--wk-text); }
+html.webk .wk-ep .ep-tab.on { color: var(--wk-primary); background: var(--wk-light-primary); }
+html.webk .wk-ep .ep-tab.on::after { content: none; }
+html.webk .wk-ep:not(.wk-ep-stk) .ep-tab.wk-ep-s,
+html.webk .wk-ep.wk-ep-stk .ep-tab:not(.wk-ep-s),
+html.webk .wk-ep.wk-ep-stk .wk-ep-sbtn { display: none; }
+html.webk .wk-ep > .ep-search {
+  order: 2; flex: none; display: none; align-items: center; gap: 4px;
+  height: 48px; margin: 0; padding: 0 4px; box-sizing: border-box;
+  border: 0; border-bottom: 1px solid var(--wk-sep); border-radius: 0; background: transparent;
+}
+html.webk .wk-ep.wk-ep-q:not(.wk-ep-stk) > .ep-search { display: flex; }
+html.webk .wk-ep.wk-ep-q:not(.wk-ep-stk) > .wk-ep-top { display: none; }
+html.webk .wk-ep > .ep-search .ep-sic { display: none; }
+html.webk .wk-ep > .ep-search input {
+  height: 36px; border-radius: 18px; padding: 0 14px; font-size: 15px;
+  background: var(--wk-input-bg); border: 2px solid var(--wk-input-border); color: var(--wk-text);
+}
+html.webk .wk-ep > .ep-search input:focus { border-color: var(--wk-primary); }
+html.webk .wk-ep > .ep-grid {
+  order: 3; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px 8px 8px; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 2px;
+}
+html.webk .wk-ep > .ep-grid.stickers { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 4px; }
+html.webk .wk-ep .ep-item { min-height: 40px; border-radius: 10px; }
+html.webk .wk-ep .ep-item img.e-img { width: 30px; height: 30px; }
+html.webk .wk-ep > .wk-ep-bot {
+  order: 4; flex: none; position: relative; display: flex; align-items: center; justify-content: center;
+  height: 48px; box-sizing: border-box; border-top: 1px solid var(--wk-sep);
+}
+html.webk .wk-ep .wk-ep-secs { display: flex; align-items: center; gap: 14px; }
+html.webk .wk-ep .wk-ep-sec, html.webk .wk-ep .wk-ep-del {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  display: grid; place-items: center; background: transparent; color: var(--wk-sub);
+  transition: background-color .15s var(--wk-ease), color .15s var(--wk-ease), transform .15s var(--wk-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+html.webk .wk-ep .wk-ep-sec:hover, html.webk .wk-ep .wk-ep-del:hover { background: var(--wk-hover); color: var(--wk-text); }
+html.webk .wk-ep .wk-ep-sec.on { color: var(--wk-primary); background: var(--wk-light-primary); }
+html.webk .wk-ep .wk-ep-sec:active, html.webk .wk-ep .wk-ep-del:active { transform: scale(.9); }
+html.webk .wk-ep .wk-ep-sec svg, html.webk .wk-ep .wk-ep-del svg { width: 24px; height: 24px; }
+html.webk .wk-ep .wk-ep-del { position: absolute; inset-inline-end: 6px; top: 3px; }
+html.webk .wk-ep.wk-ep-stk .wk-ep-del { display: none; }
+html.webk .wk-ep > .ep-reacts.wk-ep-hide { display: none !important; }
+
+@media (max-width: 820px) {
+  html.webk { --epanel-h: clamp(270px, 40vh, 340px); }
+  html.webk .chat-ui > .emoji-panel.wk-ep, html.webk #emoji-panel.wk-ep {
+    position: fixed; inset-inline: 0; top: auto; bottom: 0; z-index: 45;
+    width: 100%; max-width: 100%; height: calc(var(--epanel-h) + var(--sab, 0px)); max-height: none;
+    padding: 0 0 var(--sab, 0px); box-sizing: border-box; border-radius: 0;
+    box-shadow: 0 -1px 0 var(--wk-sep), 0 -6px 18px rgba(0, 0, 0, .08); overflow: hidden;
+  }
+  html.webk .wk-ep > .ep-grid { padding: 4px 6px 6px; }
+  /* the chat rides up on top of the panel */
+  /* (.wk-epr is set by webk.js on the bars after #messages, panels excluded) */
+  html.webk.wk-narrow .chat-ui > .wk-epr {
+    transition: transform .26s var(--wk-decel);
+  }
+  html.webk.wk-narrow body.emoji-open .chat-ui > .wk-epr {
+    transform: translate3d(0, calc(-1 * var(--epanel-h)), 0);
+  }
+  html.webk.wk-ep-open #messages, html.webk.wk-ep-closing #messages {
+    padding-bottom: calc(var(--wk-bot, 0px) + var(--epanel-h) + 10px);
+  }
+  html.webk body.no-anim .chat-ui > .wk-epr { transition: none !important; }
+}
+html.webk .wk-rail-item .wk-rip-w { background: rgba(255, 255, 255, .14); }
+
+/* the "back" arrow is drawn for right-to-left; it points the other way in English */
+html[dir='ltr'] #back > svg, html[dir='ltr'] #settings-close > svg, html[dir='ltr'] .cl-back > svg,
+html[dir='ltr'] .sc-pk-back > svg, html[dir='ltr'] .wk-ep-qx > svg { transform: scaleX(-1); }
+html.webk .wk-ep .stk-item { height: auto; min-height: 0; aspect-ratio: 1; border-radius: 12px; }
+html.webk .wk-ep .stk-item.stk-make { aspect-ratio: 1; }
+html.webk .wk-ep > .ep-grid.wk-ep-all { display: block; position: relative; padding: 0 6px 8px; }
+html.webk .wk-ep-cat { contain: layout style; }
+/* off-screen categories are not styled, laid out or painted until they
+   scroll near (their height is reserved by webk.js) */
+html.webk .wk-ep-all > .wk-ep-cat { content-visibility: auto; }
+html.webk .wk-ep-cat-t {
+  padding: 10px 6px 6px; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--wk-sub);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html.webk .wk-ep-cat-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 2px; }
+html.webk .wk-ep-cat-g .ep-item { width: 100%; height: auto; aspect-ratio: 1; min-height: 0; }

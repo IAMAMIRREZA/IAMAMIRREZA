@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><link rel="stylesheet" href="fx15.css"><style>
+html,body { margin:0; width:100%;height:100%;overflow:hidden;background:transparent }
+#anchor { position:absolute; pointer-events:none; opacity:0 }
+.imessage-screen-fx { position:fixed; inset:0; z-index:2; pointer-events:none }
+</style></head><body><div id="anchor"></div><script src="emoji-map.js"></script><script src="imessage-fx.js"></script><script>
+window.nativeFxStart=function(id,preview,text,r){
+ var a=document.getElementById('anchor');a.style.left=r.x+'px';a.style.top=r.y+'px';a.style.width=Math.max(1,r.w)+'px';a.style.height=Math.max(1,r.h)+'px';
+ return window.iMessageFx.playScreenEffect(id,preview,a,text,{host:document.body});
+};
+</script></body></html>

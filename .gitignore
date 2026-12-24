@@ -1,0 +1,33 @@
+# Runtime and private data
+runtime/
+data.json
+network.json
+.secret*
+uploads/
+backups/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+keystore.properties
+# Dependencies and build outputs
+node_modules/
+.gradle/
+build/
+dist/
+*.apk
+bin/
+mobile/www/
+mobile/android/
+mobile/ios/
+.claude/
+worker/wrangler.toml
+native/local.properties
+native/keystore.properties

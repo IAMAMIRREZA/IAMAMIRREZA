@@ -1,0 +1,50 @@
+/* Final-pass layouts: scoped, theme-aware, usable from 320px to desktop. */
+.server-admin-page{overflow-x:hidden!important;padding:20px!important}
+.admin-console{display:block;column-count:2;column-gap:16px;max-width:1040px;margin:0 auto;padding-bottom:max(30px,env(safe-area-inset-bottom));width:100%;box-sizing:border-box}
+.admin-intro{column-span:all;margin-bottom:16px}.admin-card{break-inside:avoid;page-break-inside:avoid;margin:0 0 16px;display:inline-block;width:100%;box-sizing:border-box}
+.admin-intro h2{font-size:22px;line-height:1.4;margin:0 0 6px}
+.admin-intro p,.admin-hint{color:var(--sub);font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.admin-card{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;align-self:start;box-shadow:0 6px 22px #0000000b}
+.admin-card h3{color:var(--text);font-size:16px;font-weight:650;margin:0 0 10px;line-height:1.5}
+.admin-card>.admin-hint{margin:0 0 16px}
+.admin-form{margin:0;min-width:0}
+.admin-field{display:flex;flex-direction:column;gap:7px;margin:14px 0;min-width:0}
+.admin-field label{display:block;font-weight:550;font-size:14px;line-height:1.5;color:var(--text)}
+.admin-field input,.admin-field textarea{display:block;width:100%;min-width:0;max-width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);font:inherit;font-size:16px;line-height:1.5;box-shadow:none;outline:none;box-sizing:border-box;color-scheme:dark}
+body.light .admin-field input,body.light .admin-field textarea{color-scheme:light}
+.admin-field input:focus,.admin-field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.admin-field input[type=date],.admin-field input[type=datetime-local]{min-height:48px;appearance:none;-webkit-appearance:none;text-align:start}
+.admin-field textarea{resize:vertical;min-height:120px}
+.admin-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;min-width:0}
+.admin-actions .admin-button{width:auto;flex:1 1 150px;min-height:44px;white-space:normal;line-height:1.5;font-size:14px;font-weight:600;background:var(--accent);border-radius:12px}
+.admin-actions .admin-button.danger{background:color-mix(in srgb,var(--danger) 15%,var(--panel));color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 35%,transparent)}
+.admin-button:disabled{cursor:default;opacity:.5}
+.admin-check{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.6;cursor:pointer;min-height:48px;padding:8px 0}
+.admin-check input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.admin-status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent);font-size:13px;line-height:1.65;margin-top:12px}
+.admin-status:empty{display:none}.admin-status.is-error{color:var(--danger)}
+.admin-date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#settings .settings-body{min-width:0;overscroll-behavior:contain}
+#settings .set-field input,#settings .set-field textarea{border-radius:12px;min-width:0}
+#settings .sa-tag{display:inline-flex;width:auto!important;margin-inline:8px;vertical-align:middle;padding:2px 8px;font-size:11px}
+#settings .sr-main{min-width:0;overflow-wrap:anywhere}
+#settings .sr-end{max-width:50%;min-width:0}
+.acc-wrap{z-index:12000!important;padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box}
+.acc-card{width:min(460px,100%);max-height:85dvh;overflow-y:auto;box-sizing:border-box}
+.acc-row{min-height:66px}.acc-x{min-width:44px;min-height:44px}.acc-name{overflow-wrap:anywhere}.acc-mid{min-width:0}.acc-add{min-height:48px}
+.tv-back{position:fixed!important;inset:0!important;z-index:20000!important;width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;background:#05090ff7;padding:64px 12px calc(48px + env(safe-area-inset-bottom));box-sizing:border-box}
+.tv-back .tv-original{position:static!important;display:block!important;object-fit:contain!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;filter:none!important;border-radius:0!important;user-select:none;-webkit-user-drag:none}
+.tv-back .tv-x{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;width:44px;height:44px;border-radius:50%;font-size:22px;background:#ffffff20;color:white}
+.tv-back .tv-count{position:absolute;top:calc(18px + env(safe-area-inset-top));left:60px;right:60px;text-align:center;color:white;font-size:15px;line-height:1.5;white-space:normal}
+.tv-back .tv-bar{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:24px;right:24px;height:4px;overflow:hidden;border-radius:4px;background:#ffffff30}
+.tv-fill{height:100%;background:var(--accent);transition:width .1s linear}
+.tv-note{display:none}.tv-retry{position:absolute;top:50%;max-width:220px}
+.timed-media{position:relative;display:inline-block;max-width:100%;overflow:hidden;background:var(--panel-2);border-radius:14px;cursor:pointer}
+.timed-media img,.timed-media video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;filter:blur(22px)!important;pointer-events:none;user-select:none;display:block}
+.timed-media .mg{width:100%;min-height:140px}.timed-media .med-dl,.timed-media .mg-btn,.timed-media .prg-ring,.timed-media .pip-badge{display:none!important}
+.timed-media .timed-hint{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);text-align:center;background:#0009;border-radius:20px;padding:9px 12px;color:#fff;font-size:13px;pointer-events:none}
+#app-update-notice{position:fixed;z-index:25000;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--panel-2);color:var(--text);border:1px solid var(--accent);border-radius:16px;box-shadow:var(--shadow);padding:12px 16px;max-width:calc(100vw - 24px);width:max-content;font-size:14px}
+#app-update-notice button{background:var(--accent);border-radius:9px;color:#fff;padding:10px 14px;min-height:44px}
+@media(min-width:900px){#settings:has(.server-admin-page){width:min(1080px,calc(100vw - 48px))!important;max-width:none}}
+@media(max-width:700px){.server-admin-page{padding:14px!important}.admin-console{column-count:1;column-gap:0}.admin-card{padding:16px;border-radius:16px}.admin-wide,.admin-intro{grid-column:auto}.admin-intro h2{font-size:20px}.admin-date-grid{grid-template-columns:minmax(0,1fr);gap:0}.admin-actions .admin-button{flex-basis:100%;width:100%}}
+@media(prefers-reduced-motion:reduce){.tv-fill{transition:none}}

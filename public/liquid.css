@@ -1,0 +1,459 @@
+/* =====================================================================
+   liquid.css — v14.0.89  «لیکوئید گلس» (Liquid Glass), written from zero
+
+   Glass is only the navigation layer that floats over the content: the
+   chat header, the composer, the folder rail and tabs, round buttons,
+   menus, sheets, the emoji panel and side panels. Chat bubbles and list
+   rows stay solid, as Apple's guidelines ask.
+
+   Each glass surface is built from:
+     backdrop  blur + saturation (+ lensing on «high»/«max», liquid.js)
+     tint      a thin film of the theme colour
+     rim       a bright crescent on the edge that faces the light
+               (--lq-lx/--lq-ly, moved by liquid.js on «high»/«max»)
+     glow      lights up under the finger (--lq-px/--lq-py/--lq-glow)
+     shadow    soft, deeper for bigger pieces
+
+   Everything is scoped to html.lq (set together with html.webk).
+   Tiers: html[data-lq="lite|balanced|high|max"].
+   ===================================================================== */
+
+@property --lq-lx { syntax: '<number>'; inherits: false; initial-value: .7; }
+@property --lq-ly { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --lq-px { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --lq-py { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --lq-glow { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --lq-tx { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --lq-ty { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+/* ---------------------------------------------------------- tokens */
+html.lq body {
+  --lq-spring: cubic-bezier(.32, 1.42, .5, 1);
+  --lq-soft: cubic-bezier(.22, 1, .36, 1);
+  --lq-out: cubic-bezier(.3, 0, .2, 1);
+  /* dark glass */
+  --lq-fill: rgba(30, 30, 36, .30);
+  --lq-film: rgba(255, 255, 255, .055);
+  --lq-fill-p: rgba(26, 26, 32, .56);
+  --lq-film-p: rgba(255, 255, 255, .04);
+  --lq-hi: rgba(255, 255, 255, .46);
+  --lq-lo: rgba(255, 255, 255, .13);
+  --lq-edge: rgba(255, 255, 255, .09);
+  --lq-sheen: rgba(255, 255, 255, .09);
+  --lq-glow-c: 255, 255, 255;
+  --lq-sh: 0 8px 26px rgba(0, 0, 0, .36), 0 1px 3px rgba(0, 0, 0, .28);
+  --lq-sh-p: 0 22px 60px rgba(0, 0, 0, .46), 0 2px 10px rgba(0, 0, 0, .3);
+  --lq-sat: 1.65;
+  --lq-br: .9;
+  --lq-b-c: calc(8px * var(--lq-blur-scale, 1));
+  --lq-b-p: calc(26px * var(--lq-blur-scale, 1));
+  --lq-ink: var(--wk-text, var(--text));
+  --lq-ink-2: var(--wk-sub, var(--sub));
+  --lq-drop: rgba(255, 255, 255, .13);
+  --lq-drop-hi: rgba(255, 255, 255, .5);
+  --lq-dim: rgba(0, 0, 0, .34);
+}
+html.lq body.light {
+  --lq-fill: rgba(255, 255, 255, .38);
+  --lq-film: rgba(255, 255, 255, .18);
+  --lq-fill-p: rgba(255, 255, 255, .62);
+  --lq-film-p: rgba(255, 255, 255, .16);
+  --lq-hi: rgba(255, 255, 255, .98);
+  --lq-lo: rgba(255, 255, 255, .62);
+  --lq-edge: rgba(255, 255, 255, .42);
+  --lq-sheen: rgba(255, 255, 255, .5);
+  --lq-sh: 0 6px 22px rgba(0, 0, 0, .10), 0 1px 3px rgba(0, 0, 0, .08);
+  --lq-sh-p: 0 20px 56px rgba(0, 0, 0, .14), 0 2px 8px rgba(0, 0, 0, .07);
+  --lq-sat: 1.9;
+  --lq-br: 1.05;
+  --lq-drop: rgba(255, 255, 255, .72);
+  --lq-drop-hi: rgba(255, 255, 255, 1);
+  --lq-dim: rgba(20, 30, 40, .18);
+}
+
+/* ------------------------------------------- material: controls & bars */
+html.lq .chat-ui > .chat-head,
+html.lq .chat-ui > .pin-bar,
+html.lq .chat-ui > .chat-search,
+html.lq .chat-ui > .composer > .lq-pill,
+html.lq .chat-ui > .composer > .send,
+html.lq .chat-ui > .jump-bottom,
+html.lq #new-chat,
+html.lq #wk-rail > .wk-rail-bg,
+html.lq .v88-tb,
+html.lq .date-pill,
+html.lq .toast,
+html.lq.wk-narrow #sidebar > .side-head,
+html.lq.wk-narrow #sidebar > .fold-scroll,
+html.lq .chat-ui > .reply-bar,
+html.lq .chat-ui > .recbar.on {
+  --lq-b: var(--lq-b-c);
+  border: 0 !important;
+  background:
+    radial-gradient(circle at var(--lq-px, 50%) var(--lq-py, 50%), rgba(var(--lq-glow-c), calc(var(--lq-glow, 0) * .34)) 0, rgba(var(--lq-glow-c), 0) calc(24px + var(--lq-glow, 0) * 110px)),
+    linear-gradient(180deg, var(--lq-film), rgba(255, 255, 255, 0) 70%),
+    var(--lq-fill) !important;
+  -webkit-backdrop-filter: blur(var(--lq-b)) saturate(calc(var(--lq-sat) * var(--lq-sat-scale, 1))) brightness(calc(var(--lq-br) * var(--lq-br-scale, 1))) !important;
+  backdrop-filter: blur(var(--lq-b)) saturate(calc(var(--lq-sat) * var(--lq-sat-scale, 1))) brightness(calc(var(--lq-br) * var(--lq-br-scale, 1))) !important;
+  box-shadow:
+    inset calc(var(--lq-lx, .7) * 1.4px) calc(var(--lq-ly, 1) * 1.4px) 0 -.4px var(--lq-hi),
+    inset calc(var(--lq-lx, .7) * -1.1px) calc(var(--lq-ly, 1) * -1.1px) 0 -.4px var(--lq-lo),
+    inset 0 0 0 .6px var(--lq-edge),
+    inset calc(var(--lq-lx, .7) * 7px) calc(var(--lq-ly, 1) * 9px) 16px -12px var(--lq-sheen),
+    var(--lq-sh) !important;
+  transition: --lq-lx .3s linear, --lq-ly .3s linear, transform .5s var(--lq-spring),
+    border-radius .25s var(--lq-out), color .2s, opacity .2s;
+}
+
+/* ------------------------------------------------- material: panels */
+html.lq #menu,
+html.lq .menu,
+html.lq .v88-pk,
+html.lq #drawer-wrap .drawer,
+html.lq .chat-ui > .emoji-panel.wk-ep,
+html.lq #emoji-panel.wk-ep,
+html.lq #overlay > .modal,
+html.lq #gif-panel.on,
+html.lq .gm-back .gm-card,
+html.lq .sec-back .sec-modal,
+html.lq:not(.wk-narrow) #sidebar,
+html.lq:not(.wk-narrow) .info-pane,
+html.lq:not(.wk-narrow) .settings {
+  --lq-b: var(--lq-b-p);
+  border: 0 !important;
+  background:
+    linear-gradient(180deg, var(--lq-film-p), rgba(255, 255, 255, 0) 120px),
+    var(--lq-fill-p) !important;
+  -webkit-backdrop-filter: blur(var(--lq-b)) saturate(calc(var(--lq-sat) * var(--lq-sat-scale, 1))) brightness(calc(var(--lq-br) * var(--lq-br-scale, 1))) !important;
+  backdrop-filter: blur(var(--lq-b)) saturate(calc(var(--lq-sat) * var(--lq-sat-scale, 1))) brightness(calc(var(--lq-br) * var(--lq-br-scale, 1))) !important;
+  box-shadow:
+    inset calc(var(--lq-lx, .7) * 1.3px) calc(var(--lq-ly, 1) * 1.3px) 0 -.4px var(--lq-hi),
+    inset calc(var(--lq-lx, .7) * -1px) calc(var(--lq-ly, 1) * -1px) 0 -.4px var(--lq-lo),
+    inset 0 0 0 .6px var(--lq-edge),
+    var(--lq-sh-p) !important;
+}
+
+/* lensing from liquid.js: «high» bends a lightly blurred backdrop,
+   «max» brings its own frosted core and a crisp, dispersive rim */
+html.lq[data-lq="high"] [data-lqf="1"],
+html.lq[data-lq="high"] :is(#sidebar, #wk-rail > .wk-rail-bg, #menu, #new-chat, #jump-bottom, #toast, #overlay > .modal, #drawer-wrap .drawer, #emoji-panel, #gif-panel, .gm-back .gm-card, .sec-back .sec-modal, .chat-ui > .composer > .lq-pill, .chat-ui > .composer > .send, .chat-ui > .chat-search, .chat-ui > .pin-bar, .chat-ui > .chat-head)[data-lqf="1"] {
+  -webkit-backdrop-filter: blur(calc(var(--lq-b) * .7)) saturate(calc(var(--lq-sat) * var(--lq-sat-scale, 1))) brightness(calc(var(--lq-br) * var(--lq-br-scale, 1))) !important;
+  backdrop-filter: blur(calc(var(--lq-b) * .62)) var(--lq-bf) saturate(calc(var(--lq-sat) * var(--lq-sat-scale, 1))) brightness(calc(var(--lq-br) * var(--lq-br-scale, 1))) !important;
+}
+html.lq[data-lq="max"] [data-lqf="max"],
+html.lq[data-lq="max"] :is(#sidebar, #wk-rail > .wk-rail-bg, #menu, #new-chat, #jump-bottom, #toast, #overlay > .modal, #drawer-wrap .drawer, #emoji-panel, #gif-panel, .gm-back .gm-card, .sec-back .sec-modal, .chat-ui > .composer > .lq-pill, .chat-ui > .composer > .send, .chat-ui > .chat-search, .chat-ui > .pin-bar, .chat-ui > .chat-head)[data-lqf="max"] {
+  -webkit-backdrop-filter: blur(var(--lq-b)) saturate(calc(var(--lq-sat) * var(--lq-sat-scale, 1))) brightness(calc(var(--lq-br) * var(--lq-br-scale, 1))) !important;
+  backdrop-filter: var(--lq-bf) saturate(calc(var(--lq-sat) * var(--lq-sat-scale, 1))) brightness(calc(var(--lq-br) * var(--lq-br-scale, 1))) !important;
+}
+
+/* ===================================================== components */
+
+/* chat header: one capsule; content under it is the chat itself */
+html.lq .chat-ui > .chat-head { border-radius: 999px !important; }
+html.lq .chat-ui > .chat-head .icon-btn,
+html.lq .chat-ui > .composer > .icon-btn { background: transparent !important; }
+html.lq .chat-ui > .chat-head .icon-btn:hover { background: rgba(var(--lq-glow-c), .1) !important; }
+html.lq .chat-ui > .pin-bar, html.lq .chat-ui > .chat-search { border-radius: 22px !important; }
+
+/* composer: the pill is a real element so it can carry its own lens */
+html.lq .chat-ui > .composer::before { display: none !important; }
+html.lq .chat-ui > .composer > .lq-pill {
+  position: absolute; z-index: 0; pointer-events: none; box-sizing: border-box;
+  top: 0; bottom: var(--wk-cpb, 0px); inset-inline-start: 0; inset-inline-end: 56px;
+  border-radius: 24px;
+}
+html.lq .chat-ui > .composer > :not(.lq-pill) { position: relative; z-index: 1; }
+html.lq .chat-ui > .reply-bar:not(.hidden) ~ .composer > .lq-pill,
+html.lq .chat-ui > .recbar.on ~ .composer > .lq-pill { border-radius: 24px !important; }
+html.lq .chat-ui > .composer > .send { border-radius: 50% !important; }
+html.lq .chat-ui > .composer > .send:not(.voice) {
+  --lq-fill: color-mix(in srgb, var(--wk-primary, var(--accent)) 92%, transparent);
+  --lq-film: rgba(255, 255, 255, .22);
+  --lq-hi: rgba(255, 255, 255, .8);
+  --lq-lo: rgba(255, 255, 255, .3);
+  color: #fff !important;
+}
+html.lq .chat-ui > .composer > .send.voice.recording {
+  --lq-fill: color-mix(in srgb, var(--wk-primary, var(--accent)) 94%, transparent);
+  color: #fff !important;
+}
+/* the reply / preview / recording strip floats as its own capsule above */
+html.lq .chat-ui > .reply-bar,
+html.lq .chat-ui > .recbar.on {
+  border-radius: 20px !important;
+  margin-bottom: 6px !important;
+  width: calc(var(--wk-cw2) - 56px) !important;
+}
+
+/* round buttons */
+html.lq .chat-ui > .jump-bottom { border-radius: 50% !important; color: var(--lq-ink) !important; }
+html.lq #new-chat {
+  --lq-fill: color-mix(in srgb, var(--wk-primary, var(--accent)) 92%, transparent);
+  --lq-film: rgba(255, 255, 255, .24);
+  --lq-hi: rgba(255, 255, 255, .85);
+  --lq-lo: rgba(255, 255, 255, .3);
+  border-radius: 50% !important; color: #fff !important;
+}
+/* The ::after mask is the close icon; preserve its currentColor fill. */
+html.lq #new-chat::after { background: currentColor !important; }
+
+/* press: the glass lights up under the finger (liquid.js animates
+   --lq-glow) and round controls flex toward it like a gel */
+html.lq .lq-gel { transform: translate3d(var(--lq-tx), var(--lq-ty), 0) scale(1.12) !important; }
+html.lq .chat-ui > .composer > .send:active,
+html.lq .chat-ui > .jump-bottom:active { transform: none; }
+html.lq .lq-gel:active { transform: translate3d(var(--lq-tx), var(--lq-ty), 0) scale(1.12) !important; }
+
+/* the date while scrolling and toasts: dark glass, light text */
+html.lq .date-pill {
+  --lq-fill: rgba(20, 22, 28, .32); --lq-film: rgba(255, 255, 255, .08);
+  --lq-hi: rgba(255, 255, 255, .5); --lq-lo: rgba(255, 255, 255, .14);
+  color: #fff !important; border-radius: 999px !important;
+}
+html.lq .toast {
+  --lq-fill: rgba(22, 24, 30, .5); --lq-film: rgba(255, 255, 255, .08);
+  --lq-hi: rgba(255, 255, 255, .5); --lq-lo: rgba(255, 255, 255, .14);
+  color: #fff !important; border-radius: 999px !important; padding: 11px 20px !important;
+}
+
+/* folder rail (desktop) */
+html.lq #wk-rail > .wk-rail-bg { border-radius: 26px !important; }
+html.lq #wk-rail { --lq-ink: #fff; }
+html.lq body.light #wk-rail .wk-rail-item { color: rgba(0, 0, 0, .5); }
+html.lq body.light #wk-rail .wk-rail-item.on,
+html.lq body.light #wk-rail .wk-rail-burger { color: rgba(0, 0, 0, .86); }
+html.lq body.light #wk-rail .wk-rail-badge { background: var(--wk-primary, var(--accent)); color: #fff; }
+html.lq #wk-rail .wk-rail-item.on .wk-rail-ic { background: transparent !important; }
+html.lq #wk-rail .wk-rail-item, html.lq #wk-rail .wk-rail-burger { position: relative; z-index: 1; }
+
+/* folder tabs: a capsule, the selection is a sliding drop of glass */
+html.lq .fold-scroll, html.lq #sidebar > .folders { border-radius: 999px !important; }
+html.lq .fold-scroll::before, html.lq .fold-scroll::after { display: none !important; }
+html.lq .folders { position: relative; }
+html.lq .folder-tab { position: relative; z-index: 1; background: transparent !important; }
+html.lq .folder-tab.active::before, html.lq .folder-tab.active::after { opacity: 0 !important; }
+html.lq .folder-tab.active { color: var(--lq-ink) !important; }
+
+html.lq .lq-drop {
+  position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; box-sizing: border-box;
+  border-radius: 999px; opacity: 0;
+  background:
+    radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 60%),
+    var(--lq-drop);
+  box-shadow:
+    inset 1.2px 1.4px 0 -.3px var(--lq-drop-hi),
+    inset -1px -1px 0 -.3px rgba(255, 255, 255, .25),
+    0 2px 8px rgba(0, 0, 0, .14);
+  transition: transform .52s var(--lq-spring), width .52s var(--lq-spring), height .52s var(--lq-spring), opacity .2s;
+  will-change: transform;
+}
+html.lq .lq-drop.lq-still { transition: none !important; }
+html.lq .lq-drop.lq-move { animation: lqDropStretch .5s var(--lq-soft); }
+@keyframes lqDropStretch {
+  0% { scale: 1 1; }
+  30% { scale: 1.12 .86; }
+  65% { scale: .97 1.05; }
+  100% { scale: 1 1; }
+}
+html.lq .lq-drop-y.lq-move { animation-name: lqDropStretchY; }
+@keyframes lqDropStretchY {
+  0% { scale: 1 1; }
+  30% { scale: .88 1.14; }
+  65% { scale: 1.04 .97; }
+  100% { scale: 1 1; }
+}
+html.lq #wk-rail .lq-drop { --lq-drop: rgba(255, 255, 255, .2); border-radius: 14px; }
+html.lq body.light #wk-rail .lq-drop { --lq-drop: rgba(255, 255, 255, .62); }
+
+/* tapback bar & reaction picker */
+html.lq .v88-tb { border-radius: 999px !important; }
+html.lq .v88-pk { border-radius: 24px; }
+html.lq .v88-tbb:hover { background: rgba(var(--lq-glow-c), .14) !important; }
+html.lq .v88-pk-s { background: rgba(var(--lq-glow-c), .1); }
+html.lq body.light .v88-pk-s { background: rgba(0, 0, 0, .06); }
+html.lq .v88-dim { background: var(--lq-dim) !important; }
+
+/* menus & sheets */
+html.lq #menu, html.lq .menu { border-radius: 18px !important; }
+html.lq #menu .mi:hover, html.lq .menu .mi:hover { background: rgba(var(--lq-glow-c), .1) !important; }
+html.lq body.light #menu .mi:hover, html.lq body.light .menu .mi:hover { background: rgba(0, 0, 0, .06) !important; }
+html.lq #drawer-wrap .drawer { border-radius: 22px !important; }
+html.lq #overlay { background: var(--lq-dim) !important; }
+html.lq #overlay > .modal { border-radius: 28px !important; }
+html.lq #overlay > .modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),
+html.lq #overlay > .modal textarea, html.lq #overlay > .modal select {
+  background: rgba(var(--lq-glow-c), .07) !important; border-color: rgba(var(--lq-glow-c), .14) !important;
+}
+html.lq body.light #overlay > .modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),
+html.lq body.light #overlay > .modal textarea, html.lq body.light #overlay > .modal select {
+  background: rgba(255, 255, 255, .55) !important; border-color: rgba(0, 0, 0, .1) !important;
+}
+
+/* emoji / sticker panel */
+html.lq .wk-ep .ep-tab.on, html.lq .wk-ep .wk-ep-sec.on { background: rgba(var(--lq-glow-c), .14) !important; }
+html.lq body.light .wk-ep .ep-tab.on, html.lq body.light .wk-ep .wk-ep-sec.on { background: rgba(255, 255, 255, .7) !important; }
+html.lq .wk-ep > .wk-ep-bot, html.lq .wk-ep > .wk-ep-top { background: transparent !important; }
+html.lq .wk-ep > .ep-search input { background: rgba(var(--lq-glow-c), .08) !important; }
+html.lq body.light .wk-ep > .ep-search input { background: rgba(255, 255, 255, .6) !important; }
+
+/* desktop columns: frosted panes over the wallpaper */
+html.lq:not(.wk-narrow) #sidebar .side-head { background: transparent !important; box-shadow: none !important; }
+html.lq:not(.wk-narrow) #sidebar .search-wrap input,
+html.lq:not(.wk-narrow) #sidebar #search {
+  background: rgba(var(--lq-glow-c), .07) !important; border-color: transparent !important;
+}
+html.lq:not(.wk-narrow) body.light #sidebar .search-wrap input,
+html.lq:not(.wk-narrow) body.light #sidebar #search { background: rgba(255, 255, 255, .6) !important; }
+html.lq:not(.wk-narrow) #sidebar .chat-item:hover { background: rgba(var(--lq-glow-c), .07) !important; }
+html.lq:not(.wk-narrow) body.light #sidebar .chat-item:hover { background: rgba(255, 255, 255, .45) !important; }
+html.lq:not(.wk-narrow) #sidebar .chat-list, html.lq:not(.wk-narrow) #sidebar .chat-item:not(.active) { background-color: transparent !important; }
+html.lq:not(.wk-narrow) .info-pane > *, html.lq:not(.wk-narrow) .settings > * { background-color: transparent; }
+html.lq:not(.wk-narrow) .settings .set-block, html.lq:not(.wk-narrow) .info-pane .info-block {
+  background: rgba(var(--lq-glow-c), .05) !important; border-radius: 18px;
+}
+html.lq:not(.wk-narrow) body.light .settings .set-block,
+html.lq:not(.wk-narrow) body.light .info-pane .info-block { background: rgba(255, 255, 255, .5) !important; }
+html.lq:not(.wk-narrow) .info-pane .info-sep { background: rgba(var(--lq-glow-c), .05) !important; }
+html.lq:not(.wk-narrow) body.light .info-pane .info-sep { background: rgba(0, 0, 0, .035) !important; }
+
+/* ======================================================= phones */
+
+/* the chat list scrolls under a floating header: one capsule with the
+   menu, search and compose, and the folder capsule under it */
+html.lq.wk-narrow #sidebar > .side-head {
+  margin: calc(6px + var(--sat, 0px)) 8px 0 !important;
+  padding: 4px 6px !important; min-height: 52px; box-sizing: border-box;
+  border-radius: 999px !important; z-index: 20;
+}
+html.lq.wk-narrow #sidebar > .side-head .icon-btn { width: 42px; height: 42px; }
+html.lq.wk-narrow #sidebar > .side-head #search {
+  height: 40px; background: rgba(var(--lq-glow-c), .07) !important; border-color: transparent !important;
+}
+html.lq.wk-narrow body.light #sidebar > .side-head #search { background: rgba(0, 0, 0, .045) !important; }
+html.lq.wk-narrow #sidebar > .side-head #search:focus { border-color: var(--wk-primary, var(--accent)) !important; }
+html.lq.wk-narrow #sidebar > .fold-scroll { margin: 8px 8px 6px !important; z-index: 19; }
+html.lq.wk-narrow #sidebar > .stories-tray { position: relative; z-index: 19; }
+/* scrolling down tucks the folder capsule away without moving the list:
+   it only fades and lifts (the old collapse changed the layout height) */
+html.lq.wk-narrow #sidebar > .fold-scroll {
+  transition: transform .42s var(--lq-soft), opacity .26s var(--lq-out) !important;
+}
+html.lq.wk-narrow #sidebar #folders.folders-hidden {
+  margin-top: 0 !important; transform: none !important; opacity: 1 !important; pointer-events: auto !important;
+}
+html.lq.wk-narrow #sidebar.lq-fold-hid > .fold-scroll {
+  transform: translate3d(0, -18px, 0) scale(.92); opacity: 0; pointer-events: none;
+}
+html.lq.wk-narrow #sidebar > #chat-list,
+html.lq.wk-narrow #sidebar > #search-results {
+  margin-top: calc(-1 * var(--lq-side-top, 0px)) !important;
+  padding-top: calc(var(--lq-side-top, 0px) + 2px) !important;
+  scroll-padding-top: calc(var(--lq-side-top, 0px) + 2px);
+}
+/* soft scroll edge: rows fade as they slide under the glass */
+html.lq.wk-narrow #sidebar::before {
+  content: ""; position: absolute; z-index: 18; inset-inline: 0; top: 0; pointer-events: none;
+  height: calc(var(--lq-side-top, 0px) + 10px);
+  transition: height .4s var(--lq-soft);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--wk-surface, var(--bg)) 86%, transparent) 0,
+    color-mix(in srgb, var(--wk-surface, var(--bg)) 42%, transparent) 55%,
+    transparent);
+}
+html.lq.wk-narrow #sidebar.lq-fold-hid::before {
+  height: calc(var(--lq-side-top, 0px) - 44px);
+}
+
+/* ============================================== quality tiers */
+
+/* «سبک»: nothing is blurred; the pieces keep their rim and shade but
+   the film becomes nearly solid so text always reads */
+html.lq[data-lq="lite"] body {
+  --lq-fill: rgba(36, 36, 44, .94); --lq-fill-p: rgba(32, 32, 40, .97);
+  --lq-film: rgba(255, 255, 255, .06); --lq-film-p: rgba(255, 255, 255, .04);
+}
+html.lq[data-lq="lite"] body.light {
+  --lq-fill: rgba(255, 255, 255, .95); --lq-fill-p: rgba(255, 255, 255, .98);
+  --lq-film: rgba(255, 255, 255, .3); --lq-film-p: rgba(255, 255, 255, .2);
+}
+/* (the :not(#…) pair only lifts specificity above every material rule) */
+html.lq[data-lq="lite"]:not(#lq-a):not(#lq-b) body *,
+html.lq[data-lq="lite"]:not(#lq-a):not(#lq-b) body *::before,
+html.lq[data-lq="lite"]:not(#lq-a):not(#lq-b) body *::after {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.lq[data-lq="lite"] .chat-ui > .composer > .send:not(.voice),
+html.lq[data-lq="lite"] #new-chat {
+  --lq-fill: var(--wk-primary, var(--accent));
+}
+html.lq[data-lq="lite"].wk-narrow #sidebar::before {
+  background: linear-gradient(180deg, var(--wk-surface, var(--bg)) 0, var(--wk-surface, var(--bg)) 70%, transparent);
+}
+
+/* «حداکثر»: a richer specular — a second, softer reflection on the far
+   edge, the way light bounces inside a thick lens */
+html.lq[data-lq="max"] body { --lq-sheen: rgba(255, 255, 255, .13); }
+html.lq[data-lq="max"] body.light { --lq-sheen: rgba(255, 255, 255, .62); }
+html.lq[data-lq="max"] [data-lqf="max"] {
+  box-shadow:
+    inset calc(var(--lq-lx, .7) * 1.5px) calc(var(--lq-ly, 1) * 1.5px) 0 -.4px var(--lq-hi),
+    inset calc(var(--lq-lx, .7) * -1.2px) calc(var(--lq-ly, 1) * -1.2px) 0 -.4px var(--lq-lo),
+    inset 0 0 0 .6px var(--lq-edge),
+    inset calc(var(--lq-lx, .7) * 7px) calc(var(--lq-ly, 1) * 9px) 16px -12px var(--lq-sheen),
+    inset calc(var(--lq-lx, .7) * -8px) calc(var(--lq-ly, 1) * -10px) 18px -14px var(--lq-sheen),
+    var(--lq-sh) !important;
+}
+
+/* ================================================ accessibility */
+
+@media (prefers-reduced-transparency: reduce) {
+  html.lq body {
+    --lq-fill: rgba(36, 36, 44, .97); --lq-fill-p: rgba(32, 32, 40, .99);
+    --lq-edge: rgba(255, 255, 255, .16);
+  }
+  html.lq body.light {
+    --lq-fill: rgba(255, 255, 255, .98); --lq-fill-p: #fff;
+    --lq-edge: rgba(0, 0, 0, .1);
+  }
+  html.lq:not(#lq-a):not(#lq-b) body *,
+  html.lq:not(#lq-a):not(#lq-b) body *::before,
+  html.lq:not(#lq-a):not(#lq-b) body *::after {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  html.lq body { --lq-fill: rgba(28, 28, 34, .88); --lq-fill-p: rgba(24, 24, 30, .95); --lq-edge: rgba(255, 255, 255, .42); }
+  html.lq body.light { --lq-fill: rgba(255, 255, 255, .9); --lq-fill-p: rgba(255, 255, 255, .97); --lq-edge: rgba(0, 0, 0, .4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.lq .lq-drop { transition-duration: .01s !important; animation: none !important; }
+  html.lq .lq-gel, html.lq .lq-gel:active { transform: none !important; }
+}
+html.lq body.no-anim .lq-drop { transition: none !important; animation: none !important; }
+html.lq body.no-anim .lq-gel, html.lq body.no-anim .lq-gel:active { transform: none !important; }
+
+/* ===================================== settings: quality chooser */
+.lq-set[hidden] { display: none !important; }
+.lq-set .lq-note {
+  padding: 6px 16px 12px; font-size: 13px; line-height: 1.55;
+  color: var(--wk-sub, var(--sub)); white-space: normal;
+}
+.lq-set .lq-note:empty { display: none; }
+
+/* Compact, keyboard-accessible appearance navigation. */
+.look-tabs { position:relative; display:flex; overflow-x:auto; gap:6px; padding:8px 12px; scrollbar-width:thin; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; }
+.look-tab-indicator { position:absolute; transition:none !important; pointer-events:none; border-radius:999px; background:var(--accent); z-index:0; }
+.look-tab { position:relative; z-index:1; flex:0 0 auto; border:0; border-radius:999px; padding:9px 13px; background:transparent; color:var(--text); cursor:pointer; font:inherit; }
+.look-tab[aria-selected="true"] { background:transparent; color:#fff; }
+.look-tab:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.look-panel[hidden] { display:none !important; }
+
+/* Selection inherits the real header lens; an opaque child used to hide it. */
+html.lq .chat-head > .sel-bar:not(.hidden) { background: transparent !important; border-radius: inherit; }
+
+html.lq #chat-sel-bar:not(.hidden) { background: var(--lq-fill) !important; border-radius: 20px 20px 0 0; }
+html.lq .gm-back, html.lq .sec-back { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--lq-dim); }
+html.lq #gif-panel.on, html.lq .gm-card, html.lq .sec-modal { border-radius: 22px; }
+html.lq #gif-panel .gp-head { background: transparent; border-color: var(--lq-edge); }
+html.lq #gif-panel .gp-add { border-radius: 999px; background: rgba(var(--lq-glow-c), .12); }
+html.lq body.light #gif-panel .gp-add { background: rgba(255,255,255,.55); }

@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/story_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000">
+
+    <!-- Media container for 9:16 content -->
+    <FrameLayout
+        android:id="@+id/story_media_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/story_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter" />
+
+        <VideoView
+            android:id="@+id/story_video"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- Center Loading Spinner -->
+    <ProgressBar
+        android:id="@+id/story_progress_spinner"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <!-- Center Double Tap Like Burst Image -->
+    <ImageView
+        android:id="@+id/story_double_tap_heart"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_heart_filled"
+        android:visibility="gone" />
+
+    <!-- Top Overlay (Segments + Header) -->
+    <LinearLayout
+        android:id="@+id/story_top_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/scrim_top"
+        android:paddingTop="12dp"
+        android:paddingBottom="18dp"
+        android:paddingHorizontal="10dp"
+        android:layoutDirection="locale">
+
+        <!-- Segments Progress Indicator -->
+        <LinearLayout
+            android:id="@+id/story_segments_box"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp" />
+
+        <!-- User Header & Controls -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/story_avatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/avatar_bg"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/story_author_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:shadowColor="#80000000"
+                    android:shadowRadius="3" />
+
+                <TextView
+                    android:id="@+id/story_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="11.5sp"
+                    android:shadowColor="#80000000"
+                    android:shadowRadius="2" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/story_speed_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:paddingHorizontal="10dp"
+                android:gravity="center"
+                android:background="@drawable/pill_glass_head"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:text="1.0x"
+                android:visibility="gone"
+                android:layout_marginEnd="6dp" />
+
+            <ImageButton
+                android:id="@+id/story_add_btn"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="8dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_plus"
+                android:tint="#FFFFFF"
+                android:contentDescription="@string/story_add_action"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/story_menu_btn"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="8dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_more"
+                android:tint="#FFFFFF"
+                android:contentDescription="@string/more_look" />
+
+            <ImageButton
+                android:id="@+id/story_close_btn"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="8dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close"
+                android:tint="#FFFFFF"
+                android:contentDescription="@string/close" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom Controls (Caption & Reply / Like / Share) -->
+    <LinearLayout
+        android:id="@+id/story_bottom_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="@drawable/scrim_bottom"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp"
+        android:paddingHorizontal="12dp">
+
+        <TextView
+            android:id="@+id/story_caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="14.5sp"
+            android:gravity="center"
+            android:layout_marginBottom="12dp"
+            android:shadowColor="#B3000000"
+            android:shadowRadius="4"
+            android:visibility="gone" />
+
+        <!-- Row 1: Viewer Controls (when viewing others' stories) -->
+        <LinearLayout
+            android:id="@+id/story_viewer_controls"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/story_reply_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/composer_bg"
+                android:hint="@string/reply"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#99FFFFFF"
+                android:textSize="14sp"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true" />
+
+            <ImageButton
+                android:id="@+id/story_send_btn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="10dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_send"
+                android:tint="@color/accent"
+                android:contentDescription="@string/send"
+                android:visibility="gone"
+                android:layout_marginStart="6dp" />
+
+            <ImageView
+                android:id="@+id/story_like_btn"
+                android:contentDescription="@string/story_like_action"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="10dp"
+                android:src="@drawable/ic_heart"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginStart="8dp" />
+
+            <ImageButton
+                android:id="@+id/story_share_btn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="11dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_share"
+                android:tint="#FFFFFF"
+                android:contentDescription="@string/story_share_action"
+                android:layout_marginStart="4dp" />
+
+        </LinearLayout>
+
+        <!-- Row 2: Author Controls (when viewing my own story) -->
+        <LinearLayout
+            android:id="@+id/story_author_controls"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <!-- Views & Likes Pill with clean vector icons -->
+            <LinearLayout
+                android:id="@+id/story_views_pill"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/pill_glass_head"
+                android:paddingHorizontal="14dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_eye"
+                    android:tint="#FFFFFF" />
+
+                <TextView
+                    android:id="@+id/story_views_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="6dp"
+                    android:text="0" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="14dp"
+                    android:background="#33FFFFFF"
+                    android:layout_marginHorizontal="10dp" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_heart_filled" />
+
+                <TextView
+                    android:id="@+id/story_likes_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="6dp"
+                    android:text="0" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Direct Delete Button for Story Author -->
+            <ImageButton
+                android:id="@+id/story_delete_btn"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:padding="10dp"
+                android:background="@drawable/pill_glass_head"
+                android:src="@drawable/ic_trash"
+                android:tint="#FF3B30"
+                android:contentDescription="@string/delete_story"
+                android:layout_marginEnd="8dp" />
+
+            <!-- Share Button for Author -->
+            <ImageButton
+                android:id="@+id/story_author_share_btn"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:padding="10dp"
+                android:background="@drawable/pill_glass_head"
+                android:src="@drawable/ic_share"
+                android:tint="#FFFFFF"
+                android:contentDescription="@string/story_share_action" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

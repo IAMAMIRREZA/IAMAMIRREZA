@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bubble_max">290dp</dimen>
+
+    <dimen name="panel_h">340dp</dimen>
+    <dimen name="sticker_sheet_h">380dp</dimen>
+
+    <dimen name="call_avatar">104dp</dimen>
+    <dimen name="call_avatar_text">38sp</dimen>
+    <dimen name="call_top_gap">38dp</dimen>
+    <dimen name="call_bottom_gap">30dp</dimen>
+
+    <dimen name="intro_art">140dp</dimen>
+    <dimen name="intro_halo">208dp</dimen>
+    <dimen name="intro_gap">26dp</dimen>
+    <dimen name="intro_title">23sp</dimen>
+    <dimen name="intro_btn_gap">30dp</dimen>
+
+    <dimen name="login_logo">124dp</dimen>
+    <dimen name="login_hero">92dp</dimen>
+    <dimen name="login_mark">58dp</dimen>
+    <dimen name="login_top">36dp</dimen>
+    <dimen name="login_title">25sp</dimen>
+    <dimen name="login_side">22dp</dimen>
+
+    <dimen name="profile_avatar">96dp</dimen>
+    <dimen name="profile_avatar_text">38sp</dimen>
+
+    <!-- Portrait defaults (landscape overrides in values-land) -->
+    <dimen name="row_h">64dp</dimen>
+    <dimen name="avatar">48dp</dimen>
+    <dimen name="avatar_text">17sp</dimen>
+    <dimen name="head_h">56dp</dimen>
+    <dimen name="tab_h">52dp</dimen>
+    <dimen name="folder_h">42dp</dimen>
+    <dimen name="composer_min">52dp</dimen>
+    <dimen name="msg_gap">4dp</dimen>
+    <dimen name="list_pad">8dp</dimen>
+    <dimen name="day_gap">10dp</dimen>
+    <dimen name="fab">56dp</dimen>
+    <dimen name="sheet_max_h">320dp</dimen>
+    <dimen name="peek_max_h">280dp</dimen>
+    <dimen name="announce_pad">20dp</dimen>
+    <dimen name="al_key">64dp</dimen>
+    <dimen name="al_key_text">24sp</dimen>
+    <dimen name="al_gap">12dp</dimen>
+</resources>

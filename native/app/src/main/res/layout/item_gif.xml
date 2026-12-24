@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="3dp">
+
+    <ImageView
+        android:id="@+id/gif_img"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:background="@color/panel2"
+        android:contentDescription="@string/attach_gif" />
+
+    <ImageView
+        android:id="@+id/gif_del"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="4dp"
+        android:padding="5dp"
+        android:background="@drawable/dot_dim"
+        android:src="@drawable/ic_trash"
+        android:tint="@color/white"
+        android:contentDescription="@string/chat_delete" />
+
+</FrameLayout>

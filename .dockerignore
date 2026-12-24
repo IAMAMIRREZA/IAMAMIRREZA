@@ -1,0 +1,26 @@
+# چیزهایی که به داخلِ ایمیج نمی‌روند: سورسِ اندروید و ابزارهای توسعه
+# چند صد مگ‌اند و سرور به هیچ‌کدام کار ندارد. داده‌ها هم volume می‌شوند،
+# پس نسخهٔ کوپی‌شده‌شان در ایمیج فقط گمراه‌کننده است.
+native/
+mobile/
+tools/
+.claude/
+runtime/
+uploads/
+data.json
+.secret
+*.apk
+*.zip
+release/
+backups/
+bin/
+worker/
+dlist/
+bugshot/
+install/
+qa/
+.git/
+.gitignore
+Dockerfile
+.dockerignore
+docker-compose.yml

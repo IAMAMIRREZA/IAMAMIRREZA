@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tab_bar"
+    android:layout_width="match_parent"
+    android:layout_height="62dp"
+    android:layout_gravity="bottom"
+    android:layoutDirection="locale"
+    android:background="@drawable/tab_bar_bg"
+    android:elevation="6dp"
+    android:paddingHorizontal="6dp">
+
+    <!-- tanha chizi ke harekat mikonad: ghorse entekhab -->
+    <View
+        android:id="@+id/tab_pill_view"
+        android:layout_width="72dp"
+        android:layout_height="48dp"
+        android:layout_gravity="left|center_vertical"
+        android:background="@drawable/tab_pill"
+        android:visibility="invisible" />
+
+    <LinearLayout
+        android:id="@+id/tab_row"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:id="@+id/tab_contacts"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/tab_contacts_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_contacts"
+                android:contentDescription="@string/contacts" />
+
+            <TextView
+                android:id="@+id/tab_contacts_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:duplicateParentState="true"
+                android:includeFontPadding="false"
+                android:text="@string/contacts"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tab_chats"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/tab_chats_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_chats"
+                android:contentDescription="@string/chats" />
+
+            <TextView
+                android:id="@+id/tab_chats_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:duplicateParentState="true"
+                android:includeFontPadding="false"
+                android:text="@string/chats"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tab_settings"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/tab_settings_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_settings"
+                android:contentDescription="@string/settings" />
+
+            <TextView
+                android:id="@+id/tab_settings_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:duplicateParentState="true"
+                android:includeFontPadding="false"
+                android:text="@string/settings"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

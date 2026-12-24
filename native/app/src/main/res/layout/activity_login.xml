@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/login_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:id="@+id/login_col"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layoutDirection="locale"
+        android:paddingHorizontal="@dimen/login_side"
+        android:paddingTop="@dimen/login_top"
+        android:paddingBottom="26dp">
+
+        <FrameLayout
+            android:id="@+id/logo_wrap"
+            android:layout_width="@dimen/login_logo"
+            android:layout_height="@dimen/login_logo"
+            android:layout_marginBottom="16dp">
+
+            <View
+                android:id="@+id/logo_glow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/login_glow" />
+
+            <FrameLayout
+                android:id="@+id/logo_hero"
+                android:layout_width="@dimen/login_hero"
+                android:layout_height="@dimen/login_hero"
+                android:layout_gravity="center"
+                android:background="@drawable/login_hero"
+                android:elevation="6dp">
+
+                <ImageView
+                    android:id="@+id/logo_img"
+                    android:layout_width="@dimen/login_mark"
+                    android:layout_height="@dimen/login_mark"
+                    android:layout_gravity="center"
+                    android:src="@drawable/logo_foreground"
+                    android:contentDescription="@string/app_name" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/login_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/text"
+            android:textSize="@dimen/login_title"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/login_sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/login_tagline"
+            android:textColor="@color/sub"
+            android:textSize="13.5sp"
+            android:gravity="center"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp" />
+
+        <LinearLayout
+            android:id="@+id/login_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/login_card"
+            android:elevation="2dp"
+            android:padding="16dp">
+
+            <EditText
+                android:id="@+id/server_input"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/field_bg"
+                android:hint="@string/server_address"
+                android:inputType="textUri"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="14.5sp"
+                android:textDirection="ltr"
+                android:paddingHorizontal="14dp" />
+
+            <TextView android:tag="accent"
+                android:id="@+id/test_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:text="@string/test_connection"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:paddingVertical="7dp"
+                android:paddingHorizontal="3dp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/name_input"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/field_bg"
+                android:hint="@string/name"
+                android:inputType="textPersonName"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="14.5sp"
+                android:paddingHorizontal="14dp"
+                android:visibility="gone"
+                android:layout_marginBottom="9dp" />
+
+            <EditText
+                android:id="@+id/user_input"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/field_bg"
+                android:hint="@string/username"
+                android:inputType="text"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="14.5sp"
+                android:paddingHorizontal="14dp"
+                android:layout_marginBottom="9dp" />
+
+            <LinearLayout
+                android:id="@+id/phone_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false"
+                android:visibility="gone"
+                android:layout_marginBottom="9dp">
+
+                <Spinner
+                    android:id="@+id/phone_country"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/field_bg"
+                    android:paddingHorizontal="10dp" />
+
+                <EditText
+                    android:id="@+id/phone_input"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1.2"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/field_bg"
+                    android:hint="@string/phone_number"
+                    android:inputType="phone"
+                    android:textDirection="ltr"
+                    android:textColor="@color/text"
+                    android:textColorHint="@color/sub"
+                    android:textSize="14.5sp"
+                    android:paddingHorizontal="14dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/phone_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/phone_optional_note"
+                android:textColor="@color/sub"
+                android:textSize="11.5sp"
+                android:lineSpacingMultiplier="1.35"
+                android:visibility="gone"
+                android:layout_marginBottom="9dp" />
+
+            <EditText
+                android:id="@+id/pass_input"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/field_bg"
+                android:hint="@string/password"
+                android:inputType="textPassword"
+                android:textDirection="ltr"
+                android:importantForAutofill="no"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="14.5sp"
+                android:paddingHorizontal="14dp"
+                android:layout_marginBottom="14dp" />
+
+            <Button
+                android:id="@+id/submit_btn"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/btn_accent"
+                android:text="@string/login"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:elevation="1dp"
+                android:stateListAnimator="@null" />
+
+            <TextView
+                android:id="@+id/error_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/danger"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:paddingTop="10dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView android:tag="accent"
+            android:id="@+id/toggle_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_account_register"
+            android:textColor="@color/accent"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:padding="16dp" />
+
+        <TextView
+            android:id="@+id/login_foot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/login_offline_note"
+            android:textColor="@color/sub"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:alpha="0.9" />
+
+    </LinearLayout>
+</ScrollView>

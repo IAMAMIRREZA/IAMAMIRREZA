@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تشخیص سرور</title>
+<style>
+  body { font: 15px/1.7 -apple-system, system-ui, sans-serif; background: #0f1620; color: #e6edf3; margin: 0; padding: 16px; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  .row { padding: 8px 10px; border-radius: 10px; background: #1a2430; margin-bottom: 8px; word-break: break-all; }
+  .ok { border-inline-start: 4px solid #33c481; }
+  .er { border-inline-start: 4px solid #e5534b; }
+  .ms { color: #8aa0b5; font-size: 13px; }
+  button { font: inherit; background: #2f7fe0; color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; margin: 4px 4px 12px 0; }
+</style>
+</head>
+<body>
+<h1>تشخیص سرور و سرعت</h1>
+<p class="ms">این صفحه هیچ اسکریپتی از برنامه را بار نمی‌کند و سرویس‌ورکر را هم غیرفعال می‌کند. اگر این صفحه کار کند ولی برنامه فریز شود، مشکل از خود سرور نیست.</p>
+<button id="run">اجرای تست</button>
+<button id="clean">پاک‌سازی کش و سرویس‌ورکر</button>
+<div id="out"></div>
+<script>
+var out = document.getElementById('out')
+function line (ok, label, extra) {
+  var d = document.createElement('div')
+  d.className = 'row ' + (ok ? 'ok' : 'er')
+  d.innerHTML = '<b>' + label + '</b><div class="ms">' + (extra || '') + '</div>'
+  out.appendChild(d)
+}
+async function timed (label, fn) {
+  var t = Date.now()
+  try {
+    var r = await fn()
+    line(true, label + ' — ' + (Date.now() - t) + ' ms', typeof r === 'string' ? r.slice(0, 300) : JSON.stringify(r).slice(0, 300))
+    return r
+  } catch (e) {
+    line(false, label + ' — ' + (Date.now() - t) + ' ms', String(e && e.message || e))
+    return null
+  }
+}
+async function jget (path, opt) {
+  var r = await fetch(path, opt)
+  var t = await r.text()
+  var j = null
+  try { j = JSON.parse(t) } catch (e) {}
+  if (!r.ok && !j) throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 120))
+  return j || t
+}
+document.getElementById('run').onclick = async function () {
+  out.innerHTML = ''
+  line(true, 'مرورگر', navigator.userAgent)
+  await timed('health', function () { return jget('/api/health') })
+  var name = 'diag' + Math.floor(Math.random() * 100000)
+  var reg = await timed('register (' + name + ')', function () {
+    return jget('/api/v1/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: name, pass: 'pass1234' }) })
+  })
+  await timed('register duplicate (باید خطا بدهد)', function () {
+    return jget('/api/v1/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: name, pass: 'pass1234' }) })
+  })
+  if (reg && reg.token) {
+    var h = { 'content-type': 'application/json', authorization: 'Bearer ' + reg.token }
+    await timed('sync', function () { return jget('/api/v1/sync', { headers: h }) })
+    await timed('sync (بار دوم)', function () { return jget('/api/v1/sync', { headers: h }) })
+    await timed('profile username', function () {
+      return jget('/api/v1/profile', { method: 'POST', headers: h, body: JSON.stringify({ username: name }) })
+    })
+    await timed('me', function () { return jget('/api/v1/me', { headers: h }) })
+    await timed('send message (public)', function () {
+      return jget('/api/v1/messages', { method: 'POST', headers: h, body: JSON.stringify({ chatId: 'public', text: 'diag ' + Date.now() }) })
+    })
+    await timed('messages (public)', function () { return jget('/api/v1/messages?chatId=public&limit=20', { headers: h }) })
+    await timed('folders', function () { return jget('/api/v1/folders', { headers: h }) })
+    await timed('saved', function () { return jget('/api/v1/saved', { headers: h }) })
+    await timed('contacts', function () { return jget('/api/v1/contacts', { headers: h }) })
+  }
+  line(true, 'پایان تست', 'هر خط قرمز یعنی همان مسیر مشکل دارد. عدد میلی‌ثانیه سرعت واقعی سرور است.')
+}
+document.getElementById('clean').onclick = async function () {
+  out.innerHTML = ''
+  try {
+    if (navigator.serviceWorker) {
+      var rs = await navigator.serviceWorker.getRegistrations()
+      for (var i = 0; i < rs.length; i++) await rs[i].unregister()
+      line(true, 'سرویس‌ورکر پاک شد', rs.length + ' مورد')
+    }
+    if (window.caches) {
+      var ks = await caches.keys()
+      for (var j = 0; j < ks.length; j++) await caches.delete(ks[j])
+      line(true, 'کش پاک شد', ks.join(', '))
+    }
+    try { localStorage.clear() } catch (e) {}
+    line(true, 'حالا برنامه را باز کنید', '/?v=' + Date.now())
+  } catch (e) { line(false, 'خطا', String(e)) }
+}
+</script>
+</body>
+</html>

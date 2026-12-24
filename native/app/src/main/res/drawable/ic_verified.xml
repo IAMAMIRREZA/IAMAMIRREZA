@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Starburst / circle background in Telegram verification blue -->
+    <path
+        android:fillColor="#3390EC"
+        android:pathData="M12,2c5.52,0 10,4.48 10,10s-4.48,10 -10,10S2,17.52 2,12 6.48,2 12,2z" />
+    <!-- White checkmark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9.86,15.74L6.12,12l-1.41,1.41 5.15,5.15 10.02,-10.02 -1.41,-1.41z" />
+</vector>

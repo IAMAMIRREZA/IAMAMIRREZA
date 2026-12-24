@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    android:background="@color/bg">
+
+    <ImageView
+        android:id="@+id/al_blob1"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_gravity="start|top"
+        android:layout_marginStart="-110dp"
+        android:layout_marginTop="-120dp"
+        android:alpha="0.16"
+        android:src="@drawable/al_badge"
+        android:importantForAccessibility="no" />
+
+    <ImageView
+        android:id="@+id/al_blob2"
+        android:layout_width="270dp"
+        android:layout_height="270dp"
+        android:layout_gravity="end|bottom"
+        android:layout_marginEnd="-100dp"
+        android:layout_marginBottom="-90dp"
+        android:alpha="0.13"
+        android:src="@drawable/al_badge"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:id="@+id/al_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="22dp"
+        android:paddingVertical="18dp">
+
+        <FrameLayout
+            android:layout_width="104dp"
+            android:layout_height="104dp">
+
+            <ImageView
+                android:id="@+id/al_pulse1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:src="@drawable/al_pulse"
+                android:tag="accent"
+                android:importantForAccessibility="no" />
+
+            <ImageView
+                android:id="@+id/al_pulse2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:src="@drawable/al_pulse"
+                android:tag="accent"
+                android:importantForAccessibility="no" />
+
+            <FrameLayout
+                android:id="@+id/al_badge"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_gravity="center"
+                android:background="@drawable/al_badge">
+
+                <ImageView
+                    android:id="@+id/al_badge_icon"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_lock"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/al_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/applock_title"
+            android:textColor="@color/text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/al_sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:minHeight="20dp"
+            android:text="@string/applock_enter_pin"
+            android:textColor="@color/sub"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:id="@+id/al_dots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal"
+            android:layoutDirection="ltr" />
+
+        <LinearLayout
+            android:id="@+id/al_pad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:layoutDirection="ltr" />
+
+        <LinearLayout
+            android:id="@+id/al_bio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/al_bio_bg"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="10dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/al_bio_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:tag="accent"
+                android:src="@drawable/ic_fingerprint"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/al_bio_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:tag="accent-text"
+                android:text="@string/applock_unlock_bio"
+                android:textColor="@color/accent"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

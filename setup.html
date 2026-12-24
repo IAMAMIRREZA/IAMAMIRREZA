@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای جامع راه‌اندازی سرور اختصاصی پیام‌رسان</title>
+  <style>
+    @font-face {
+      font-family: 'AppFont';
+      src: url('public/fonts/vazirmatn.woff2') format('woff2'), url('public/fonts/iransans.ttf') format('truetype');
+      font-weight: 100 900;
+    }
+    :root {
+      --bg: #0b1118;
+      --card: rgba(22, 34, 48, 0.85);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #3390ec;
+      --green: #2ecc71;
+      --text: #ffffff;
+      --sub: #8d9ba8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'AppFont', sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 16px 60px;
+    }
+    .wrap { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 20px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(51, 144, 236, 0.22) 0%, rgba(46, 204, 113, 0.12) 100%);
+      border: 1px solid rgba(51, 144, 236, 0.4);
+      padding: 24px;
+      border-radius: 24px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--sub); font-size: 0.95rem; line-height: 1.6; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .tab-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tab-content { display: none; flex-direction: column; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
+    .tab-content.active { display: flex; }
+    .box { background: rgba(0,0,0,0.3); padding: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    code { font-family: monospace; direction: ltr; display: inline-block; color: var(--accent); font-weight: bold; }
+    pre { background: #000; padding: 12px; border-radius: 10px; color: #a6e22e; direction: ltr; font-family: monospace; overflow-x: auto; margin: 8px 0; }
+    .btn-main {
+      background: var(--green);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>مرکز انتخاب و راه‌اندازی سرور پیام‌رسان</h1>
+      <p>سرور اختصاصی مستقل، بدون نیاز به اینترنت بین‌الملل، بدون تانل خارجی، آماده برای کار در زمان قطعی سراسری اینترنت و شبکه ملی اطلاعات</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab(0)">۱. ویندوز سرور (اینترانت کشوری)</button>
+      <button class="tab-btn" onclick="showTab(1)">۲. هات‌اسپات ویندوز (بدون مودم)</button>
+      <button class="tab-btn" onclick="showTab(2)">۳. سرور مجازی (Linux VPS)</button>
+      <button class="tab-btn" onclick="showTab(3)">۴. داکر (Docker Compose)</button>
+    </div>
+
+    <!-- Tab 1: Windows Server (National Network / LAN) -->
+    <div class="tab-content active" id="tab-0">
+      <h2 style="color:var(--accent)">روش ۱: تبدیل کامپیوتر شخصی ویندوز به سرور اصلی</h2>
+      <p style="color:var(--sub);line-height:1.7">در این حالت کامپیوتر شما سرور اصلی است و تمام گوشی‌ها و سیستم‌های دیگر به آن وصل می‌شوند.</p>
+      <div class="box">
+        <strong>گام اول: اجرای سرور با یک کلیک</strong>
+        <p>فایل <code>run-server.bat</code> را در پوشه سرور اجرا کنید. فایروال ویندوز خودکار تنظیم شده و داشبورد باز می‌شود.</p>
+      </div>
+      <div class="box">
+        <strong>گام دوم: اتصال گوشی و کلاینت‌ها</strong>
+        <p>• <b>در خانه یا محل کار (Wi-Fi مشترک):</b> آدرس IP شبکه محلی (مثل <code>http://192.168.1.X:3000</code>) را در مرورگر یا در فیلد سرور اپلیکیشن اندروید وارد کنید.</p>
+        <p style="margin-top:6px">• <b>فراتر از خانه در سطح کشور (اینترانت ملی):</b> پورت 3000 را روی مودم خود Port Forward کنید. هر فردی با آی‌پی استاتیک یا عمومی مودم شما به سرور وصل خواهد شد.</p>
+      </div>
+      <a href="http://localhost:3000/status" target="_blank" class="btn-main">ورود به داشبورد و کنترل سرور (localhost:3000)</a>
+    </div>
+
+    <!-- Tab 2: Windows Hotspot (Zero Router) -->
+    <div class="tab-content" id="tab-1">
+      <h2 style="color:var(--accent)">روش ۲: وای‌فای هات‌اسپات کامپیوتر (۱۰۰٪ مستقل — بدون نیاز به هیچ مودمی)</h2>
+      <p style="color:var(--sub);line-height:1.7">بهترین روش برای شرایطی که سیم تلفن، کابل یا برق مودم قطع شده و مودمی وجود ندارد.</p>
+      <div class="box">
+        <strong>گام اول: روشن کردن هات‌اسپات ویندوز</strong>
+        <p>در ویندوز کلید <code>Win + I</code> را بزنید، به بخش <b>Network & internet</b> بروید و گزینه <b>Mobile hotspot</b> را روشن (On) کنید.</p>
+      </div>
+      <div class="box">
+        <strong>گام دوم: اتصال و چت</strong>
+        <p>گوشی‌های دیگر به وای‌فای کامپیوتر وصل می‌شوند و آدرس زیر را در مرورگر یا اپ اندروید باز می‌کنند:</p>
+        <pre>http://192.168.137.1:3000</pre>
+        <p>بدون یک بایت اینترنت و بدون حتی روشن بودن مودم، کل پیام‌رسان با چت صوتی و انتقال فایل کار می‌کند!</p>
+      </div>
+    </div>
+
+    <!-- Tab 3: Linux VPS -->
+    <div class="tab-content" id="tab-2">
+      <h2 style="color:var(--accent)">روش ۳: سرور مجازی لینوکس (VPS ایران یا خارج)</h2>
+      <p style="color:var(--sub);line-height:1.7">برای راه‌اندازی سرور دائمی ۲۴ ساعته با آی‌پی ثابت در مراکز داده داخلی (دیتاسنترهای ایران مانند آسیاتک، افرانت، شاتل و...).</p>
+      <div class="box">
+        <strong>گام اول: آپلود و اجرای خودکار</strong>
+        <p>فایل‌های سرور را روی VPS آپلود کرده و دستور زیر را اجرا کنید:</p>
+        <pre>chmod +x setup-vps.sh && ./setup-vps.sh</pre>
+        <p>اسکریپت نود جی‌اس را بررسی کرده، فایروال را باز می‌کند و سرور را به عنوان سرویس خودکار سیستم (systemd) ثبت و اجرا می‌کند.</p>
+      </div>
+    </div>
+
+    <!-- Tab 4: Docker -->
+    <div class="tab-content" id="tab-3">
+      <h2 style="color:var(--accent)">روش ۴: کانتینر داکر (Docker Compose)</h2>
+      <p style="color:var(--sub);line-height:1.7">اجرای ایزوله و یکدست روی هر سروری که داکر دارد.</p>
+      <div class="box">
+        <p>دستور زیر را در ترمینال اجرا فرمایید:</p>
+        <pre>docker compose up -d</pre>
+        <p>داده‌ها، حساب‌ها و پیام‌ها در فایل <code>data.json</code> و پوشه <code>uploads/</code> در سیستم شما ذخیره می‌مانند.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(idx) {
+      document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx))
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === idx))
+    }
+  </script>
+</body>
+</html>

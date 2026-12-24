@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowAnimationStyle">@style/AppWindowAnim</item>
+        <item name="fontFamily">@font/appfa</item>
+        <item name="android:fontFamily">@font/appfa</item>
+        <item name="android:textViewStyle">@style/AppText</item>
+        <item name="editTextStyle">@style/AppEdit</item>
+        <item name="android:editTextStyle">@style/AppEdit</item>
+        <item name="buttonStyle">@style/AppButton</item>
+        <item name="android:buttonStyle">@style/AppButton</item>
+        <item name="borderlessButtonStyle">@style/AppButtonBorderless</item>
+        <item name="alertDialogTheme">@style/AppDialog</item>
+        <item name="android:alertDialogTheme">@style/AppDialog</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/panel</item>
+        <item name="android:navigationBarColor">@color/panel</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/sub</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

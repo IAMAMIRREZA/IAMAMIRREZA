@@ -1,0 +1,62 @@
+# قواعدِ کشِ فایل‌های ایستا برای Cloudflare Workers Assets.
+#
+# مهم: وقتی [assets] در wrangler.toml هست، کلادفلر فایلِ موجود را پیش از
+# اجرای ورکر و از خودِ لبه سرو می‌کند؛ یعنی هدرهایی که در src/index.js
+# می‌گذاریم برای این فایل‌ها هیچ‌وقت اجرا نمی‌شوند. پیش‌فرضِ کلادفلر هم
+# «max-age=0, must-revalidate» است، پس مرورگر برای هر ۳۵ فایل js/css در هر
+# بار باز کردنِ برنامه یک درخواستِ اعتبارسنجی می‌فرستاد — روی اینترنت موبایل
+# همین چند ثانیه معطلی بود. این فایل تنها جای درستِ این تنظیم است.
+#
+# همهٔ نشانی‌ها از ۱۲٫۶۰ شمارهٔ نسخه دارند (app.js?v=12600)، پس کشِ یک‌ساله
+# بی‌خطر است: با هر آپدیت شمارهٔ نسخه عوض می‌شود و نشانی تازه است.
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/emoji/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ۱۲٫۷۱ — ستِ اپل. تصویرها هرگز عوض نمی‌شوند (نامشان همان کدِ یونیکد است)،
+# پس کشِ یک‌ساله و immutable درست است. این خط لازم است چون قاعدهٔ /*.png
+# پایین‌تر فقط یک هفته کش می‌دهد و ۳٬۷۸۵ فایل هر هفته دوباره اعتبارسنجی
+# می‌شدند — همان چیزی که «ناپدید شدن با جابه‌جایی» را می‌ساخت.
+/emoji-apple/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/stickers/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.svg
+  Cache-Control: public, max-age=604800
+
+/*.png
+  Cache-Control: public, max-age=604800
+
+/emoji-map.json
+  Cache-Control: public, max-age=604800
+
+/emoji-apple-map.json
+  Cache-Control: public, max-age=604800
+
+# این دو هرگز کش نمی‌شوند: index.html نشانی‌های ?v= را در خود دارد و
+# sw.js فهرستِ پیش‌بارگیری را — اگر کهنه بمانند، آپدیت هیچ‌وقت نمی‌رسد.
+/
+  Cache-Control: no-store, must-revalidate
+
+/index.html
+  Cache-Control: no-store, must-revalidate
+
+/sw.js
+  Cache-Control: no-store, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600

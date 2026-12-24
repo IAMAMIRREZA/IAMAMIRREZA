@@ -1,0 +1,6 @@
+{
+  "name": "messenger-worker",
+  "version": "14.1.1",
+  "private": true,
+  "type": "module"
+}

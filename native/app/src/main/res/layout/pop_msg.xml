@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pop_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale">
+
+    <LinearLayout
+        android:id="@+id/pop_wrap"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginHorizontal="10dp">
+
+        <HorizontalScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:background="@drawable/pop_pill"
+            android:layout_marginBottom="8dp"
+            android:paddingHorizontal="6dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="5dp">
+
+            <TextView
+                android:id="@+id/pop_q0"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="👍"
+                android:textSize="22sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+            <TextView
+                android:id="@+id/pop_q1"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="❤️"
+                android:textSize="22sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+            <TextView
+                android:id="@+id/pop_q2"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="🔥"
+                android:textSize="22sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+            <TextView
+                android:id="@+id/pop_q3"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="😂"
+                android:textSize="22sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+            <TextView
+                android:id="@+id/pop_q4"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="😮"
+                android:textSize="22sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+            <TextView
+                android:id="@+id/pop_q5"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="😢"
+                android:textSize="22sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_more"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="7dp"
+                android:src="@drawable/ic_more"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:id="@+id/pop_menu"
+            android:layout_width="236dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/pop_card">
+
+        <LinearLayout
+            android:id="@+id/pop_reply"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:id="@+id/pop_reply_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/reply"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_reply_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_reply" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:background="@color/divider" />
+        <LinearLayout
+            android:id="@+id/pop_copy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:id="@+id/pop_copy_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/copy_text"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_copy_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_copy" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pop_translate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:visibility="gone"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:id="@+id/pop_translate_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/translate_msg"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_translate_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_translate" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:background="@color/divider" />
+
+        <LinearLayout
+            android:id="@+id/pop_select_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:id="@+id/pop_select_text_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/select_text"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_select_text_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_text_tool" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:background="@color/divider" />
+        <LinearLayout
+            android:id="@+id/pop_edit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:id="@+id/pop_edit_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/edit_message"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_edit_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_edit" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:background="@color/divider" />
+        <LinearLayout
+            android:id="@+id/pop_forward"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:id="@+id/pop_forward_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/forward"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_forward_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_forward" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:background="@color/divider" />
+        <LinearLayout
+            android:id="@+id/pop_pin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:id="@+id/pop_pin_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/pin_message"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_pin_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_pin" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:background="@color/divider" />
+        <LinearLayout
+            android:id="@+id/pop_select"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:id="@+id/pop_select_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/select_messages"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_select_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_check_round" />
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/pop_save_gif_div"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:visibility="gone"
+            android:background="@color/divider" />
+        <LinearLayout
+            android:id="@+id/pop_save_gif"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:visibility="gone"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/gif_save"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text"
+                android:textSize="15.5sp" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/pop_save_gif_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_gif" />
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/pop_report_div"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:background="@color/divider" />
+        <LinearLayout
+            android:id="@+id/pop_report"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/report_message"
+                android:textAlignment="viewStart"
+                android:textColor="@color/danger"
+                android:textSize="15.5sp" />
+
+            <ImageView
+                android:id="@+id/pop_report_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_close" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginStart="16dp"
+            android:background="@color/divider" />
+        <LinearLayout
+            android:id="@+id/pop_delete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/delete_message"
+                android:textAlignment="viewStart"
+                android:textColor="@color/danger"
+                android:textSize="15.5sp" />
+
+            <ImageView
+                android:id="@+id/pop_delete_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_trash" />
+
+        </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nqr_title">کد QR من</string>
+    <string name="nqr_row_note">پیوند حساب یا سرور · ساخت آفلاین</string>
+    <string name="nqr_accessibility">کد QR قابل اسکن برای پیوند انتخاب‌شده</string>
+    <string name="nqr_profile">حساب من</string>
+    <string name="nqr_server">پیوند سرور</string>
+    <string name="nqr_target">پیوند: %1$s</string>
+    <string name="nqr_ink">رنگ کد: %1$s</string>
+    <string name="nqr_size">اندازه هدف تصویر: %1$s پیکسل</string>
+    <string name="nqr_copy">کپی پیوند</string>
+    <string name="nqr_share">اشتراک پیوند</string>
+    <string name="nqr_note">ساخت کاملاً روی این دستگاه انجام می‌شود. حاشیه سفید و خانه‌های مربع خوانایی کد را حفظ می‌کنند. بازکردن پیوند همچنان به دسترسی سرور نیاز دارد.</string>
+    <string name="nqr_too_long">این رمزگذار آفلاین پیوندهای حداکثر ۱۰۶ بایت ASCII را پشتیبانی می‌کند. پیوند کوتاه‌تر سرور را انتخاب یا همین پیوند را کپی و ارسال کنید. کد QR ساخته نشد.</string>
+    <string name="nqr_non_ascii">نشانی باید از نویسه‌های ASCII رمزگذاری‌شده استفاده کند. کد QR ساخته نشد.</string>
+    <string name="nqr_dark_ink">یک رنگ تیره و بدون شفافیت انتخاب کنید. برای حفظ کنتراست اسکن، رنگ روشن پذیرفته نمی‌شود؛ زمینه سفید می‌ماند.</string>
+    <string name="nqr_invalid_url">نشانی ذخیره‌شده سرور یک پیوند HTTP یا HTTPS معتبر نیست. تنظیم سرور را بررسی کنید.</string>
+    <string name="nqr_failed">عملیات کد QR انجام نشد.</string>
+    <string name="nqr_choose_target">انتخاب پیوند</string>
+    <string name="nqr_choose_ink">رنگ کد QR</string>
+    <string name="nqr_choose_size">اندازه هدف تصویر</string>
+    <string name="nqr_hex_hint">رنگ هگز شش‌رقمی، مانند #17212B</string>
+</resources>

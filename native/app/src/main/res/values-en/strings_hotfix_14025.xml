@@ -1,0 +1,72 @@
+<resources>
+    <string name="rec_pause_recording_14025">Pause recording</string>
+    <string name="rec_resume_recording_14025">Resume recording</string>
+    <string name="rec_input_14025">Microphone input</string>
+
+    <string name="applock_scope_title">App lock scope</string>
+    <string name="applock_scope_device">On this device only (Recommended)</string>
+    <string name="applock_scope_device_sub">Lock is only active on this device and not stored on server</string>
+    <string name="applock_scope_account">Synced with account</string>
+    <string name="applock_scope_account_sub">Lock settings are saved on server and synced to all devices</string>
+    <string name="applock_scope_device_toast">App lock scope: On this device only</string>
+    <string name="applock_scope_account_toast">App lock scope: Synced with account</string>
+
+    <string name="applock_type_title">App lock type</string>
+    <string name="applock_type_pin">Passcode (PIN)</string>
+    <string name="applock_type_pattern">Pattern</string>
+    <string name="applock_type_sub">Choose between passcode or 3x3 pattern</string>
+    <string name="applock_pattern_draw">Draw your unlock pattern (at least 4 dots)</string>
+    <string name="applock_pattern_confirm">Draw pattern again to confirm</string>
+    <string name="applock_pattern_short">Pattern too short (connect at least 4 dots)</string>
+    <string name="applock_pattern_mismatch">Patterns do not match; try again</string>
+    <string name="applock_pattern_set">Set pattern</string>
+    <string name="applock_pattern_change">Change pattern</string>
+    <string name="applock_pattern_change_sub">Change 3x3 pattern unlock</string>
+    <string name="applock_pattern_enter">Draw your pattern to unlock</string>
+
+    <string name="sec_applock_scope_when">Scope and auto-lock</string>
+
+    <string name="edit_admin_rights">Admin rights</string>
+    <string name="restrict_member">Restrict user</string>
+    <string name="admin_right_change_info">Change chat info</string>
+    <string name="admin_right_delete_messages">Delete messages</string>
+    <string name="admin_right_ban_users">Ban and restrict users</string>
+    <string name="admin_right_invite_users">Invite users via link</string>
+    <string name="admin_right_pin_messages">Pin messages</string>
+    <string name="admin_right_manage_call">Manage group calls</string>
+    <string name="admin_right_add_admins">Add new admins</string>
+
+    <string name="member_right_send_messages">Send messages</string>
+    <string name="member_right_send_media">Send media and files</string>
+    <string name="member_right_send_stickers">Send stickers &amp; GIFs</string>
+    <string name="member_right_send_polls">Send polls</string>
+    <string name="member_right_embed_links">Embed links</string>
+    <string name="member_right_add_members">Add members</string>
+    <string name="member_right_pin_messages">Pin messages</string>
+    <string name="member_right_change_info">Change chat info</string>
+    <string name="restrict_until_forever">Forever</string>
+    <string name="restrict_until_1d">1 day</string>
+    <string name="restrict_until_1w">1 week</string>
+    <string name="restrict_until_1m">1 month</string>
+    <string name="restrictions_saved">Restrictions saved</string>
+    <string name="admin_rights_saved">Admin rights saved</string>
+
+    <string name="preload_apple_emojis">Sync &amp; update emojis</string>
+    <string name="preload_apple_emojis_sub">Core emojis are bundled offline; tap to sync latest new emojis</string>
+    <string name="preload_apple_emojis_start">Checking and syncing emojis in background…</string>
+    <string name="preload_apple_emojis_done">Emoji synchronization complete (%s ready)</string>
+
+    <string name="only_admins">Only administrators can access this section</string>
+
+    <string name="editor_filters">Filters</string>
+    <string name="editor_adjust">Adjust</string>
+    <string name="editor_brightness">Brightness</string>
+    <string name="editor_contrast">Contrast</string>
+    <string name="editor_saturation">Saturation</string>
+    <string name="editor_redo">Redo</string>
+
+    <string name="admin_force_update_title">App version &amp; Force update (Killswitch)</string>
+    <string name="admin_force_update_sub">Set minimum supported version, block older clients, and push updates</string>
+    <string name="settings_update_available">Update available</string>
+    <string name="settings_update_sub">A newer version is ready to install</string>
+</resources>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowAnimationStyle">@style/AppWindowAnim</item>
+        <item name="fontFamily">@font/appfa</item>
+        <item name="android:fontFamily">@font/appfa</item>
+        <item name="android:textViewStyle">@style/AppText</item>
+        <item name="editTextStyle">@style/AppEdit</item>
+        <item name="android:editTextStyle">@style/AppEdit</item>
+        <item name="buttonStyle">@style/AppButton</item>
+        <item name="android:buttonStyle">@style/AppButton</item>
+        <item name="borderlessButtonStyle">@style/AppButtonBorderless</item>
+        <item name="alertDialogTheme">@style/AppDialog</item>
+        <item name="android:alertDialogTheme">@style/AppDialog</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/panel</item>
+        <item name="android:navigationBarColor">@color/panel</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/sub</item>
+    </style>
+    <style name="ViewerTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+
+    <style name="ChatTheme" parent="AppTheme">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="StoryViewerTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+
+    <style name="AppText" parent="Widget.AppCompat.TextView">
+        <item name="fontFamily">@font/appfa</item>
+        <item name="android:fontFamily">@font/appfa</item>
+        <item name="android:lineSpacingExtra">1.5dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="RowName" parent="AppText">
+        <item name="android:textDirection">locale</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+    <style name="AppEdit" parent="Widget.AppCompat.EditText">
+        <item name="fontFamily">@font/appfa</item>
+        <item name="android:fontFamily">@font/appfa</item>
+    </style>
+    <style name="AppButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:fontFamily">@font/appfa</item>
+        <item name="android:background">@drawable/btn_accent</item>
+        <item name="android:textColor">@color/on_accent</item>
+        <item name="android:textSize">15.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:letterSpacing">0.005</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="AppButtonBorderless" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:fontFamily">@font/appfa</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">44dp</item>
+    </style>
+    <style name="AppDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+        <item name="colorAccent">@color/accent</item>
+        <item name="fontFamily">@font/appfa</item>
+        <item name="android:fontFamily">@font/appfa</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:windowBackground">@drawable/dialog_bg</item>
+    </style>
+    <style name="AppWindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+    </style>
+    <style name="SheetDialog" parent="Theme.AppCompat.DayNight.Dialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:fontFamily">@font/appfa</item>
+    </style>
+
+    <!-- design tokens: one shared type ramp for fa and en -->
+    <style name="TypeTitle" parent="AppText">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+    <style name="TypeRow" parent="AppText">
+        <item name="android:textSize">15.5sp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+    <style name="TypeSub" parent="AppText">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/sub</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+    <style name="TypeSection" parent="AppText">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+    <style name="BtnPrimary" parent="AppButton">
+        <item name="android:background">@drawable/btn_accent</item>
+        <item name="android:textColor">@color/on_accent</item>
+    </style>
+    <style name="BtnTonal" parent="AppButton">
+        <item name="android:background">@drawable/btn_tonal</item>
+        <item name="android:textColor">@color/accent</item>
+    </style>
+    <style name="BtnGhost" parent="AppButton">
+        <item name="android:background">@drawable/btn_ghost</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+    <style name="BtnDanger" parent="AppButton">
+        <item name="android:background">@drawable/btn_danger</item>
+        <item name="android:textColor">@color/on_accent</item>
+    </style>
+    <style name="FieldBox" parent="AppEdit">
+        <item name="android:background">@drawable/field_bg</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">13dp</item>
+        <item name="android:textSize">15.5sp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textColorHint">@color/sub</item>
+    </style>
+
+    <style name="TypeStrong" parent="AppText">
+        <item name="android:textSize">15.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.004</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="TypeHeadline" parent="AppText">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="TypeCaption" parent="AppText">
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:textColor">@color/sub</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+</resources>

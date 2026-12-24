@@ -1,0 +1,68 @@
+name = "messenger-chat"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "../public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = [ "/api/*", "/uploads/*" ]
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
+
+[[migrations]]
+tag = "v2-delivery"
+
+[[migrations]]
+tag = "v3-remove-maintenance"
+deleted_classes = ["Maintenance"]
+
+[[migrations]]
+tag = "v4-restore-maintenance"
+new_sqlite_classes = ["Maintenance"]
+
+# Replace all placeholder IDs with resources from your own Cloudflare account.
+# The D1 binding name must remain DB.
+[[d1_databases]]
+binding = "DB"
+database_name = "messenger-chat-db"
+database_id = "REPLACE_WITH_YOUR_RESOURCE_ID"
+
+# Media storage - pick ONE of the two options.
+#
+# A) KV (default): no activation needed on a fresh account.
+#      wrangler kv namespace create MEDIA
+#    paste the printed id below.
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "REPLACE_WITH_YOUR_RESOURCE_ID"
+
+# B) R2 (better: 10 GB free, no daily write cap, files over 24 MB).
+#    Enable R2 once in the dashboard, then:
+#      wrangler r2 bucket create messenger-chat-files
+#    delete the kv_namespaces block above and uncomment these three lines.
+# [[r2_buckets]]
+# binding = "FILES"
+# bucket_name = "messenger-chat-files"
+
+[vars]
+APP_VERSION = "14.1.1"
+
+[placement]
+mode = "smart"
+
+# Durable alarms deliver at the requested time even with every client closed.
+[[durable_objects.bindings]]
+name = "MAINTENANCE"
+class_name = "Maintenance"
+
+# Safety net for failed alarms and queued notices.
+[triggers]
+crons = ["* * * * *"]

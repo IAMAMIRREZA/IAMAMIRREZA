@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bubble_max">420dp</dimen>
+
+    <dimen name="panel_h">180dp</dimen>
+    <dimen name="sticker_sheet_h">250dp</dimen>
+
+    <dimen name="call_avatar">76dp</dimen>
+    <dimen name="call_avatar_text">28sp</dimen>
+    <dimen name="call_top_gap">12dp</dimen>
+    <dimen name="call_bottom_gap">14dp</dimen>
+
+    <dimen name="intro_art">84dp</dimen>
+    <dimen name="intro_halo">124dp</dimen>
+    <dimen name="intro_gap">12dp</dimen>
+    <dimen name="intro_title">20sp</dimen>
+    <dimen name="intro_btn_gap">14dp</dimen>
+
+    <dimen name="login_logo">86dp</dimen>
+    <dimen name="login_hero">64dp</dimen>
+    <dimen name="login_mark">40dp</dimen>
+    <dimen name="login_top">16dp</dimen>
+    <dimen name="login_title">21sp</dimen>
+    <dimen name="login_side">80dp</dimen>
+
+    <dimen name="profile_avatar">72dp</dimen>
+    <dimen name="profile_avatar_text">28sp</dimen>
+    <!-- Landscape: vertical space is the scarce axis, so chrome shrinks and
+         content keeps its reading width. -->
+    <dimen name="row_h">56dp</dimen>
+    <dimen name="avatar">40dp</dimen>
+    <dimen name="avatar_text">15sp</dimen>
+    <dimen name="head_h">46dp</dimen>
+    <dimen name="tab_h">44dp</dimen>
+    <dimen name="folder_h">36dp</dimen>
+    <dimen name="composer_min">44dp</dimen>
+    <dimen name="msg_gap">3dp</dimen>
+    <dimen name="list_pad">6dp</dimen>
+    <dimen name="day_gap">6dp</dimen>
+    <dimen name="fab">48dp</dimen>
+    <dimen name="sheet_max_h">210dp</dimen>
+    <dimen name="peek_max_h">200dp</dimen>
+    <dimen name="announce_pad">14dp</dimen>
+    <dimen name="al_key">52dp</dimen>
+    <dimen name="al_key_text">20sp</dimen>
+    <dimen name="al_gap">8dp</dimen>
+</resources>

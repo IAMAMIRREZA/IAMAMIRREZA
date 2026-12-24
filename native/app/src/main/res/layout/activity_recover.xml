@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rc_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layoutDirection="locale"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="36dp"
+        android:paddingBottom="26dp">
+
+        <FrameLayout
+            android:id="@+id/rc_logo_wrap"
+            android:layout_width="104dp"
+            android:layout_height="104dp"
+            android:layout_marginBottom="14dp">
+
+            <View
+                android:id="@+id/rc_glow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/login_glow" />
+
+            <FrameLayout
+                android:layout_width="78dp"
+                android:layout_height="78dp"
+                android:layout_gravity="center"
+                android:background="@drawable/login_hero"
+                android:elevation="6dp">
+
+                <ImageView
+                    android:id="@+id/rc_logo"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/logo_foreground"
+                    android:contentDescription="@string/app_name" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/rc_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/recover_page_title"
+            android:textColor="@color/text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/rc_sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/recover_page_sub"
+            android:textColor="@color/sub"
+            android:textSize="13.5sp"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="18dp" />
+
+        <LinearLayout
+            android:id="@+id/rc_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/login_card"
+            android:elevation="2dp"
+            android:padding="16dp">
+
+            <EditText
+                android:id="@+id/rc_server"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/field_bg"
+                android:hint="@string/server_address"
+                android:inputType="textUri"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="14.5sp"
+                android:textDirection="ltr"
+                android:paddingHorizontal="14dp"
+                android:layout_marginBottom="9dp" />
+
+            <EditText
+                android:id="@+id/rc_user"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/field_bg"
+                android:hint="@string/username"
+                android:inputType="text"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="14.5sp"
+                android:textDirection="ltr"
+                android:paddingHorizontal="14dp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:text="@string/recover_words_label"
+                android:textColor="@color/sub"
+                android:textSize="12.5sp"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/rc_words"
+                android:layout_width="match_parent"
+                android:layout_height="104dp"
+                android:background="@drawable/field_bg"
+                android:hint="@string/recover_words_hint"
+                android:gravity="top|start"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="14.5sp"
+                android:lineSpacingExtra="4dp"
+                android:padding="12dp"
+                android:importantForAutofill="no" />
+
+            <TextView
+                android:id="@+id/rc_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:textColor="@color/sub"
+                android:textSize="12sp"
+                android:paddingVertical="7dp" />
+
+            <TextView android:tag="accent"
+                android:id="@+id/rc_file"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/field_bg"
+                android:gravity="center"
+                android:text="@string/recover_pick_file"
+                android:textColor="@color/accent"
+                android:textSize="14.5sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <EditText
+                android:id="@+id/rc_pass"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/field_bg"
+                android:hint="@string/recover_newpass_hint"
+                android:inputType="textPassword"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="14.5sp"
+                android:paddingHorizontal="14dp"
+                android:layout_marginBottom="14dp" />
+
+            <Button
+                android:id="@+id/rc_submit"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/btn_accent"
+                android:text="@string/recover_do"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:elevation="1dp"
+                android:stateListAnimator="@null" />
+
+            <TextView
+                android:id="@+id/rc_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/danger"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:paddingTop="10dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView android:tag="accent"
+            android:id="@+id/rc_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/recover_back_login"
+            android:textColor="@color/accent"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:padding="16dp" />
+
+    </LinearLayout>
+</ScrollView>

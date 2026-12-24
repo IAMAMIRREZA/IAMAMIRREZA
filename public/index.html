@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta name="app-build" content="14101">
+<meta name="app-version" content="14.1.1">
+<meta charset="utf-8">
+<script>
+try{var l=localStorage.getItem('uiLang');if(!l){var nav=navigator.languages&&navigator.languages.length?navigator.languages[0]:(navigator.language||'');l=/^(fa|prs)\b/i.test(nav)?'fa':'en'}if(l==='en'){document.documentElement.setAttribute('lang','en');document.documentElement.setAttribute('dir','ltr');document.documentElement.classList.add('lang-en')}else{document.documentElement.setAttribute('lang','fa');document.documentElement.setAttribute('dir','rtl');document.documentElement.classList.remove('lang-en')}}catch(e){}
+</script>
+<script>/* v14.0.89: viewport width, read once per resize — window.innerWidth forces a full layout
+   in Chromium when the page is dirty, and narrow-checks run inside animation and observer callbacks */
+try{window.__VWc=null;window.__vw=function(){var v=window.__VWc;if(v==null)v=window.__VWc=window.innerWidth;return v};addEventListener('resize',function(){window.__VWc=null},true);addEventListener('orientationchange',function(){window.__VWc=null},true)}catch(e){}
+</script>
+<script>/* طرح رابط: «تلگرام وب» پیش‌فرض است؛ پیش از نخستین رنگ‌آمیزی روی html می‌نشیند */
+try{var u=localStorage.getItem('uiStyle');if(!u){u='webk';localStorage.setItem('uiStyle','webk');if(localStorage.getItem('glassMode')==='1')localStorage.setItem('glassMode','0')}var R=document.documentElement;if(u==='webk'||u==='glass')R.classList.add('webk');if(u==='glass'){R.classList.add('lq');var q=localStorage.getItem('lqLast');R.setAttribute('data-lq',q||'balanced')}if(u!=='glass'&&localStorage.getItem('glassMode')==='1')localStorage.setItem('glassMode','0')}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17212b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>پیام‌رسان</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preload" href="app.js?v=14101" as="script">
+<link rel="preload" href="vault.js?v=14101" as="script">
+<link rel="preload" href="emoji.js?v=14101" as="script">
+<link rel="preload" href="tg10.js?v=14101" as="script">
+<link rel="preload" href="tg8.js?v=14101" as="script">
+<link rel="preload" href="tg19.js?v=14101" as="script">
+<link rel="preload" href="settings6.js?v=14101" as="script">
+<link rel="preload" href="tg9.js?v=14101" as="script">
+<link rel="preload" href="tg6.js?v=14101" as="script">
+<link rel="stylesheet" href="style.css?v=14101">
+<link rel="stylesheet" href="mobile.css?v=14101">
+<link rel="stylesheet" href="tg19.css?v=14101">
+<link rel="stylesheet" href="tg21.css?v=14101">
+<link rel="stylesheet" href="tg22.css?v=14101">
+<script>
+try{var stTh=localStorage.getItem('theme'),stL=localStorage.getItem('themeLight');if(stTh==='light'||stTh==='day'||stTh==='classic'||stL==='1')document.documentElement.classList.add('bs-light')}catch(e){}
+</script>
+<style>
+/* اسکلت لحظه‌ای تلگرام وب: مطابق با ساختار واقعی هدر، پوشه‌ها، استوری و لیست چت */
+#boot-skel{position:fixed;inset:0;z-index:99999;background:#17212b;display:flex;overflow:hidden;pointer-events:none}
+#boot-skel .bs-side{width:100%;max-width:420px;height:100%;display:flex;flex-direction:column;border-inline-end:1px solid rgba(255,255,255,.06);box-sizing:border-box}
+#boot-skel .bs-top{height:calc(56px + env(safe-area-inset-top, 0px));padding-top:env(safe-area-inset-top, 0px);flex:none;display:flex;align-items:center;gap:12px;padding-inline:16px;box-sizing:border-box}
+#boot-skel .bs-dot{width:28px;height:28px;border-radius:50%;background:#243141;flex:none}
+#boot-skel .bs-search{flex:1;height:40px;border-radius:20px;background:#243141}
+#boot-skel .bs-stories{height:72px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.05);box-sizing:border-box}
+#boot-skel .bs-story-av{width:48px;height:48px;border-radius:50%;background:#243141;flex:none}
+#boot-skel .bs-tabs{height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.05);box-sizing:border-box}
+#boot-skel .bs-tab{height:28px;border-radius:14px;background:#243141;flex:none}
+#boot-skel .bs-rows{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+#boot-skel .bs-row{display:flex;align-items:center;gap:12px;padding:6px 4px}
+#boot-skel .bs-av{width:54px;height:54px;border-radius:50%;background:#243141;flex:none}
+#boot-skel .bs-col{flex:1;display:flex;flex-direction:column;gap:8px}
+#boot-skel .bs-line{height:12px;border-radius:6px;background:#243141}
+#boot-skel .bs-chat-pane{flex:1;display:none;background:#0e1621;align-items:center;justify-content:center}
+@media (min-width: 821px){
+  #boot-skel .bs-chat-pane{display:flex}
+}
+#boot-skel .bs-sh{position:relative;overflow:hidden}
+#boot-skel .bs-sh::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:bsShine 1.2s infinite}
+@keyframes bsShine{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion: reduce){
+  #boot-skel .bs-sh::after{animation:none!important;display:none!important}
+}
+html.bs-light #boot-skel{background:#fff}
+html.bs-light #boot-skel .bs-side{border-inline-end-color:rgba(0,0,0,.08)}
+html.bs-light #boot-skel .bs-dot,
+html.bs-light #boot-skel .bs-search,
+html.bs-light #boot-skel .bs-story-av,
+html.bs-light #boot-skel .bs-tab,
+html.bs-light #boot-skel .bs-av,
+html.bs-light #boot-skel .bs-line{background:#e8ebef}
+html.bs-light #boot-skel .bs-stories,
+html.bs-light #boot-skel .bs-tabs{border-bottom-color:rgba(0,0,0,.06)}
+html.bs-light #boot-skel .bs-chat-pane{background:#f1f3f5}
+html.bs-light #boot-skel .bs-sh::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.05),transparent)}
+@media (prefers-color-scheme: light){
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel{background:#fff}
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel .bs-side{border-inline-end-color:rgba(0,0,0,.08)}
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel .bs-dot,
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel .bs-search,
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel .bs-story-av,
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel .bs-tab,
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel .bs-av,
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel .bs-line{background:#e8ebef}
+  html:not([class*="dark"]):not([data-theme="dark"]) #boot-skel .bs-chat-pane{background:#f1f3f5}
+}
+</style>
+<link rel="stylesheet" href="final-ui.css?v=14101">
+<link rel="stylesheet" href="fx15.css?v=14101">
+<link rel="stylesheet" href="perf15.css?v=14101">
+<link rel="stylesheet" href="v88.css?v=14101">
+<link rel="stylesheet" href="webk.css?v=14101">
+<link rel="stylesheet" href="liquid.css?v=14101">
+</head>
+<body>
+<div id="boot-skel" aria-hidden="true">
+  <div class="bs-side">
+    <div class="bs-top"><div class="bs-dot bs-sh"></div><div class="bs-search bs-sh"></div></div>
+    <div class="bs-stories">
+      <div class="bs-story-av bs-sh"></div>
+      <div class="bs-story-av bs-sh"></div>
+      <div class="bs-story-av bs-sh"></div>
+      <div class="bs-story-av bs-sh"></div>
+    </div>
+    <div class="bs-tabs">
+      <div class="bs-tab bs-sh" style="width:52px"></div>
+      <div class="bs-tab bs-sh" style="width:68px"></div>
+      <div class="bs-tab bs-sh" style="width:64px"></div>
+      <div class="bs-tab bs-sh" style="width:72px"></div>
+    </div>
+    <div class="bs-rows">
+      <div class="bs-row"><div class="bs-av bs-sh"></div><div class="bs-col"><div class="bs-line bs-sh" style="width:45%"></div><div class="bs-line bs-sh" style="width:72%"></div></div></div>
+      <div class="bs-row"><div class="bs-av bs-sh"></div><div class="bs-col"><div class="bs-line bs-sh" style="width:38%"></div><div class="bs-line bs-sh" style="width:64%"></div></div></div>
+      <div class="bs-row"><div class="bs-av bs-sh"></div><div class="bs-col"><div class="bs-line bs-sh" style="width:52%"></div><div class="bs-line bs-sh" style="width:58%"></div></div></div>
+      <div class="bs-row"><div class="bs-av bs-sh"></div><div class="bs-col"><div class="bs-line bs-sh" style="width:41%"></div><div class="bs-line bs-sh" style="width:70%"></div></div></div>
+      <div class="bs-row"><div class="bs-av bs-sh"></div><div class="bs-col"><div class="bs-line bs-sh" style="width:47%"></div><div class="bs-line bs-sh" style="width:61%"></div></div></div>
+    </div>
+  </div>
+  <div class="bs-chat-pane">
+    <div class="bs-line bs-sh" style="width:160px;height:24px;border-radius:12px;opacity:.5"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var done = false
+  function drop () {
+    if (done) return
+    done = true
+    var s = document.getElementById('boot-skel')
+    if (s) { s.style.transition = 'opacity .22s'; s.style.opacity = '0'; setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s) }, 240) }
+  }
+  window.addEventListener('mrx-app-ready', drop, { once: true })
+  var tries = 0
+  var t = setInterval(function () {
+    tries++
+    var ready = document.querySelector('#a3, .chat-item, .a3-btn, #auth:not(.hidden)') ||
+      (document.getElementById('chat-ui') && !document.getElementById('chat-ui').classList.contains('hidden'))
+    if (ready || tries > 80) { clearInterval(t); drop() }
+  }, 80)
+})()
+</script>
+
+<div id="auth" class="auth hidden">
+  <div class="auth-card">
+    <div class="auth-logo" id="auth-logo"></div>
+    <h1>پیام‌رسان</h1>
+    <p class="auth-sub">نسخهٔ آزمایشی — بدون نیاز به ایمیل و شماره</p>
+    <div class="tabs">
+      <button id="tab-login" class="tab active" type="button">ورود</button>
+      <button id="tab-register" class="tab" type="button">ثبت‌نام</button>
+    </div>
+    <form id="auth-form">
+      <input id="f-server" class="hidden" placeholder="آدرس سرور (مثلاً http://192.168.1.10:3000)" dir="ltr" autocomplete="url">
+      <input id="f-name" placeholder="نام نمایشی (مثلاً: امیررضا)" autocomplete="name" class="hidden">
+      <input id="f-username" placeholder="نام کاربری (انگلیسی)" autocomplete="username" dir="ltr" required>
+      <div id="f-phone-host" class="hidden"></div>
+      <input id="f-password" type="password" placeholder="رمز عبور" autocomplete="current-password" required>
+      <div id="auth-error" class="error hidden"></div>
+      <button type="submit" id="auth-submit" class="btn">ورود</button>
+      <button type="button" id="server-toggle" class="linklike">تغییر آدرس سرور</button>
+      <button type="button" id="recover-link" class="linklike rec-link">بازیابی حساب با ۱۲ کلمه</button>
+    </form>
+  </div>
+</div>
+
+<div id="main" class="main hidden">
+  <div id="wk-wall" class="wk-wall" aria-hidden="true"><div class="wk-wall-pat"><div class="wk-wall-grad"></div></div></div>
+  <aside id="sidebar">
+    <header class="side-head">
+      <button id="menu-btn" class="icon-btn" title="منو" type="button"></button>
+      <div class="search-wrap"><span id="search-icon" class="search-icon"></span><input id="search" placeholder="جستجو" autocomplete="off"></div>
+    </header>
+    <div id="stories-tray" class="stories-tray"></div>
+    <div id="folders" class="folders"></div>
+    <div id="search-results" class="chat-list hidden"></div>
+    <div id="chat-list" class="chat-list"></div>
+    <button id="new-chat" class="fab" title="پیام جدید" type="button"></button>
+  </aside>
+
+  <section id="chat-pane" class="chat-pane">
+    <div id="chat-pane-bg" class="chat-pane-bg"></div>
+    <div id="no-chat" class="no-chat"><span>یک گفتگو را انتخاب کنید</span></div>
+    <div id="chat-ui" class="hidden chat-ui">
+      <header class="chat-head">
+        <button id="back" class="icon-btn back" type="button"></button>
+        <div id="chat-head-main" class="chat-head-main" title="نمایش اطلاعات">
+          <div id="chat-avatar"></div>
+          <div class="chat-head-info">
+            <div id="chat-title" class="name"></div>
+            <div id="chat-status" class="sub"></div>
+          </div>
+        </div>
+        <button id="chat-call" class="icon-btn hidden" title="تماس صوتی" type="button"></button>
+        <button id="chat-vcall" class="icon-btn hidden" title="تماس تصویری" type="button"></button>
+        <button id="chat-search-btn" class="icon-btn" title="جست‌وجو در گفتگو" type="button"></button>
+        <button id="chat-manage" class="icon-btn hidden" title="مدیریت و اختیارات" type="button"></button>
+        <button id="chat-more" class="icon-btn" title="بیشتر" type="button"></button>
+        <div id="sel-bar" class="sel-bar hidden">
+          <button id="sel-close" class="icon-btn" type="button"></button>
+          <div id="sel-count" class="name"></div>
+          <button id="sel-copy" class="icon-btn" title="کپی" type="button"></button>
+          <button id="sel-forward" class="icon-btn" title="هدایت" type="button"></button>
+          <button id="sel-delete" class="icon-btn" title="حذف" type="button"></button>
+        </div>
+      </header>
+      <div id="chat-search" class="chat-search hidden">
+        <input id="cs-input" data-i18n placeholder="جست‌وجو در این گفتگو…">
+        <span id="cs-count" class="sub"></span>
+        <button id="cs-prev" class="icon-btn" type="button"></button>
+        <button id="cs-next" class="icon-btn" type="button"></button>
+        <button id="cs-close" class="icon-btn" type="button"></button>
+      </div>
+      <div id="pin-bar" class="pin-bar hidden">
+        <div class="pin-body"><div class="pin-label" data-i18n>پیام سنجاق‌شده</div><div id="pin-text"></div></div>
+        <button id="pin-close" class="icon-btn" title="برداشتن سنجاق" type="button"></button>
+      </div>
+      <div id="contact-bar" class="pin-bar contact-bar hidden">
+        <div class="pin-body">
+          <div class="pin-label" data-i18n>این شخص در مخاطبین شما نیست</div>
+          <div id="cbar-name"></div>
+        </div>
+        <button id="cbar-add" class="cbar-add" type="button">افزودن به مخاطبین</button>
+        <button id="cbar-close" class="icon-btn cbar-close" title="بستن این پیشنهاد" aria-label="بستن این پیشنهاد" type="button"></button>
+      </div>
+      <div id="messages" class="messages"></div>
+      <button id="jump-bottom" class="jump-bottom hidden" type="button"></button>
+      <div id="reply-bar" class="reply-bar hidden">
+        <div class="reply-body"><div id="reply-name"></div><div id="reply-text"></div></div>
+        <button id="reply-close" class="icon-btn" type="button"></button>
+      </div>
+      <footer class="composer" id="composer">
+        <button id="emoji-btn" class="icon-btn" title="ایموجی و برچسب‌ها (نگه‌داری برای مدیریت برچسب‌ها)" type="button"></button>
+        <textarea id="input" rows="1" placeholder="پیام"></textarea>
+        <button id="attach-btn" class="icon-btn" title="پیوست" type="button"></button>
+        <button id="send" class="send hidden" type="button" title="ارسال"></button>
+        <button id="voice" class="send voice" type="button" title="پیام صوتی (نگه دارید)"></button>
+      </footer>
+      <div id="ch-locked" class="ch-locked hidden">فقط مالک کانال می‌تواند پیام بفرستد</div>
+      <div id="emoji-panel" class="emoji-panel hidden"></div>
+    </div>
+  </section>
+
+  <aside id="info-pane" class="info-pane hidden">
+    <header class="info-head">
+      <button id="info-close" class="icon-btn" type="button"></button>
+      <div class="name" id="info-title">اطلاعات</div>
+    </header>
+    <div id="info-body" class="info-body"></div>
+  </aside>
+</div>
+
+<div id="drawer-wrap" class="drawer-wrap hidden"><nav id="drawer" class="drawer"></nav></div>
+
+<div id="settings" class="settings hidden">
+  <header class="settings-head">
+    <button id="settings-close" class="icon-btn" type="button"></button>
+    <div class="name">تنظیمات</div>
+  </header>
+  <div id="settings-body" class="settings-body"></div>
+</div>
+
+<div id="overlay" class="overlay hidden">
+  <div id="modal" class="modal"></div>
+</div>
+
+<div id="menu" class="menu hidden"></div>
+<div id="toast" class="toast hidden"></div>
+<input id="file-input" type="file" class="hidden" multiple>
+<input id="avatar-input" type="file" accept="image/*" class="hidden">
+<script src="pwa-update.js?v=14101"></script>
+<script src="tapfix.js?v=14101"></script>
+<script src="auth3.js?v=14101"></script>
+<script src="vault.js?v=14101"></script>
+<script src="emoji.js?v=14101"></script>
+<script src="emojiimg.js?v=14101"></script>
+<script src="themes.js?v=14101"></script>
+<script src="tg24.js?v=14101"></script>
+<script src="phone7.js?v=14101"></script>
+<script src="applock.js?v=14101"></script>
+<script src="app.js?v=14101"></script>
+<script src="settings6.js?v=14101"></script>
+<script src="filekit.js?v=14101"></script>
+<script src="liquid.js?v=14101"></script>
+<script src="morph-tabs.js?v=14101"></script>
+<script src="groups9.js?v=14101"></script>
+<script src="pip9.js?v=14101"></script>
+<script src="timed-media.js?v=14101"></script>
+<script src="r7.js?v=14101"></script>
+<script src="i18n.js?v=14101"></script>
+<script src="server-admin.js?v=14101"></script>
+<script src="boot.js?v=14101"></script>
+<script src="stories.js?v=14101"></script>
+<script src="intro7.js?v=14101"></script>
+<script src="accounts.js?v=14101"></script>
+<script src="imessage-fx.js?v=14101"></script>
+<script src="fixes14.js?v=14101"></script>
+<script src="perf15.js?v=14101"></script></body>
+</html>

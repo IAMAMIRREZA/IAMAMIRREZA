@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="220dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/popup_menu_bg"
+    android:paddingVertical="8dp"
+    android:elevation="16dp"
+    android:layoutDirection="locale">
+
+    <LinearLayout
+        android:id="@+id/pop_menu_mute"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="?android:attr/selectableItemBackground">
+
+        <ImageView
+            android:id="@+id/pop_menu_mute_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_bell_off"
+            android:tint="@color/text"
+            android:contentDescription="Mute" />
+
+        <TextView
+            android:id="@+id/pop_menu_mute_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:text="@string/mute"
+            android:textColor="@color/text"
+            android:textSize="15.5sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pop_menu_video"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="?android:attr/selectableItemBackground">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_video"
+            android:tint="@color/text"
+            android:contentDescription="Video Call" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:text="@string/call_video"
+            android:textColor="@color/text"
+            android:textSize="15.5sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pop_menu_search"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="?android:attr/selectableItemBackground">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_search"
+            android:tint="@color/text"
+            android:contentDescription="Search" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:text="@string/search_title"
+            android:textColor="@color/text"
+            android:textSize="15.5sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pop_menu_wallpaper"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="?android:attr/selectableItemBackground">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_gallery"
+            android:tint="@color/text"
+            android:contentDescription="Change Wallpaper" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:text="@string/chat_wallpaper_set"
+            android:textColor="@color/text"
+            android:textSize="15.5sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pop_menu_clear"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="?android:attr/selectableItemBackground">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_brush"
+            android:tint="@color/text"
+            android:contentDescription="Clear History" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:text="@string/clear_history"
+            android:textColor="@color/text"
+            android:textSize="15.5sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pop_menu_delete"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="?android:attr/selectableItemBackground">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_trash"
+            android:tint="@color/danger"
+            android:contentDescription="Delete Chat" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:text="@string/delete_chat"
+            android:textColor="@color/danger"
+            android:textSize="15.5sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

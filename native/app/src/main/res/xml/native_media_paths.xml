@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="external_media" path="external-media/" />
+    <cache-path name="apk_cache" path="apks/" />
+    <files-path name="apk_files" path="apks/" />
+    <external-files-path name="apk_ext" path="apks/" />
+</paths>

@@ -1,0 +1,11 @@
+services:
+  messenger:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      MESSENGER_DATA_DIR: /data
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./runtime:/data

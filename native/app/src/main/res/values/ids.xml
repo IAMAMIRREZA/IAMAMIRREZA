@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_pulse" type="id" />
+    <item name="tag_accent_text" type="id" />
+    <item name="tag_accent_hint" type="id" />
+    <item name="tag_accent_tint" type="id" />
+    <item name="tag_accent_bg" type="id" />
+    <item name="tag_accent_skip" type="id" />
+    <item name="tag_emoji_input" type="id" />
+    <item name="tag_emoji_busy" type="id" />
+    <item name="tag_glass" type="id" />
+    <item name="tag_link_card" type="id" />
+    <item name="tag_translate_note" type="id" />
+    <item name="tag_glass_force" type="id" />
+    <item name="anim_tag_id" type="id" />
+    <item name="tag_album_seq" type="id" />
+    <item name="tag_message_fx" type="id" />
+</resources>

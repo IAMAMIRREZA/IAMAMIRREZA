@@ -1,0 +1,141 @@
+
+/*
+ * ============================================================
+ * ============================================================
+ */
+
+.tg20-pending {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: calc(16px + var(--sab, 0px));
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--accent, #3390ec);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .28);
+  cursor: pointer;
+  animation: tg20PendIn .18s ease;
+}
+.tg20-pending:hover { filter: brightness(1.06) }
+.tg20-pending:active { transform: scale(.97) }
+@keyframes tg20PendIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+@media (max-width: 900px) {
+  body.chat-open .tg20-pending,
+  .main.chat-open ~ .tg20-pending { bottom: calc(72px + var(--sab, 0px)) }
+}
+
+@media (max-width: 900px) {
+  #composer #sticker-btn { display: none !important }
+  #composer { gap: 2px }
+  #composer .icon-btn { width: 40px; height: 40px }
+}
+
+#voice.recording {
+  background: #e03e3e !important;
+  color: #fff !important;
+  animation: tg22Rec 1s ease-in-out infinite;
+}
+@keyframes tg22Rec {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 62, 62, .55) }
+  50% { box-shadow: 0 0 0 9px rgba(224, 62, 62, 0) }
+}
+
+/* ---------------------------------------------------------------------------
+   Group calls (callg.js). The sheet reuses .call-overlay/.call-box/.call-btn
+   so it inherits the tuned glass instead of stacking a second layer on top;
+   only the roster layout is new here.
+   --------------------------------------------------------------------------- */
+.gc-box { width: min(520px, 94vw); max-height: 88vh; display: flex; flex-direction: column; gap: 10px; }
+.gc-head { text-align: center; }
+.gc-title { font-size: 17px; font-weight: 700; color: var(--text); }
+.gc-sub { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
+
+.gc-vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.gc-vids.hidden { display: none; }
+.gc-tile { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--panel-2); }
+.gc-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gc-tag {
+  position: absolute; inset-inline-start: 6px; inset-block-end: 6px;
+  font-size: 11px; padding: 2px 7px; border-radius: 8px;
+  background: rgba(0, 0, 0, .45); color: #fff;
+}
+
+.gc-list { overflow-y: auto; display: flex; flex-direction: column; gap: 2px; min-height: 0; }
+.gc-row { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 12px; }
+.gc-row.tap { cursor: pointer; }
+.gc-row.tap:hover { background: var(--panel-2); }
+.gc-ava { width: 36px; height: 36px; flex: 0 0 auto; }
+.gc-mid { flex: 1 1 auto; min-width: 0; }
+.gc-nm { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gc-st { font-size: 11.5px; color: var(--sub); }
+.gc-flag { display: inline-flex; color: var(--online); }
+.gc-flag.off { color: var(--danger); }
+
+.gc-acts { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.gc-acts .call-btn.on { color: var(--accent-2); }
+.gc-acts .call-btn.hidden { display: none; }
+
+.gc-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 12px; background: var(--panel-2); color: var(--text); font-size: 13px;
+}
+.gc-bar-b {
+  border: 0; border-radius: 10px; padding: 5px 14px; cursor: pointer;
+  background: var(--accent); color: #fff; font: inherit; font-weight: 600;
+}
+
+/* still-frame lane of a call with a native client: the JPEG <img> sits
+   exactly on top of the (empty) remote <video> so the box never grows */
+.call-videos { position: relative; }
+.call-remote-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.call-remote-img.hidden { display: none; }
+
+/* ---------- floating panels: scroll without a scrollbar ----------
+   A long context menu used to hang past the viewport with its last rows out
+   of reach. They all scroll now, and the bar itself is hidden - the panel
+   just moves under the finger/wheel, like Telegram. */
+.menu, .mn-pop, .ac-pop, .emoji-panel, .gif-panel, .modal, .sec-modal, .sec-body,
+.pl-sheet, .fwd-list, .info-pane, .drawer, .settings {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
+}
+.menu::-webkit-scrollbar, .mn-pop::-webkit-scrollbar, .ac-pop::-webkit-scrollbar,
+.emoji-panel::-webkit-scrollbar, .gif-panel::-webkit-scrollbar,
+.modal::-webkit-scrollbar, .sec-modal::-webkit-scrollbar, .sec-body::-webkit-scrollbar,
+.pl-sheet::-webkit-scrollbar, .fwd-list::-webkit-scrollbar, .info-pane::-webkit-scrollbar,
+.drawer::-webkit-scrollbar, .settings::-webkit-scrollbar {
+  width: 0; height: 0; display: none;
+}
+/* a menu that overflows must be able to scroll at all */
+.menu { overflow-y: auto; max-height: calc(100vh - 16px); }
+/* the same for anything the menu is nested in on touch */
+#menu.as-sheet { overflow-y: auto; }
+
+/* ---------- "add to contacts" bar ----------
+   Someone who writes to you is not in the address book yet, so a slim bar sits
+   over the thread with one tap to add them, exactly like Telegram. It reuses
+   `.pin-bar` for the surface, so every glass rule already covers it; only the
+   cursor and the action pill are new. */
+.contact-bar { cursor: default; }
+.contact-bar .pin-label { color: var(--accent); }
+#cbar-name { font-size: 13px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cbar-add {
+  flex: none; border: 0; cursor: pointer;
+  background: var(--accent); color: #fff;
+  font: inherit; font-size: 13px; font-weight: 600;
+  padding: 6px 14px; border-radius: 16px;
+  white-space: nowrap;
+  transition: filter .15s ease, transform .15s ease;
+}
+.cbar-add:hover { filter: brightness(1.08) }
+.cbar-add:active { transform: scale(.97) }
+.cbar-add[disabled] { opacity: .6; cursor: default }

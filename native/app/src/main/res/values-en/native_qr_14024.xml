@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nqr_title">My QR code</string>
+    <string name="nqr_row_note">Profile or server link · generated offline</string>
+    <string name="nqr_accessibility">Scannable QR code for the selected link</string>
+    <string name="nqr_profile">My profile</string>
+    <string name="nqr_server">Server link</string>
+    <string name="nqr_target">Link: %1$s</string>
+    <string name="nqr_ink">Ink color: %1$s</string>
+    <string name="nqr_size">Target image size: %1$s px</string>
+    <string name="nqr_copy">Copy link</string>
+    <string name="nqr_share">Share link</string>
+    <string name="nqr_note">Generated entirely on this device. A white quiet zone and square modules keep it scannable. Opening the link still requires server access.</string>
+    <string name="nqr_too_long">This offline encoder supports URLs up to 106 ASCII bytes. Choose the shorter server link, or copy/share this link instead. No QR was generated.</string>
+    <string name="nqr_non_ascii">The URL must use encoded ASCII characters. No QR was generated.</string>
+    <string name="nqr_dark_ink">Choose an opaque dark color. Light colors are rejected to protect scan contrast; the background stays white.</string>
+    <string name="nqr_invalid_url">The saved server address is not a valid HTTP or HTTPS URL. Check the server setting.</string>
+    <string name="nqr_failed">The QR action could not be completed.</string>
+    <string name="nqr_choose_target">Choose link</string>
+    <string name="nqr_choose_ink">QR ink color</string>
+    <string name="nqr_choose_size">Target image size</string>
+    <string name="nqr_hex_hint">Six-digit hex color, e.g. #17212B</string>
+</resources>

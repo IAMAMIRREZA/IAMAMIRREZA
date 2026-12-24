@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shareInterpolator="false">
+
+    <translate
+        android:duration="260"
+        android:fromXDelta="14%p"
+        android:interpolator="@interpolator/emphasized_out"
+        android:toXDelta="0%p" />
+
+    <alpha
+        android:duration="210"
+        android:fromAlpha="0.35"
+        android:interpolator="@android:interpolator/decelerate_quad"
+        android:toAlpha="1.0" />
+</set>

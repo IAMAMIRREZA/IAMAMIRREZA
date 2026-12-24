@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@color/bg"
+    android:paddingHorizontal="18dp">
+
+    <TextView
+        android:id="@+id/c_note"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="26dp"
+        android:text="@string/call_lan_note"
+        android:textColor="@color/sub"
+        android:textSize="12.5sp" />
+
+    <TextView
+        android:id="@+id/c_avatar"
+        android:layout_width="@dimen/call_avatar"
+        android:layout_height="@dimen/call_avatar"
+        android:layout_marginTop="@dimen/call_top_gap"
+        android:background="@drawable/avatar_bg"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="@dimen/call_avatar_text"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/c_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:textColor="@color/text"
+        android:textSize="21sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/c_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/sub"
+        android:textSize="14sp" />
+
+    <TextView android:tag="accent"
+        android:id="@+id/c_timer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/accent"
+        android:textSize="15sp" />
+
+    <!-- video call: remote frames as JPEG stills, local preview from the camera -->
+    <FrameLayout
+        android:id="@+id/c_video_wrap"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/c_remote"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/card_bg"
+            android:contentDescription="@string/call_video"
+            android:scaleType="centerCrop" />
+
+        <SurfaceView
+            android:id="@+id/c_local"
+            android:layout_width="100dp"
+            android:layout_height="134dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="12dp" />
+
+        <TextView
+            android:id="@+id/c_flip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="12dp"
+            android:background="@drawable/card_bg"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="9dp"
+            android:text="@string/call_flip"
+            android:textColor="@color/text"
+            android:textSize="13sp" />
+    </FrameLayout>
+
+    <View
+        android:id="@+id/c_spacer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:id="@+id/c_in_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:layout_marginBottom="14dp">
+
+        <TextView
+            android:id="@+id/c_reject"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center"
+            android:paddingVertical="14dp"
+            android:text="@string/call_reject"
+            android:textColor="@color/danger"
+            android:textSize="14.5sp" />
+        <TextView
+            android:id="@+id/c_accept"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center"
+            android:paddingVertical="14dp"
+            android:text="@string/call_accept"
+            android:textColor="@color/online"
+            android:textSize="14.5sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/c_active_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="@dimen/call_bottom_gap">
+
+        <TextView
+            android:id="@+id/c_mute"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center"
+            android:paddingVertical="14dp"
+            android:text="@string/call_mute"
+            android:textColor="@color/text"
+            android:textSize="14.5sp" />
+        <TextView
+            android:id="@+id/c_cam"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center"
+            android:paddingVertical="14dp"
+            android:text="@string/call_camera"
+            android:textColor="@color/text"
+            android:textSize="14.5sp"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/c_speaker"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center"
+            android:paddingVertical="14dp"
+            android:text="@string/call_speaker"
+            android:textColor="@color/text"
+            android:textSize="14.5sp" />
+        <TextView
+            android:id="@+id/c_end"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center"
+            android:paddingVertical="14dp"
+            android:text="@string/call_end"
+            android:textColor="@color/danger"
+            android:textSize="14.5sp" />
+    </LinearLayout>
+
+</LinearLayout>

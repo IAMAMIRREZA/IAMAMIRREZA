@@ -1,0 +1,11 @@
+MediaPipe Tasks Vision 0.10.14 (@mediapipe/tasks-vision)
+Copyright The MediaPipe Authors. Licensed under the Apache License, Version 2.0.
+https://github.com/google-ai-edge/mediapipe  —  https://www.apache.org/licenses/LICENSE-2.0
+
+magic_touch.tflite — MediaPipe Interactive Image Segmenter model ("MagicTouch"),
+published by Google under the Apache License, Version 2.0.
+https://ai.google.dev/edge/mediapipe/solutions/vision/interactive_segmenter
+
+Used only by stickercut.js («ساخت برچسب از عکس»). Everything runs inside the
+browser; the photo is never sent anywhere for the cut-out.
+(only the source-map comment was removed from vision_bundle.mjs)

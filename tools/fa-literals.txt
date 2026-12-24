@@ -1,0 +1,1398 @@
+16	app.js,i18n.js,tg10.js,tg9.js,vedit7.js	انصراف
+13	app.js,i18n.js,tg10.js,tg15.js	آنلاین
+8	app.js,i18n.js,settings6.js,tg11.js,tg19.js	دانلود
+8	i18n.js,tg10.js,tg13.js,tg14.js,tg15.js,tg20.js	کاربر
+7	app.js,phone7.js,tg15.js,tg8.js,tg9.js	۰۱۲۳۴۵۶۷۸۹
+7	app.js,auth3.js,i18n.js,tg9.js	ورود
+7	app.js,i18n.js,settings6.js	تنظیمات
+7	app.js,auth3.js,i18n.js,settings6.js,tg19.js	پیام‌رسان
+7	app.js,i18n.js,stickers7.js	حذف شد
+7	i18n.js,settings6.js,stickers7.js,tg6.js	حذف
+6	app.js,editor7.js,i18n.js,stickers7.js	برچسب
+6	app.js,auth3.js,i18n.js,tg15.js,tg9.js	نام کاربری
+6	app.js,i18n.js,settings6.js,tg6.js	چیزی پیدا نشد
+6	app.js,i18n.js,settings6.js,tg9.js	خروج
+6	app.js,auth3.js,i18n.js,tg10.js,tg6.js,tg9.js	ذخیره
+6	app.js,editor7.js,i18n.js,tg20.js,vedit7.js	ارسال
+6	i18n.js,settings6.js	فارسی
+6	i18n.js,stickers7.js	بستهٔ «
+5	app.js,i18n.js,tg10.js,tg19.js,tg6.js	خطا
+5	app.js,i18n.js	پیام صوتی
+5	app.js,auth3.js,i18n.js,tg9.js	بازیابی حساب
+5	app.js,i18n.js,tg23.js	بایگانی
+5	app.js,i18n.js,settings6.js,tg9.js	خروج از حساب
+5	app.js,i18n.js,settings6.js	از حساب خارج می‌شوید؟
+5	app.js,tg9.js	،
+5	app.js,i18n.js,tg11.js,tg19.js	فایل
+5	app.js,i18n.js,tg6.js,tg8.js	کپی شد
+5	i18n.js,settings6.js	شناسهٔ کاربری
+5	i18n.js,settings6.js,tg12.js	کلیدهای میانبر
+5	i18n.js,settings6.js	تغییر گذرواژه
+5	i18n.js,tg10.js,tg20.js,tg6.js	مدیر
+5	i18n.js,settings6.js,tg11.js,tg6.js	ذخیره شد
+5	i18n.js,tg10.js,tg6.js	گفتگو
+5	i18n.js,tg10.js	حذف کن
+5	i18n.js,tg10.js,tg12.js,tg8.js,tg9.js	ابتدا یک گفتگو باز کنید
+4	app.js,i18n.js,tg19.js,tg9.js	گیف
+4	app.js,i18n.js,tg10.js	خصوصی
+4	app.js,i18n.js,settings6.js	یادداشت‌های شخصی شما
+4	app.js,i18n.js,tg23.js	برداشتن از سنجاق
+4	app.js,i18n.js,tg23.js	سنجاق در فهرست
+4	app.js,i18n.js,tg23.js	خروج از بایگانی
+4	app.js,i18n.js,tg6.js	لینک دعوت
+4	app.js,i18n.js,tg10.js,tg6.js	رفع مسدودی
+4	app.js,i18n.js,tg10.js	مسدود کردن
+4	app.js,i18n.js,settings6.js	پیام‌های ذخیره‌شده
+4	app.js,i18n.js,settings6.js,tg6.js	پوشه‌های گفتگو
+4	app.js,i18n.js,settings6.js,tg6.js	نشست‌های فعال
+4	app.js,i18n.js,tg10.js	پنل مدیریت
+4	app.js,i18n.js,tg6.js	افزودن عضو
+4	app.js,i18n.js,tg6.js	عضو
+4	app.js,i18n.js,tg10.js,tg19.js	پیام
+4	app.js,i18n.js,tg10.js	پیام حذف شد
+4	app.js,i18n.js,settings6.js,vedit7.js	بی‌صدا
+4	app.js,i18n.js	گزینه
+4	app.js,i18n.js,tg10.js,tg19.js	رسانه
+4	app.js,i18n.js,stickers7.js	انجام شد
+4	app.js,i18n.js,tg10.js,tg20.js	ویرایش
+4	app.js,i18n.js,tg15.js,tg8.js	از
+4	app.js,i18n.js,settings6.js,tg15.js	درباره
+4	app.js,i18n.js,sw.js,tg19.js	پیام جدید
+4	call7.js,i18n.js	در حال گفتگو
+4	i18n.js,tg12.js,tg8.js	کپی
+4	i18n.js,settings6.js	دربارهٔ برنامه
+4	i18n.js,tg13.js,tg14.js	اکنون
+4	i18n.js,tg10.js,tg15.js	سوپرادمین
+4	i18n.js,settings6.js	پاک‌کردن
+4	i18n.js,tg19.js	عادی
+4	i18n.js,stickers7.js,tg9.js	در حال بارگذاری…
+4	i18n.js,tg20.js	دیده‌شده توسط
+4	i18n.js,tg15.js,tg20.js	خوانده‌شده توسط
+4	i18n.js,tg10.js	مسدود
+4	i18n.js,tg9.js	افزودن گیف ناموفق بود
+4	i18n.js,tg10.js	باز کردن گفتگو ناموفق بود
+4	i18n.js,tg13.js,tg6.js	(رسانه)
+4	i18n.js,stickers7.js	» ساختهٔ
+4	i18n.js,stickers7.js	کاربر دیگری
+4	i18n.js,stickers7.js	است و برای همه حذف می‌شود. مطمئنید؟
+3	app.js,i18n.js,tg11.js	آپلود ناموفق بود
+3	app.js,i18n.js,tg15.js	آخرین بازدید نامشخص
+3	app.js,tg20.js	؟
+3	app.js,i18n.js,tg12.js	کد
+3	app.js,i18n.js,tg19.js	عکس
+3	app.js,i18n.js,tg19.js	ویدیو
+3	app.js,i18n.js,tg19.js	موسیقی
+3	app.js,auth3.js,i18n.js	ثبت‌نام
+3	app.js,i18n.js	از ۱۲ کلمه
+3	app.js,i18n.js,tg10.js	همه
+3	app.js,i18n.js	در حال ضبط صدا
+3	app.js,i18n.js	در حال ضبط ویدیو
+3	app.js,i18n.js	در حال فرستادن عکس
+3	app.js,i18n.js	در حال فرستادن فایل
+3	app.js,i18n.js	در حال نوشتن
+3	app.js,i18n.js	پیش‌نویس:
+3	app.js,i18n.js	شما:
+3	app.js,i18n.js,tg23.js	سنجاق برداشته شد
+3	app.js,i18n.js,tg23.js	گفتگو سنجاق شد
+3	app.js,i18n.js,tg23.js	از بایگانی درآمد
+3	app.js,i18n.js,tg23.js	به بایگانی رفت
+3	app.js,i18n.js,tg20.js	خوانده شد
+3	app.js,i18n.js,tg10.js	حذف گفتگو
+3	app.js,i18n.js,tg10.js	کاربران
+3	app.js,i18n.js	مخاطبین
+3	app.js,i18n.js,tg6.js	پیام‌های زمان‌بندی‌شده
+3	app.js,i18n.js	گروه جدید
+3	app.js,i18n.js	کانال جدید
+3	app.js,i18n.js	حالت شب
+3	app.js,i18n.js,settings6.js	در دسترس نیست
+3	app.js,i18n.js	نام کانال
+3	app.js,i18n.js	نام گروه
+3	app.js,i18n.js	مشترک‌ها
+3	app.js,i18n.js	اعضا
+3	app.js,i18n.js	تغییر نام
+3	app.js,i18n.js	اضافه شد
+3	app.js,i18n.js,settings6.js	تغییر عکس پروفایل
+3	app.js,i18n.js,settings6.js	چند کلمه دربارهٔ خودتان
+3	app.js,i18n.js,settings6.js	پروفایل ذخیره شد
+3	app.js,i18n.js,settings6.js	صدای اعلان
+3	app.js,i18n.js,settings6.js	پخش صدا هنگام دریافت پیام
+3	app.js,i18n.js,settings6.js	اجازهٔ اعلان داده نشد
+3	app.js,i18n.js,settings6.js	— بدون وابستگی، مناسب شبکهٔ محلی
+3	app.js,i18n.js	مشترک
+3	app.js,i18n.js	رأی‌گیری ناشناس
+3	app.js,i18n.js	حداکثر
+3	app.js,i18n.js	دست‌کم دو گزینه لازم است
+3	app.js,i18n.js	پخش صدا ممکن نشد
+3	app.js,i18n.js	پسندیدم
+3	app.js,i18n.js	دوست داشتم
+3	app.js,i18n.js	عالی
+3	app.js,i18n.js	واکنش دلخواه
+3	app.js,editor7.js,i18n.js	بستن
+3	app.js,i18n.js,tg15.js	پاسخ
+3	app.js,i18n.js,tg9.js	ذخیرهٔ فایل
+3	app.js,i18n.js,tg10.js	گزارش پیام
+3	app.js,i18n.js	ویرایش زیرنویس
+3	app.js,i18n.js	حذف برای همه
+3	app.js,i18n.js,vedit7.js	زیرنویس (اختیاری)
+3	app.js,i18n.js,tg11.js	لغو شد
+3	app.js,i18n.js,settings6.js	اعلان‌ها
+3	app.js,i18n.js,tg20.js	مالک
+3	app.js,i18n.js,settings6.js	اعلان‌ها روشن شد
+3	app.js,i18n.js,tg6.js	عضو شدید
+3	auth3.js,i18n.js	ساخت حساب
+3	auth3.js,i18n.js	نام کاربری را وارد کنید
+3	auth3.js,i18n.js,tg9.js	رمز عبور تازه
+3	auth3.js,i18n.js	بازیابی و ورود
+3	auth3.js,i18n.js,stickers7.js	بازگشت
+3	call7.js,i18n.js	بی‌صدا کردن میکروفون
+3	call7.js,i18n.js	در حال اتصال...
+3	call7.js,i18n.js	تماس پایان یافت
+3	call7.js,i18n.js	تماس تصویری ورودی
+3	call7.js,i18n.js	تماس صوتی ورودی
+3	editor7.js,i18n.js,settings6.js	اصلی
+3	editor7.js,i18n.js,tg19.js	ملایم
+3	editor7.js,i18n.js,settings6.js	شب
+3	editor7.js,i18n.js,stickers7.js	خواندن تصویر ناموفق بود
+3	editor7.js,i18n.js	قلم
+3	editor7.js,i18n.js,tg19.js	ساده
+3	editor7.js,i18n.js,tg10.js	متن خالی است
+3	i18n.js,settings6.js,tg10.js	نام نمایشی
+3	i18n.js,settings6.js	اعلان‌ها و صداها
+3	i18n.js,settings6.js	حریم خصوصی و امنیت
+3	i18n.js,settings6.js	داده و حافظه
+3	i18n.js,settings6.js	ظاهر و گفتگوها
+3	i18n.js,settings6.js	زبان و اعداد
+3	i18n.js,settings6.js	سرور و اتصال
+3	i18n.js,tg10.js,tg9.js	تأیید
+3	i18n.js,tg10.js	رنگی یکسان (فونت همراه برنامه)
+3	i18n.js,tg10.js	پیش‌فرض سیستم
+3	i18n.js,settings6.js,tg6.js	کاربران مسدودشده
+3	i18n.js,settings6.js,stickers7.js	برچسب‌ها
+3	i18n.js,phone7.js,settings6.js	شمارهٔ تلفن
+3	i18n.js,phone7.js	شماره را وارد کنید
+3	i18n.js,tg6.js	متن پیام
+3	i18n.js,intro7.js	شروع کنید
+3	i18n.js,settings6.js	پاک شد
+3	i18n.js,tg10.js	گروه
+3	i18n.js,tg10.js	کانال
+3	i18n.js,tg11.js,tg12.js	کپی نشد
+3	i18n.js,settings6.js,tg19.js	بیشتر
+3	i18n.js,settings6.js	پیش‌فرض
+3	i18n.js,tg19.js,tg8.js	بارگیری ناموفق بود
+3	i18n.js,tg11.js	دانلود ناموفق بود
+3	i18n.js,tg13.js,tg14.js	اول یک گفتگو باز کنید
+3	i18n.js,stickers7.js,tg6.js	ابتدا یک گفتگو را باز کنید
+3	i18n.js,tg9.js	عبارت بازیابی
+3	i18n.js,tg9.js	ساخت عبارت تازه
+3	i18n.js,tg11.js,tg9.js	تأیید عبارت بازیابی
+3	i18n.js,tg11.js	عبارت بازیابی در مرکز امنیت منتظر شماست
+3	i18n.js,tg9.js	رمز دومرحله‌ای
+3	i18n.js,tg9.js	رمز عبور فعلی
+3	i18n.js,settings6.js,tg9.js	خروج از این دستگاه
+3	i18n.js,tg10.js,tg6.js	دستگاه
+3	i18n.js,tg8.js	کپی پیوند پیام
+3	i18n.js,tg8.js	ذخیره به پیام‌های من
+3	i18n.js,tg8.js	زمان دقیق
+3	i18n.js,tg8.js	نمایش بیشتر
+3	i18n.js,tg12.js	خط‌خورده
+3	i18n.js,tg12.js	تاریخ را انتخاب کنید
+3	i18n.js,tg15.js,tg6.js	ارسال پیام
+3	i18n.js,settings6.js	ویرایش پروفایل
+3	i18n.js,settings6.js	شناسهٔ کنونی شما
+3	i18n.js,settings6.js	قالب نادرست است
+3	i18n.js,tg19.js	در حال پخش
+3	i18n.js,settings6.js,themes.js	روز
+3	i18n.js,tg14.js	فونت سیستم
+3	i18n.js,tg14.js	فونت فارسی همراه برنامه
+3	i18n.js,stickers7.js	ساخت بسته
+3	i18n.js,stickers7.js	نصب بسته
+3	i18n.js,stickers7.js	حذف بسته
+3	i18n.js,stickers7.js	حذف از فهرست من
+3	i18n.js,tg13.js	بستهٔ ایموجی
+3	i18n.js,tg9.js	گیف حذف شد
+3	i18n.js,tg10.js	مسدودسازی
+3	i18n.js,tg10.js	مسدود کن
+3	i18n.js,tg10.js	ارتقا به سوپرادمین
+3	i18n.js,tg10.js	حذف پیام
+3	i18n.js,tg15.js,tg20.js	نفر از
+3	i18n.js,stickers7.js	برچسب · @
+3	i18n.js,tg9.js	بعداً
+3	i18n.js,stickers7.js	» حذف شود؟
+3	i18n.js,stickers7.js	· سوپرادمین
+2	app.js,i18n.js	مهلت اتصال تمام شد
+2	app.js,i18n.js	اتصال برقرار نشد
+2	app.js,i18n.js	نشست شما منقضی شد — دوباره وارد شوید
+2	app.js,i18n.js	آخرین بازدید اخیراً
+2	app.js,i18n.js	آخرین بازدید
+2	app.js,i18n.js	بازگردانی
+2	app.js,i18n.js	بازیابی در دسترس نیست
+2	app.js,i18n.js	۱۲ کلمهٔ پشتیبان خود را به ترتیب وارد کنید. پس از بازیابی، رمز تازه جایگزین می‌شود، دومرحله‌ای خاموش می‌شود و دستگاه‌های دیگر خارج می‌شوند.
+2	app.js,i18n.js	۱۲ کلمه را با فاصله وارد کنید
+2	app.js,i18n.js	رمز تازه
+2	app.js,i18n.js	نام کاربری و هر ۱۲ کلمه لازم است
+2	app.js,i18n.js	رمز تازه حداقل ۴ کاراکتر باشد
+2	app.js,i18n.js	بازیابی انجام نشد
+2	app.js,i18n.js	خوانده‌نشده
+2	app.js,i18n.js	گروه‌ها
+2	app.js,i18n.js	کانال‌ها
+2	app.js,i18n.js	گفتگو را شروع کنید
+2	app.js,i18n.js	باصدا کردن
+2	app.js,i18n.js	بی‌صدا کردن
+2	app.js,i18n.js	علامت خوانده‌نشده
+2	app.js,i18n.js	تماس صوتی
+2	app.js,i18n.js	تماس تصویری
+2	app.js,i18n.js	مدیریت و دسترسی‌ها
+2	app.js,i18n.js	علامت خوانده‌شده
+2	app.js,i18n.js	پاک‌کردن تاریخچه
+2	app.js,i18n.js	تاریخچهٔ «
+2	app.js,i18n.js	» برای همه پاک شود؟
+2	app.js,i18n.js	پاک شود
+2	app.js,i18n.js	» مسدود شود؟
+2	app.js,i18n.js	حذف گفتگو و مسدود کردن
+2	app.js,i18n.js	» حذف و مسدود شود؟
+2	app.js,i18n.js	حذف و مسدود
+2	app.js,i18n.js	ترک گروه
+2	app.js,i18n.js	ترک کانال
+2	app.js,i18n.js	حذف برای هر دو طرف
+2	app.js,i18n.js	گفتگو با «
+2	app.js,i18n.js	» برای هر دو نفر پاک شود؟ این کار بازگشت‌پذیر نیست.
+2	app.js,i18n.js	حذف برای هر دو
+2	app.js,i18n.js	کاربر پیدا نشد
+2	app.js,i18n.js	پیوستن با لینک یا نام کاربری
+2	app.js,i18n.js	مسدودشده‌ها
+2	app.js,i18n.js	پیوستن با لینک یا شناسه
+2	app.js,i18n.js	شناسهٔ کاربر، شناسهٔ عمومی گروه/کانال، یا لینک دعوت را وارد کنید.
+2	app.js,i18n.js	@username یا لینک دعوت
+2	app.js,i18n.js	باز کردن
+2	app.js,i18n.js	شناسه فقط حروف انگلیسی، عدد و _ (۳ تا ۳۲ نویسه)
+2	app.js,i18n.js	پیدا کردن مخاطبین
+2	app.js,i18n.js	شماره‌ها فقط به‌صورت رمزشده (هش) فرستاده می‌شوند و روی سرور ذخیره نمی‌شوند.
+2	app.js,i18n.js	شماره‌ها را با خط یا کاما جدا کنید
+2	app.js,i18n.js	شماره‌های بدون کد کشور با کشور زیر سنجیده می‌شوند:
+2	app.js,i18n.js	از دفترچهٔ تلفن
+2	app.js,i18n.js	جستجو
+2	app.js,i18n.js	هیچ شمارهٔ معتبری پیدا نشد
+2	app.js,i18n.js	در حال جستجو…
+2	app.js,i18n.js	هیچ‌کس از این شماره‌ها در پیام‌رسان نیست
+2	app.js,i18n.js	مخاطب پیدا شد
+2	app.js,i18n.js	هنوز مخاطبی ندارید — با شروع یک گفتگوی خصوصی، آن فرد به‌طور خودکار به مخاطبین اضافه می‌شود.
+2	app.js,i18n.js	جستجوی مخاطب…
+2	app.js,i18n.js	مشترک انتخاب شد
+2	app.js,i18n.js	نفر انتخاب شد
+2	app.js,i18n.js	کسی انتخاب نشده
+2	app.js,i18n.js	مخاطبی برای افزودن ندارید
+2	app.js,i18n.js	ابتدا از بخش مخاطبین کسی را اضافه کنید
+2	app.js,i18n.js	در کانال فقط شما می‌توانید پیام بفرستید؛ بقیه فقط می‌خوانند.
+2	app.js,i18n.js	هرکسی با این شناسه کانال را پیدا می‌کند.
+2	app.js,i18n.js	هرکسی با این شناسه گروه را پیدا می‌کند.
+2	app.js,i18n.js	کانال خصوصی فقط با لینک دعوت باز می‌شود.
+2	app.js,i18n.js	گروه خصوصی فقط با لینک دعوت باز می‌شود.
+2	app.js,i18n.js	ساختن
+2	app.js,i18n.js	کاربر دیگری برای افزودن نیست
+2	app.js,i18n.js	افزودن
+2	app.js,settings6.js	<label>نام نمایشی</label>
+2	app.js,settings6.js	<label>درباره (بیو)</label>
+2	app.js,i18n.js	اندازهٔ متن پیام‌ها
+2	app.js,i18n.js	اعلان دسکتاپ
+2	app.js,i18n.js	اعلان مرورگر وقتی صفحه باز نیست
+2	app.js,i18n.js	عکس به‌روز شد
+2	app.js,i18n.js	عکس پروفایل اضافه شد
+2	app.js,i18n.js	گروه را ترک کرد
+2	app.js,i18n.js	عضو شد
+2	app.js,i18n.js	پیام‌های خوانده‌نشده
+2	app.js,i18n.js	هدایت‌شده از
+2	app.js,i18n.js	ناشناس
+2	app.js,i18n.js	ویرایش‌شده
+2	app.js,i18n.js	آزمون
+2	app.js,i18n.js	رأی‌گیری آشکار
+2	app.js,i18n.js	چندگزینه‌ای
+2	app.js,i18n.js	بسته شد
+2	app.js,i18n.js	ثبت رأی
+2	app.js,i18n.js	رأی
+2	app.js,i18n.js	هنوز رأیی ثبت نشده
+2	app.js,i18n.js	بستن رأی‌گیری
+2	app.js,i18n.js	رأی‌دهندگان:
+2	app.js,i18n.js	رأی‌گیری جدید
+2	app.js,i18n.js	سؤال و گزینه‌ها را وارد کنید
+2	app.js,i18n.js	سؤال
+2	app.js,i18n.js	سؤال رأی‌گیری را بنویسید…
+2	app.js,i18n.js	گزینه‌ها
+2	app.js,i18n.js	جابه‌جایی
+2	app.js,i18n.js	پاسخ درست
+2	app.js,i18n.js	حذف گزینه
+2	app.js,i18n.js	نام رأی‌دهندگان نمایش داده نمی‌شود
+2	app.js,i18n.js	چند پاسخی
+2	app.js,i18n.js	هر نفر می‌تواند چند گزینه را انتخاب کند
+2	app.js,i18n.js	حالت آزمون
+2	app.js,i18n.js	یک پاسخ درست مشخص کنید
+2	app.js,i18n.js	توضیح پاسخ (اختیاری)
+2	app.js,i18n.js	پس از پاسخ دادن نمایش داده می‌شود
+2	app.js,i18n.js	پیش‌نمایش
+2	app.js,i18n.js	ارسال رأی‌گیری
+2	app.js,i18n.js	سؤال رأی‌گیری…
+2	app.js,i18n.js	گزینه ۱
+2	app.js,i18n.js	گزینه ۲
+2	app.js,i18n.js	سؤال را بنویسید
+2	app.js,i18n.js	گزینه‌ها نباید تکراری باشند
+2	app.js,i18n.js	پاسخ درست را مشخص کنید
+2	app.js,i18n.js	دانلود انجام نشد
+2	app.js,i18n.js	دیدن عکس
+2	app.js,i18n.js	پخش ویدیو
+2	app.js,i18n.js	پخش در همین صفحه
+2	app.js,i18n.js	باز کردن در مرورگر
+2	app.js,i18n.js	باز نشد
+2	app.js,i18n.js	نمایش در گفتگو
+2	app.js,i18n.js	خنده
+2	app.js,i18n.js	شگفتی
+2	app.js,i18n.js	غم
+2	app.js,i18n.js	مهم
+2	app.js,i18n.js	مخالفم
+2	app.js,i18n.js	کپی متن
+2	app.js,i18n.js	هدایت (فوروارد)
+2	app.js,i18n.js	برداشتن سنجاق
+2	app.js,i18n.js	سنجاق کردن
+2	app.js,i18n.js	انتخاب
+2	app.js,i18n.js	ذخیرهٔ عکس
+2	app.js,i18n.js	ذخیرهٔ ویدیو
+2	app.js,i18n.js	ذخیرهٔ صدا
+2	app.js,i18n.js	باز کردن رسانه
+2	app.js,i18n.js	ذخیره در گیف‌ها
+2	app.js,i18n.js	افزودن زیرنویس
+2	app.js,i18n.js	حذف برای من
+2	app.js,i18n.js	انتخاب شد
+2	app.js,i18n.js	فقط پیام‌های خودتان قابل حذف است
+2	app.js,i18n.js	پیام حذف شود؟
+2	app.js,i18n.js	حذف فقط برای من
+2	app.js,i18n.js	هدایت به…
+2	app.js,i18n.js	هدایت شد
+2	app.js,i18n.js	ویرایش پیام
+2	app.js,i18n.js	سنجاق
+2	app.js,i18n.js	پیام سنجاق‌شده
+2	app.js,i18n.js	اجازهٔ ارسال پیام در این گفتگو را ندارید
+2	app.js,i18n.js	عکس یا ویدیو
+2	app.js,i18n.js	ارسال ویدیو
+2	app.js,i18n.js	ارسال عکس
+2	app.js,i18n.js	در حال آپلود…
+2	app.js,i18n.js	خیلی کوتاه بود — دوباره بزنید و کمی صبر کنید
+2	app.js,i18n.js	دسترسی به میکروفون ممکن نیست
+2	app.js,i18n.js	پیام صوتی — نگه دارید، یا یک ضربه برای ضبطِ قفل‌شده
+2	app.js,i18n.js	سلام
+2	app.js,i18n.js	ممنونم
+2	app.js,i18n.js	باشه
+2	app.js,i18n.js	رو چشم
+2	app.js,i18n.js	در حال بررسی
+2	app.js,i18n.js	لطفاً صبر کنید
+2	app.js,i18n.js	تماس می‌گیرم
+2	app.js,i18n.js	بعداً پیام می‌دهم
+2	app.js,i18n.js	موافقم
+2	app.js,i18n.js	درست است
+2	app.js,i18n.js	خواهش می‌کنم
+2	app.js,i18n.js	اخیر
+2	app.js,i18n.js	عبارت‌ها
+2	app.js,i18n.js	هنوز چیزی استفاده نکرده‌اید
+2	app.js,i18n.js	جستجوی ایموجی (انگلیسی یا فارسی)
+2	app.js,i18n.js	واکنش:
+2	app.js,i18n.js	پیامی برای واکنش نیست
+2	app.js,i18n.js	نتیجه
+2	app.js,i18n.js	نتیجه‌ای نیست
+2	app.js,i18n.js	عکس و ویدیو
+2	app.js,i18n.js	فایل‌ها
+2	app.js,i18n.js	صداها
+2	app.js,i18n.js	پیوندها
+2	app.js,i18n.js	رسانه و فایل
+2	app.js,i18n.js	چیزی برای نمایش نیست
+2	app.js,i18n.js	اطلاعات کاربر
+2	app.js,i18n.js	اطلاعات کانال
+2	app.js,i18n.js	اطلاعات گروه
+2	app.js,i18n.js	تغییر عکس
+2	app.js,i18n.js	مشترک جدید
+2	app.js,i18n.js	عضو جدید
+2	app.js,i18n.js	فهرست مشترک‌ها فقط برای مدیران دیده می‌شود
+2	app.js,i18n.js	اتصال به سرور برقرار نشد — تلاش ادامه دارد
+2	auth3.js,i18n.js	آدرس سرور نادرست است
+2	auth3.js,i18n.js	پاسخ سرور:
+2	auth3.js,i18n.js	بدون پاسخ
+2	auth3.js,i18n.js	سرور پاسخ نداد — اینترنت یا آدرس سرور را بررسی کنید
+2	auth3.js,i18n.js	اتصال به سرور برقرار نشد
+2	auth3.js,i18n.js	ارسال ناموفق بود
+2	auth3.js,i18n.js	رمز عبور را وارد کنید
+2	auth3.js,i18n.js	نام کاربری فقط حروف انگلیسی، عدد و _ (۳ تا ۳۲ نویسه)
+2	auth3.js,i18n.js	رمز عبور دست‌کم ۴ نویسه باشد
+2	auth3.js,i18n.js	پاسخ سرور ناقص بود
+2	auth3.js,i18n.js	خوش آمدید…
+2	auth3.js,i18n.js	نام کاربری و ۱۲ کلمهٔ پشتیبان را وارد کنید تا رمز تازه بسازیم
+2	auth3.js,i18n.js	۱۲ کلمه، با فاصله از هم
+2	auth3.js,i18n.js	بازگشت به ورود
+2	auth3.js,i18n.js	باید دقیقاً ۱۲ کلمه باشد
+2	auth3.js,i18n.js	رمز تازه را وارد کنید
+2	auth3.js,i18n.js	بازیابی ناموفق بود
+2	auth3.js,i18n.js	آدرس سرور
+2	auth3.js,i18n.js	اگر روی شبکهٔ محلی هستید آدرس سرور خانگی را وارد کنید؛ برای نسخهٔ اینترنتی خالی بگذارید
+2	auth3.js,i18n.js	بدون شماره، بدون ایمیل — فقط یک نام کاربری
+2	auth3.js,i18n.js	نام نمایشی (مثلاً امیررضا)
+2	auth3.js,i18n.js	رمز عبور
+2	auth3.js,i18n.js	بازیابی حساب با ۱۲ کلمه
+2	auth3.js,i18n.js	تغییر آدرس سرور
+2	call7.js,i18n.js	دوربین
+2	call7.js,i18n.js	پذیرفتن
+2	call7.js,i18n.js	پایان تماس
+2	call7.js,i18n.js	بازکردن میکروفون
+2	call7.js,i18n.js	این تماس فقط صوتی است
+2	call7.js,i18n.js	سرور از تماس پشتیبانی نمی‌کند — نسخهٔ سرور را به‌روز کنید
+2	call7.js,i18n.js	راه‌اندازی صدای تماس ممکن نشد
+2	call7.js,i18n.js	طرف مقابل تصویر ندارد — تماس صوتی برقرار شد
+2	call7.js,i18n.js	تماس قطع شد
+2	call7.js,i18n.js	برای تماس، صفحه باید امن باشد (https یا localhost). این نشانی
+2	call7.js,i18n.js	http است، پس مرورگر اجازهٔ میکروفون نمی‌دهد.
+2	call7.js,i18n.js	این مرورگر از تماس پشتیبانی نمی‌کند
+2	call7.js,i18n.js	اجازهٔ میکروفون داده نشد
+2	call7.js,i18n.js	میکروفون یا دوربینی پیدا نشد
+2	call7.js,i18n.js	دسترسی به میکروفون/دوربین ممکن نشد
+2	call7.js,i18n.js	یک تماس در جریان است
+2	call7.js,i18n.js	تماس فقط در گفتگوی خصوصی ممکن است
+2	call7.js,i18n.js	در حال تماس...
+2	call7.js,i18n.js	تماس رد شد
+2	call7.js,i18n.js	مخاطب در تماس دیگری است
+2	editor7.js,i18n.js	شفاف
+2	editor7.js,i18n.js	گرم
+2	editor7.js,i18n.js	سرد
+2	editor7.js,i18n.js	سیاه‌وسفید
+2	editor7.js,i18n.js	فیلم
+2	editor7.js,i18n.js	زنده
+2	editor7.js,i18n.js	دراماتیک
+2	editor7.js,i18n.js	روشنایی
+2	editor7.js,i18n.js	کنتراست
+2	editor7.js,i18n.js	اشباع رنگ
+2	editor7.js,i18n.js	دمای رنگ
+2	editor7.js,i18n.js	محوشدگی
+2	editor7.js,i18n.js	سایهٔ گوشه
+2	editor7.js,i18n.js	وضوح
+2	editor7.js,i18n.js	تاری
+2	editor7.js,i18n.js	آزاد
+2	editor7.js,i18n.js	۱:۱
+2	editor7.js,i18n.js	۳:۴
+2	editor7.js,i18n.js	۴:۳
+2	editor7.js,i18n.js	۹:۱۶
+2	editor7.js,i18n.js	۱۶:۹
+2	editor7.js,i18n.js	ویرایش تصویر
+2	editor7.js,i18n.js	برگشت
+2	editor7.js,i18n.js	بازنشانی
+2	editor7.js,i18n.js	فیلترها
+2	editor7.js,i18n.js	تنظیم دقیق
+2	editor7.js,i18n.js	برش و چرخش
+2	editor7.js,i18n.js	متن
+2	editor7.js,i18n.js	زیرنویس بنویسید…
+2	editor7.js,i18n.js	چرخش چپ
+2	editor7.js,i18n.js	چرخش راست
+2	editor7.js,i18n.js	آینهٔ افقی
+2	editor7.js,i18n.js	آینهٔ عمودی
+2	editor7.js,i18n.js	ماژیک
+2	editor7.js,i18n.js	نئون
+2	editor7.js,i18n.js	متن را بنویسید و بیفزایید…
+2	editor7.js,i18n.js	حاشیه‌دار
+2	editor7.js,i18n.js	زمینه‌دار
+2	editor7.js,i18n.js	افزودن متن
+2	editor7.js,i18n.js	یک برچسب را برای افزودن روی تصویر انتخاب کنید. با کشیدن جابه‌جا و با لغزنده بزرگ/کوچک می‌شود.
+2	editor7.js,i18n.js	برچسبی موجود نیست. از بخش «برچسب‌ها» یک بسته بسازید یا نصب کنید.
+2	editor7.js,i18n.js	چیزی برای برگشت نیست
+2	editor7.js,i18n.js	ساخت تصویر ناموفق بود
+2	emoji.js,i18n.js	لبخند‌ها
+2	emoji.js,i18n.js	جانوران و طبیعت
+2	emoji.js,i18n.js	خوراکی
+2	emoji.js,i18n.js	ورزش و سرگرمی
+2	emoji.js,i18n.js	سفر و مکان
+2	emoji.js,i18n.js	اشیا
+2	emoji.js,i18n.js	نمادها
+2	emoji.js,i18n.js	پرچم‌ها
+2	i18n.js,tg10.js	گفتگوها
+2	i18n.js,tg6.js	جستجوی گفتگو…
+2	i18n.js,settings6.js	پیوستن با لینک دعوت
+2	i18n.js,settings6.js	معرفی ویژگی‌ها
+2	i18n.js,settings6.js	دستگاه‌ها
+2	i18n.js,tg6.js	پایان نشست
+2	i18n.js,tg6.js	پایان همهٔ نشست‌های دیگر
+2	i18n.js,tg6.js	پوشهٔ جدید
+2	i18n.js,tg6.js	ویرایش پوشه
+2	i18n.js,tg6.js	نام پوشه
+2	i18n.js,tg6.js	نشانهٔ پوشه
+2	i18n.js,tg6.js	گفتگوهای داخل پوشه
+2	i18n.js,settings6.js	اعلان روی دسکتاپ
+2	i18n.js,settings6.js	نمایش متن پیام در اعلان
+2	i18n.js,settings6.js	صدای ارسال پیام
+2	i18n.js,settings6.js	گفتگوهای بی‌صدا
+2	i18n.js,settings6.js	گفتگوی بی‌صدا ندارید
+2	i18n.js,settings6.js	روشن‌کردن
+2	i18n.js,settings6.js	بارگذاری خودکار رسانه
+2	i18n.js,settings6.js	پاک‌کردن حافظهٔ پنهان
+2	i18n.js,settings6.js	حجم دادهٔ محلی
+2	i18n.js,settings6.js	ذخیرهٔ گفتگوها روی این دستگاه
+2	i18n.js,settings6.js	پاک‌کردن گفتگوهای ذخیره‌شده
+2	i18n.js,settings6.js	گرفتن نسخهٔ پشتیبان
+2	i18n.js,settings6.js	زبان رابط
+2	i18n.js,settings6.js	نمایش اعداد
+2	i18n.js,settings6.js	اعداد فارسی (۱۲۳)
+2	i18n.js,settings6.js	اعداد انگلیسی (123)
+2	i18n.js,settings6.js	خودکار (بر پایهٔ زبان)
+2	i18n.js,settings6.js	خودکار (زبان دستگاه:
+2	i18n.js,tg10.js	سبک ایموجی
+2	i18n.js,tg10.js	ست ایموجی
+2	i18n.js,tg10.js	اپل (مثل تلگرام)
+2	i18n.js,tg10.js	Noto — همراه برنامه، آفلاین
+2	i18n.js,tg10.js	ست اپل فعال شد
+2	i18n.js,tg10.js	ست همراه برنامه فعال شد
+2	i18n.js,tg10.js	کاربران، مسدودسازی و گزارش‌ها
+2	i18n.js,tg13.js	وارد کردن ست دلخواه، مثلاً ایموجی اپل
+2	i18n.js,tg13.js	اندازهٔ ایموجی
+2	i18n.js,settings6.js	انگلیسی
+2	i18n.js,tg10.js	عمومی
+2	i18n.js,tg6.js	پیوستن به گروه یا کانال
+2	i18n.js,tg6.js	پیوستن
+2	i18n.js,tg6.js	فهرست خالی است.
+2	i18n.js,tg9.js	هنوز گیفی ذخیره نکرده‌اید.
+2	i18n.js,tg9.js	با دکمهٔ «افزودن گیف» یک فایل GIF انتخاب کنید یا روی گیف‌های دریافتی گزینهٔ «ذخیره در گیف‌ها» را بزنید.
+2	i18n.js,tg6.js	ارسال زمان‌بندی‌شده
+2	i18n.js,settings6.js	کلیدهای میانبر صفحه‌کلید
+2	i18n.js,settings6.js	جستجوی سراسری
+2	i18n.js,settings6.js	جستجو در همین گفتگو
+2	i18n.js,settings6.js	ارسال پیام (قابل تغییر در بخش ظاهر)
+2	i18n.js,settings6.js	خط جدید
+2	i18n.js,settings6.js	ویرایش آخرین پیام خودتان
+2	i18n.js,settings6.js	بستن پنجره یا لغو پاسخ
+2	i18n.js,settings6.js	رفتن به آخرین پیام
+2	i18n.js,settings6.js	نسخهٔ برنامه
+2	i18n.js,settings6.js	نسخهٔ API
+2	i18n.js,settings6.js	حالت اجرا
+2	i18n.js,settings6.js	کاملاً محلی / آفلاین
+2	i18n.js,settings6.js	این پیام‌رسان بدون هیچ وابستگی بیرونی و تنها با Node.js اجرا می‌شود؛ همهٔ داده‌ها روی سرور خودتان می‌ماند.
+2	i18n.js,settings6.js	ذخیره و اتصال دوباره
+2	i18n.js,settings6.js	برای اتصال گوشی‌ها در شبکهٔ داخلی، آی‌پی محلی رایانهٔ سرور را با پورت وارد کنید.
+2	i18n.js,settings6.js	افزودن شماره
+2	i18n.js,settings6.js	ذخیرهٔ شماره
+2	i18n.js,settings6.js	شماره ذخیره شد
+2	i18n.js,settings6.js	شماره حذف شد
+2	i18n.js,settings6.js	پیدا شدن با شمارهٔ تلفن
+2	i18n.js,settings6.js	اگر خاموش باشد، شمارهٔ شما در جستجوی مخاطبین دیده نمی‌شود
+2	i18n.js,settings6.js	هیچ کد تأییدی فرستاده نمی‌شود. شمارهٔ شما هرگز به دیگران نشان داده نمی‌شود؛ فقط کسانی که آن را در دفترچهٔ تلفن خود دارند می‌توانند شما را پیدا کنند.
+2	i18n.js,phone7.js	طول شماره برای
+2	i18n.js,phone7.js	باید
+2	i18n.js,phone7.js	رقم باشد
+2	i18n.js,stickers7.js	ایموجی مرتبط با این برچسب
+2	i18n.js,stickers7.js	بدون ایموجی
+2	i18n.js,stickers7.js	تبدیل تصویر ناموفق بود
+2	i18n.js,tg13.js	پیامی برای خروجی نیست
+2	i18n.js,tg13.js	خروجی گرفته شد
+2	i18n.js,tg13.js	خروجی نگرفت
+2	i18n.js,tg8.js	کاربری با این شناسه پیدا نشد
+2	i18n.js,tg6.js	زمان‌بندی
+2	i18n.js,tg6.js	زمان‌بندی شد
+2	i18n.js,vedit7.js	ویرایش ویدیو
+2	i18n.js,vedit7.js	کیفیت
+2	i18n.js,vedit7.js	کیفیت اصلی
+2	i18n.js,vedit7.js	تبدیل به گیف
+2	i18n.js,vedit7.js	گیف بی‌صدا و حلقه‌ای فرستاده می‌شود، حداکثر ۱۵ ثانیه
+2	i18n.js,vedit7.js	(تقریبی)
+2	i18n.js,vedit7.js	در حال پردازش…
+2	i18n.js,vedit7.js	پردازش ناموفق بود
+2	i18n.js,vedit7.js	ویرایشگر ویدیو در این مرورگر پشتیبانی نمی‌شود
+2	i18n.js,vedit7.js	مرورگر شما ضبط ویدیو را پشتیبانی نمی‌کند
+2	i18n.js,vedit7.js	ویدیو خوانده نشد
+2	i18n.js,vedit7.js	ابعاد ویدیو خوانده نشد
+2	i18n.js,vedit7.js	ضبط شروع نشد
+2	i18n.js,vedit7.js	ضبط با خطا متوقف شد
+2	i18n.js,vedit7.js	خروجی خالی شد
+2	i18n.js,vedit7.js	پخش برای پردازش ممکن نشد
+2	i18n.js,intro7.js	رد کردن معرفی
+2	i18n.js,intro7.js	بعدی
+2	i18n.js,intro7.js	ورود به برنامه
+2	i18n.js,tg6.js	نشست بسته شد
+2	i18n.js,tg6.js	پیام‌ها
+2	i18n.js,tg6.js	نام
+2	i18n.js,tg6.js	اطلاعات
+2	i18n.js,tg6.js	مدیریت
+2	i18n.js,tg15.js	دسترسی
+2	i18n.js,tg15.js	پروفایل
+2	i18n.js,settings6.js	امنیت
+2	i18n.js,settings6.js	حافظه
+2	i18n.js,settings6.js	حریم خصوصی
+2	i18n.js,settings6.js	پشتیبان‌گیری
+2	i18n.js,tg10.js	نگهداری
+2	i18n.js,tg10.js	آمار
+2	i18n.js,tg10.js	ابزارها
+2	i18n.js,tg10.js	گزارش‌ها
+2	i18n.js,tg10.js	مدیران
+2	i18n.js,tg10.js	نمایش
+2	i18n.js,tg10.js	بازخوانی
+2	i18n.js,tg10.js	بله
+2	i18n.js,tg6.js	لغو
+2	i18n.js,tg12.js	برو
+2	i18n.js,tg9.js	بساز
+2	i18n.js,tg9.js	رونوشت
+2	i18n.js,tg11.js	کپی کردن
+2	i18n.js,tg6.js	کپی لینک
+2	i18n.js,tg10.js	هرگز
+2	i18n.js,tg6.js	خاموش
+2	i18n.js,tg10.js	همین حالا
+2	i18n.js,tg10.js	دقیقه پیش
+2	i18n.js,tg10.js	ساعت پیش
+2	i18n.js,tg10.js	روز پیش
+2	i18n.js,settings6.js	تعیین نشده
+2	i18n.js,settings6.js	تنظیم نشده
+2	i18n.js,tg9.js	تنظیم شد
+2	i18n.js,tg19.js	انتخاب شده
+2	i18n.js,settings6.js	در حال بررسی…
+2	i18n.js,tg20.js	در حال دریافت…
+2	i18n.js,tg11.js	در حال ارسال…
+2	i18n.js,tg11.js	در حال ارسال
+2	i18n.js,tg9.js	بارگذاری ناموفق بود
+2	i18n.js,tg9.js	بارگذاری ناموفق بود.
+2	i18n.js,tg11.js	آپلود لغو شد
+2	i18n.js,tg11.js	ارسال لغو شد
+2	i18n.js,tg6.js	ارسال شد
+2	i18n.js,tg15.js	دریافت نشد
+2	i18n.js,tg8.js	ذخیره نشد
+2	i18n.js,tg10.js	خطا در بارگذاری
+2	i18n.js,tg10.js	api آماده نیست
+2	i18n.js,tg11.js	ارتباط با سرور قطع شد
+2	i18n.js,tg10.js	کاربری یافت نشد
+2	i18n.js,tg12.js	گفتگویی پیدا نشد
+2	i18n.js,tg10.js	گفتگویی یافت نشد
+2	i18n.js,tg6.js	موردی وجود ندارد.
+2	i18n.js,tg14.js	این گفتگو پیامی ندارد
+2	i18n.js,tg9.js	رمز عبور نادرست است.
+2	i18n.js,tg9.js	رمز عبور را فراموش کرده‌اید؟
+2	i18n.js,tg9.js	بازیابی
+2	i18n.js,tg9.js	بازیابی ناموفق بود؛ عبارت یا نام کاربری اشتباه است.
+2	i18n.js,tg9.js	کلمه‌ها را با فاصله وارد کنید
+2	i18n.js,tg9.js	رمز تازه حداقل ۸ کاراکتر باشد.
+2	i18n.js,tg9.js	حداقل ۸ کاراکتر
+2	i18n.js,tg9.js	مثلاً ali
+2	i18n.js,tg9.js	عبارت ۱۲ کلمه‌ای
+2	i18n.js,tg9.js	اگر عبارت ۱۲ کلمه‌ای خود را دارید، می‌توانید رمز تازه‌ای تعیین کنید.
+2	i18n.js,tg9.js	حساب بازیابی شد؛ عبارت تازه را ذخیره کنید
+2	i18n.js,tg11.js	عبارت بازیابی حساب
+2	i18n.js,tg9.js	عبارت بازیابی شما فعال و تأییدشده است.
+2	i18n.js,tg9.js	عبارت بازیابی هنوز تأیید نشده است. اگر آن را ندارید، عبارت تازه بسازید.
+2	i18n.js,tg9.js	با ساخت عبارت تازه، عبارت قبلی از کار می‌افتد.
+2	i18n.js,tg9.js	عبارت بازیابی تأیید شد
+2	i18n.js,tg11.js	عبارت کپی شد
+2	i18n.js,tg9.js	عبارت رونوشت شد
+2	i18n.js,tg9.js	ثبت تأیید ناموفق بود.
+2	i18n.js,tg11.js	این ۱۲ کلمه تنها راه بازگرداندن حساب شماست اگر رمز را فراموش کنید.
+2	i18n.js,tg11.js	آن را روی کاغذ بنویسید و جای امن نگه دارید. هیچ‌کس دیگری نباید آن را ببیند.
+2	i18n.js,tg9.js	این ۱۲ کلمه تنها راه بازگرداندن حساب شماست اگر رمز عبور را فراموش کنید. آن را روی کاغذ بنویسید و در جای امن نگه دارید. ما نسخهٔ اصلی آن را نگه نمی‌داریم و قابل بازیابی مجدد نیست.
+2	i18n.js,tg11.js	دانلود فایل پشتیبان
+2	i18n.js,tg11.js	یادداشت کردم، ادامه
+2	i18n.js,tg9.js	نوشتم، ادامه
+2	i18n.js,tg11.js	فعلاً رد شود — بعداً از مرکز امنیت انجام می‌دهم
+2	i18n.js,tg11.js	فعلاً رد شود
+2	i18n.js,tg11.js	برای اطمینان از اینکه عبارت را یادداشت کرده‌اید، کلمات زیر را وارد کنید.
+2	i18n.js,tg9.js	برای اطمینان از اینکه عبارت را یادداشت کرده‌اید، کلمه‌های زیر را وارد کنید.
+2	i18n.js,tg11.js	کلمهٔ شمارهٔ
+2	i18n.js,tg9.js	کلمهٔ
+2	i18n.js,tg11.js	بازگشت به کلمات
+2	i18n.js,tg11.js	تأیید و پایان
+2	i18n.js,tg11.js	کلمات واردشده درست نیست؛ دوباره تلاش کنید
+2	i18n.js,tg9.js	کلمه‌ها درست نیستند؛ دوباره بررسی کنید.
+2	i18n.js,tg11.js	حساب شما ایمن شد
+2	i18n.js,tg9.js	حساب خود را ایمن کنید
+2	i18n.js,tg9.js	برای اینکه در صورت فراموشی رمز عبور دسترسی خود را از دست ندهید، یک عبارت بازیابی ۱۲ کلمه‌ای بسازید و ذخیره کنید.
+2	i18n.js,tg9.js	برو به امنیت
+2	i18n.js,tg9.js	امنیت و ورود
+2	i18n.js,tg9.js	رمز دوم (خالی = غیرفعال)
+2	i18n.js,tg9.js	یادآور (اختیاری)
+2	i18n.js,tg9.js	فعال است؛ هنگام ورود پس از رمز عبور پرسیده می‌شود.
+2	i18n.js,tg9.js	غیرفعال است. با فعال کردن آن، ورود به حساب دو لایه می‌شود.
+2	i18n.js,tg9.js	تغییر یا غیرفعال کردن
+2	i18n.js,tg9.js	فعال کردن
+2	i18n.js,tg9.js	رمز عبور نادرست است یا رمز دوم کوتاه است.
+2	i18n.js,settings6.js	گذرواژهٔ فعلی
+2	i18n.js,settings6.js	گذرواژهٔ تازه
+2	i18n.js,settings6.js	دست‌کم ۸ نویسه
+2	i18n.js,settings6.js	تکرار گذرواژهٔ تازه
+2	i18n.js,settings6.js	تکرار گذرواژه یکسان نیست
+2	i18n.js,settings6.js	گذرواژهٔ تازه باید دست‌کم ۸ نویسه باشد
+2	i18n.js,settings6.js	گذرواژه عوض شد
+2	i18n.js,settings6.js	گذرواژه با الگوریتم scrypt و نمک یکتا ذخیره می‌شود و هرگز به صورت متن ساده نگه‌داری نمی‌شود.
+2	i18n.js,settings6.js	رمز ورود حساب شما
+2	i18n.js,tg9.js	دستگاه‌های فعال
+2	i18n.js,settings6.js	خروج از دستگاه‌های دیگر
+2	i18n.js,tg9.js	خروج از همهٔ دستگاه‌های دیگر
+2	i18n.js,tg9.js	دستگاه‌های دیگر خارج شدند
+2	i18n.js,tg9.js	خروج از همه‌جا
+2	i18n.js,tg9.js	تاریخچهٔ ورود
+2	i18n.js,tg9.js	دستگاه ناشناس
+2	i18n.js,tg9.js	دستگاهی ثبت نشده است.
+2	i18n.js,tg6.js	نشست دیگری ثبت نشده است.
+2	i18n.js,tg6.js	همهٔ نشست‌های دیگر بسته شد
+2	i18n.js,tg6.js	(این دستگاه)
+2	i18n.js,tg9.js	— همین دستگاه
+2	i18n.js,settings6.js	شناسهٔ این دستگاه
+2	i18n.js,settings6.js	وضعیت اتصال
+2	i18n.js,settings6.js	برخط
+2	i18n.js,settings6.js	برون‌خط
+2	i18n.js,tg10.js	برای تغییر اندازه بکشید (دوبار کلیک = بازنشانی)
+2	i18n.js,tg8.js	پیوند پیام کپی شد
+2	i18n.js,tg8.js	در پیام‌های من ذخیره شد
+2	i18n.js,tg8.js	نمایش کمتر
+2	i18n.js,tg8.js	نقل‌قول
+2	i18n.js,tg12.js	نقل‌قول اضافه شد
+2	i18n.js,tg12.js	کد کپی شد
+2	i18n.js,tg12.js	پاسخ سریع
+2	i18n.js,tg12.js	ضخیم
+2	i18n.js,tg12.js	کج
+2	i18n.js,tg12.js	مخفی
+2	i18n.js,tg12.js	متن ضخیم
+2	i18n.js,tg12.js	متن کج
+2	i18n.js,tg12.js	آخرین پیام
+2	i18n.js,tg19.js	پیام #
+2	i18n.js,tg19.js	برای رفتن به پیام بزنید
+2	i18n.js,tg12.js	پرش به تاریخ
+2	i18n.js,tg12.js	پیامی برای آن تاریخ در صفحه نیست؛ ابتدا پیام‌های قدیمی را بار کنید
+2	i18n.js,tg15.js	عضو خوانده‌اند
+2	i18n.js,tg20.js	عضو دیده‌اند
+2	i18n.js,tg15.js	هنوز کسی این پیام را نخوانده است
+2	i18n.js,tg20.js	هنوز کسی ندیده
+2	i18n.js,tg20.js	هنوز خوانده نشده
+2	i18n.js,tg20.js	هنوز خوانده نشده است
+2	i18n.js,tg20.js	فعلاً کسی این پیام را ندیده است
+2	i18n.js,tg20.js	دیده در
+2	i18n.js,tg20.js	دیده‌شده ·
+2	i18n.js,tg20.js	· ویرایش
+2	i18n.js,tg20.js	دریافت نشد — آفلاین هستید
+2	i18n.js,tg6.js	دربارهٔ گفتگو
+2	i18n.js,tg6.js	نام کاربری عمومی (بدون @)
+2	i18n.js,tg6.js	دسترسی اعضا
+2	i18n.js,tg6.js	ارسال رسانه و فایل
+2	i18n.js,tg6.js	تغییر اطلاعات گفتگو
+2	i18n.js,tg6.js	سنجاق کردن پیام
+2	i18n.js,tg6.js	حالت آهسته (Slow mode)
+2	i18n.js,tg6.js	۱۰ ثانیه
+2	i18n.js,tg6.js	۳۰ ثانیه
+2	i18n.js,tg6.js	۱ دقیقه
+2	i18n.js,tg6.js	۵ دقیقه
+2	i18n.js,tg6.js	۱۵ دقیقه
+2	i18n.js,tg6.js	۱ ساعت
+2	i18n.js,tg6.js	ذخیرهٔ تنظیمات
+2	i18n.js,tg6.js	اعضا و مدیران
+2	i18n.js,tg6.js	ارتقا به مدیر
+2	i18n.js,tg6.js	سلب مدیریت
+2	i18n.js,tg6.js	حذف از گفتگو
+2	i18n.js,tg6.js	اخراج و مسدود
+2	i18n.js,tg6.js	اخراج‌شده‌ها
+2	i18n.js,tg6.js	لینک دعوت یا نام کاربری عمومی (مثل ‎@news) را وارد کنید.
+2	i18n.js,tg6.js	لینک دعوت یا ‎@username
+2	i18n.js,tg6.js	ساخت لینک تازه (ابطال قبلی)
+2	i18n.js,tg6.js	لینک تازه ساخته شد
+2	i18n.js,tg15.js	کپی نام کاربری
+2	i18n.js,tg15.js	نام کاربری کپی شد
+2	i18n.js,settings6.js	جستجو در تنظیمات
+2	i18n.js,settings6.js	حساب کاربری
+2	i18n.js,settings6.js	افزودن عکس پروفایل
+2	i18n.js,settings6.js	عکس حذف شد
+2	i18n.js,settings6.js	عکس اصلی تغییر کرد
+2	i18n.js,settings6.js	برای انتخاب عکس اصلی روی آن بزنید. حداکثر ۸ عکس.
+2	i18n.js,settings6.js	عکس از ۸
+2	i18n.js,settings6.js	هنوز عکسی ندارید
+2	i18n.js,settings6.js	هر آنچه اینجا بنویسید در نمایهٔ شما برای دیگران دیده می‌شود.
+2	i18n.js,settings6.js	آدرس عمومی شما برای پیدا شدن
+2	i18n.js,settings6.js	ذخیرهٔ شناسه
+2	i18n.js,settings6.js	شناسه ذخیره شد
+2	i18n.js,settings6.js	آزاد است — می‌توانید ذخیره کنید
+2	i18n.js,settings6.js	این شناسه گرفته شده است
+2	i18n.js,settings6.js	۵ تا ۳۲ نویسه، فقط حروف انگلیسی، عدد و خط زیر. دیگران می‌توانند شما را با همین شناسه در جستجو پیدا کنند.
+2	i18n.js,settings6.js	وقتی صفحه در پس‌زمینه است
+2	i18n.js,settings6.js	در غیر این صورت فقط «پیام جدید»
+2	i18n.js,tg19.js	پخش فایل صوتی ممکن نشد
+2	i18n.js,tg19.js	پخش‌کننده در دسترس نیست
+2	i18n.js,settings6.js	نمایش آخرین بازدید من
+2	i18n.js,settings6.js	اگر خاموش باشد، وضعیت شما پنهان می‌شود
+2	i18n.js,settings6.js	پاک‌کردن همهٔ پیش‌نویس‌ها
+2	i18n.js,settings6.js	همهٔ پیش‌نویس‌های این دستگاه پاک شوند؟
+2	i18n.js,settings6.js	پیش‌نویس‌ها پاک شد
+2	i18n.js,settings6.js	خاموش‌کردن برای شبکه‌های کند
+2	i18n.js,settings6.js	گفتگوها روی این دستگاه ذخیره می‌شوند
+2	i18n.js,settings6.js	ذخیرهٔ محلی خاموش شد و حافظه پاک شد
+2	i18n.js,settings6.js	باز شدنِ آنی و کارکرد آفلاین. روی رایانهٔ مشترک خاموش کنید.
+2	i18n.js,settings6.js	گفتگوهای ذخیره‌شده روی این دستگاه پاک شوند؟
+2	i18n.js,settings6.js	فقط نسخهٔ این دستگاه پاک می‌شود؛ روی سرور دست نمی‌خورد
+2	i18n.js,settings6.js	کش برنامه پاک و صفحه بازنشانی می‌شود
+2	i18n.js,settings6.js	حافظهٔ پنهان پاک شود؟
+2	i18n.js,tg14.js	حافظهٔ نهان پاک شد — در حال بارگذاری دوباره
+2	i18n.js,tg14.js	پاک‌سازی حافظهٔ نهان
+2	i18n.js,tg14.js	رفع مشکل نمایش پس از به‌روزرسانی
+2	i18n.js,settings6.js	کیلوبایت
+2	i18n.js,settings6.js	همهٔ گفتگوها و پیام‌های شما در یک فایل JSON
+2	i18n.js,settings6.js	دریافت نسخهٔ پشتیبان ناموفق بود
+2	i18n.js,settings6.js	فایل پشتیبان ساخته شد
+2	i18n.js,settings6.js	سلام! این یک پیام نمونه است.
+2	i18n.js,settings6.js	اندازه و رنگ را همین‌جا ببین 👌
+2	i18n.js,settings6.js	خودکار (سیستم)
+2	i18n.js,settings6.js	پوسته
+2	i18n.js,settings6.js	رنگ تأکید
+2	i18n.js,tg19.js	رنگ اصلی
+2	i18n.js,tg19.js	پس‌زمینهٔ گفتگو
+2	i18n.js,settings6.js	انتخاب تصویر برای پس‌زمینه
+2	i18n.js,tg19.js	نقطه‌چین
+2	i18n.js,tg19.js	شکل حباب پیام
+2	i18n.js,tg19.js	گرد
+2	i18n.js,tg19.js	تیز
+2	i18n.js,tg19.js	تراکم فهرست
+2	i18n.js,tg19.js	فشرده
+2	i18n.js,tg19.js	باز
+2	i18n.js,tg19.js	اندازهٔ متن
+2	i18n.js,tg14.js	اندازهٔ متن برنامه
+2	i18n.js,settings6.js	شخصی‌سازی پیشرفته
+2	i18n.js,tg13.js	تبدیل خودکار شکلک
+2	i18n.js,tg13.js	مثلاً «:)» به ایموجی تبدیل شود
+2	i18n.js,tg13.js	خروجی گفتگوی باز
+2	i18n.js,tg13.js	ذخیره به‌صورت فایل متنی
+2	i18n.js,tg19.js	کوچک
+2	i18n.js,tg19.js	بزرگ
+2	i18n.js,tg19.js	افکت شیشه‌ای
+2	i18n.js,tg19.js	آواتار گوشه‌دار
+2	i18n.js,tg14.js	فونت برنامه
+2	i18n.js,tg14.js	فهرست فشرده
+2	i18n.js,tg14.js	گفتگوهای بیشتر در یک صفحه
+2	i18n.js,settings6.js	شب آبی
+2	i18n.js,settings6.js	مشکی
+2	i18n.js,settings6.js	خاکستری
+2	i18n.js,settings6.js	روشن
+2	i18n.js,settings6.js	سبز کلاسیک
+2	i18n.js,settings6.js	کرم
+2	i18n.js,settings6.js	اسلایدهای انیمیشنی معرفی برنامه
+2	i18n.js,tg10.js	ایموجی‌ها به سبک اپل نمایش داده می‌شوند
+2	i18n.js,tg10.js	ایموجی‌ها به سبک سیستم نمایش داده می‌شوند
+2	i18n.js,tg12.js	حالت شب خودکار
+2	i18n.js,tg12.js	حالت شب خودکار روشن شد
+2	i18n.js,tg12.js	حالت شب خودکار خاموش شد
+2	i18n.js,tg12.js	از ساعت ۱۹ تا ۷ بامداد
+2	i18n.js,tg14.js	آمار گفتگوی باز
+2	i18n.js,tg14.js	تعداد پیام‌ها و فعال‌ترین افراد
+2	i18n.js,stickers7.js	برچسب‌های اخیر
+2	i18n.js,stickers7.js	مدیریت برچسب‌ها
+2	i18n.js,stickers7.js	بازکردن مدیریت برچسب‌ها
+2	i18n.js,stickers7.js	بسته بسازید، برچسب بیفزایید یا بسته‌های دیگران را نصب کنید.
+2	i18n.js,stickers7.js	هنوز برچسبی نفرستاده‌اید
+2	i18n.js,stickers7.js	این بسته خالی است
+2	i18n.js,stickers7.js	هنوز برچسبی ندارد
+2	i18n.js,stickers7.js	بسته‌های من
+2	i18n.js,stickers7.js	کاوش و نصب
+2	i18n.js,stickers7.js	بسته ساخته شد
+2	i18n.js,stickers7.js	نام بسته
+2	i18n.js,stickers7.js	نام بسته را بنویسید
+2	i18n.js,stickers7.js	مثلاً برچسب‌های تیم ما
+2	i18n.js,stickers7.js	شناسهٔ بسته (انگلیسی)
+2	i18n.js,stickers7.js	همهٔ کاربران این سرور بتوانند نصب کنند
+2	i18n.js,stickers7.js	پس از ساخت، تصویرها را افزوده و برای هرکدام یک ایموجی تعیین کنید. پیشنهاد: PNG یا WebP با پس‌زمینهٔ شفاف و اندازهٔ ۵۱۲ پیکسل.
+2	i18n.js,stickers7.js	جستجوی نام بسته یا @شناسه
+2	i18n.js,stickers7.js	بسته‌ای پیدا نشد
+2	i18n.js,stickers7.js	هنوز بسته‌ای ندارید. از زبانهٔ «ساخت بسته» شروع کنید.
+2	i18n.js,stickers7.js	نصب‌شده
+2	i18n.js,stickers7.js	نصب شد
+2	i18n.js,stickers7.js	بازکردن
+2	i18n.js,stickers7.js	ساختهٔ شما
+2	i18n.js,stickers7.js	· ساختهٔ شما
+2	i18n.js,tg13.js	بستهٔ نصب‌شده:
+2	i18n.js,tg13.js	ایموجی
+2	i18n.js,tg13.js	می‌توانید هر مجموعه ایموجی دلخواه (مثل ست اپل) را وارد کنید.
+2	i18n.js,tg13.js	بسته روی سرور ذخیره می‌شود، پس همهٔ دستگاه‌ها همان ایموجی‌ها را می‌بینند.
+2	i18n.js,tg13.js	هیچ فایلی با نام‌گذاری کد یونیکد پیدا نشد
+2	i18n.js,tg13.js	آپلود هیچ تصویری موفق نبود
+2	i18n.js,tg9.js	گیف‌های من
+2	i18n.js,tg9.js	افزودن گیف
+2	i18n.js,tg9.js	گیف اضافه شد
+2	i18n.js,tg9.js	گیف به مجموعهٔ شما اضافه شد
+2	i18n.js,tg9.js	ارسال گیف ناموفق بود
+2	i18n.js,tg9.js	در حال بارگذاری گیف…
+2	i18n.js,tg9.js	حجم گیف نباید از ۲۰ مگابایت بیشتر باشد
+2	i18n.js,tg9.js	کاربری با این شناسه وجود ندارد
+2	i18n.js,tg9.js	وجود ندارد و تگ نمی‌شود
+2	i18n.js,tg9.js	وجود ندارند و تگ نمی‌شوند
+2	i18n.js,tg9.js	کسی
+2	i18n.js,tg9.js	شما را در یک پیام تگ کرد
+2	i18n.js,tg11.js	نگه دارید برای پیام ویدیویی (کلیک = تغییر به صدا)
+2	i18n.js,tg11.js	نگه دارید برای پیام صوتی (کلیک = تغییر به ویدیو)
+2	i18n.js,tg11.js	حالت پیام صوتی
+2	i18n.js,tg11.js	برای ضبط، دکمه را نگه دارید
+2	i18n.js,tg11.js	ضبط ویدیو پشتیبانی نمی‌شود
+2	i18n.js,tg11.js	دسترسی به دوربین یا میکروفون ممکن نیست
+2	i18n.js,tg11.js	دوربین دیگری در دسترس نیست
+2	i18n.js,tg19.js	متصل شد
+2	i18n.js,tg8.js	دوباره متصل شد
+2	i18n.js,tg19.js	در حال اتصال
+2	i18n.js,tg19.js	در حال اتصال دوباره
+2	i18n.js,tg19.js	اینترنت قطع است
+2	i18n.js,tg8.js	اتصال اینترنت/شبکه قطع است
+2	i18n.js,tg20.js	آفلاین — پس از اتصال همگام می‌شود
+2	i18n.js,tg20.js	تغییرات آفلاین همگام شد
+2	i18n.js,tg20.js	صفِ همگام‌سازی پاک شد
+2	i18n.js,tg20.js	برای همگام‌سازی بزنید — دوبار زدن صف را پاک می‌کند
+2	i18n.js,tg20.js	تغییر در انتظار همگام‌سازی
+2	i18n.js,tg23.js	انجام نشد — اتصال برقرار نیست
+2	i18n.js,tg19.js	گفتگو حذف شود؟
+2	i18n.js,tg8.js	برای نمایش کلیک کنید
+2	i18n.js,tg10.js	دلیل گزارش را انتخاب کنید. گزارش شما برای مدیر ارسال می‌شود.
+2	i18n.js,tg10.js	هرزنامه و تبلیغات
+2	i18n.js,tg10.js	خشونت
+2	i18n.js,tg10.js	محتوای غیراخلاقی
+2	i18n.js,tg10.js	آزار کودکان
+2	i18n.js,tg10.js	حساب جعلی
+2	i18n.js,tg10.js	محتوای غیرقانونی
+2	i18n.js,tg10.js	مورد دیگر
+2	i18n.js,tg10.js	توضیح بیشتر (اختیاری)
+2	i18n.js,tg10.js	ارسال گزارش
+2	i18n.js,tg10.js	گزارش ثبت شد؛ سپاسگزاریم
+2	i18n.js,tg10.js	این پیام را قبلاً گزارش کرده‌اید
+2	i18n.js,tg12.js	پنل مدیریت (سوپرادمین)
+2	i18n.js,tg10.js	مسدودسازی نویسنده
+2	i18n.js,tg10.js	سلب دسترسی مدیریت
+2	i18n.js,tg10.js	ارتقا بده
+2	i18n.js,tg10.js	دسترسی به‌روزرسانی شد
+2	i18n.js,tg10.js	این پیام برای همهٔ اعضای گفتگو حذف می‌شود.
+2	i18n.js,tg10.js	کاربر برون‌بری شد
+2	i18n.js,tg10.js	بازسازی جداول دیتابیس
+2	i18n.js,tg10.js	بررسی انجام شد
+2	i18n.js,tg10.js	مرحله
+2	i18n.js,tg10.js	این سرور به بازسازی جدول نیازی ندارد
+2	i18n.js,tg10.js	پاک‌کردن کش برنامه
+2	i18n.js,tg10.js	کش پاک شد؛ برنامه بازخوانی می‌شود
+2	i18n.js,tg10.js	پاک‌کردن کش ناموفق بود
+2	i18n.js,tg10.js	شما
+2	i18n.js,tg10.js	بدون شناسه
+2	i18n.js,tg10.js	عضویت
+2	i18n.js,tg10.js	دلیل مسدودی:
+2	i18n.js,tg10.js	گفتگوی خصوصی
+2	i18n.js,tg10.js	ویرایش کاربر
+2	i18n.js,tg10.js	شناسه (بدون @)
+2	i18n.js,tg10.js	دربارهٔ من
+2	i18n.js,tg10.js	رمز تازه (خالی = بدون تغییر)
+2	i18n.js,tg10.js	دست‌کم ۴ نویسه
+2	i18n.js,tg10.js	تغییر رمز، کاربر را از همهٔ دستگاه‌ها خارج می‌کند.
+2	i18n.js,tg10.js	کاربر به‌روزرسانی شد
+2	i18n.js,tg10.js	دلیل (اختیاری)
+2	i18n.js,tg10.js	مثلاً هرزنامه
+2	i18n.js,tg10.js	کاربر بی‌درنگ از همهٔ دستگاه‌ها خارج می‌شود و نمی‌تواند وارد شود.
+2	i18n.js,tg10.js	کاربر بی‌درنگ از همهٔ دستگاه‌ها خارج می‌شود.
+2	i18n.js,tg10.js	رفع مسدودی شد
+2	i18n.js,tg10.js	کاربر مسدود شد و از همهٔ دستگاه‌ها خارج شد
+2	i18n.js,tg10.js	خروج اجباری از همهٔ دستگاه‌ها
+2	i18n.js,tg10.js	خروج اجباری
+2	i18n.js,tg10.js	همهٔ نشست‌های «
+2	i18n.js,tg10.js	» باطل می‌شود و باید دوباره وارد شود.
+2	i18n.js,tg10.js	» به همهٔ کاربران، گزارش‌ها و ابزارهای مدیریتی دسترسی کامل خواهد داشت.
+2	i18n.js,tg10.js	خارج کن
+2	i18n.js,tg10.js	از همهٔ دستگاه‌ها خارج شد
+2	i18n.js,tg10.js	حذف کامل حساب
+2	i18n.js,tg10.js	حذف حساب
+2	i18n.js,tg10.js	برای تأیید، شناسهٔ کاربر را بنویسید
+2	i18n.js,tg10.js	حساب، عضویت‌ها، مخاطبین و گزارش‌های این کاربر برای همیشه حذف می‌شود. بازگشتی ندارد.
+2	i18n.js,tg10.js	تأیید مطابقت نداشت؛ حذف انجام نشد
+2	i18n.js,tg10.js	حساب حذف شد
+2	i18n.js,tg10.js	باز (
+2	i18n.js,tg10.js	همه (
+2	i18n.js,tg10.js	رسیدگی‌شده (
+2	i18n.js,tg10.js	گزارش بازی وجود ندارد
+2	i18n.js,tg10.js	گزارشی در این دسته نیست
+2	i18n.js,tg10.js	بدون دلیل
+2	i18n.js,tg10.js	(رسیدگی‌شده)
+2	i18n.js,tg10.js	گزارش‌دهنده:
+2	i18n.js,tg10.js	· نویسنده:
+2	i18n.js,tg10.js	· پیام
+2	i18n.js,tg10.js	(بدون متن)
+2	i18n.js,tg10.js	توضیح گزارش‌دهنده:
+2	i18n.js,tg10.js	رسیدگی شد
+2	i18n.js,tg10.js	دیدن در گفتگو
+2	i18n.js,tg10.js	نویسنده
+2	i18n.js,tg10.js	دلیل
+2	i18n.js,tg10.js	کاربر مسدود شد
+2	i18n.js,tg10.js	حساب شما توسط مدیر مسدود شد
+2	i18n.js,tg10.js	— دلیل:
+2	i18n.js,tg10.js	نشست شما توسط مدیر پایان یافت
+2	i18n.js,tg10.js	به سوپرادمین ارتقا یافتید
+2	i18n.js,tg10.js	دسترسی مدیریت شما برداشته شد
+2	i18n.js,tg10.js	فقط سوپرادمین به این بخش دسترسی دارد
+2	i18n.js,tg10.js	پیام امروز
+2	i18n.js,tg10.js	کاربر جدید امروز
+2	i18n.js,tg10.js	گزارش باز
+2	i18n.js,tg10.js	کل گزارش‌ها
+2	i18n.js,tg10.js	دقیقه فعال
+2	i18n.js,tg10.js	مگابایت حافظه
+2	i18n.js,tg10.js	آمار زنده از سرور
+2	i18n.js,tg10.js	جستجوی کاربر با نام، شناسه یا آی‌دی
+2	i18n.js,tg10.js	جستجوی گفتگو با عنوان یا آی‌دی
+2	i18n.js,tg10.js	تازه‌واردها
+2	i18n.js,tg10.js	کاربر از
+2	i18n.js,tg10.js	ذخیره‌شده
+2	i18n.js,tg10.js	این سرور فهرست گفتگوها را پشتیبانی نمی‌کند
+2	i18n.js,tg10.js	باز کردن گفتگو
+2	i18n.js,tg10.js	حذف یک پیام با شمارهٔ آن
+2	i18n.js,tg10.js	حذف پیام از
+2	i18n.js,tg10.js	پیام برای همهٔ اعضا حذف می‌شود.
+2	i18n.js,tg10.js	شمارهٔ پیام درست نیست
+2	i18n.js,tg10.js	حذف کامل گفتگو
+2	i18n.js,tg10.js	گفتگو حذف شد
+2	i18n.js,tg10.js	پیام همگانی
+2	i18n.js,tg10.js	ارسال همگانی
+2	i18n.js,tg10.js	ارسال به همه
+2	i18n.js,tg10.js	متن اعلان همگانی…
+2	i18n.js,tg10.js	متن زیر به‌نام شما در کانال عمومی منتشر می‌شود و همهٔ کاربران آن را می‌بینند.
+2	i18n.js,tg10.js	این پیام برای همهٔ کاربران فرستاده می‌شود. مطمئن هستید؟
+2	i18n.js,tg10.js	بفرست
+2	i18n.js,tg10.js	پیام همگانی ارسال شد
+2	i18n.js,tg10.js	برون‌بری فهرست کاربران (CSV)
+2	i18n.js,tg10.js	کاربری برای برون‌بری نیست
+2	i18n.js,tg14.js	آمار گفتگو
+2	i18n.js,tg14.js	پیام‌های بررسی‌شده
+2	i18n.js,tg14.js	پیام رسانه‌ای
+2	i18n.js,tg14.js	مجموع نویسه‌ها
+2	i18n.js,tg14.js	میانگین طول پیام
+2	i18n.js,tg14.js	فعال‌ترین افراد
+2	i18n.js,tg14.js	آمار گرفته نشد
+2	i18n.js,tg10.js	خوانده می‌شود و روی همهٔ دستگاه‌ها یکسان است.
+2	i18n.js,tg12.js	پرش سریع بین گفتگوها
+2	i18n.js,tg12.js	Ctrl+K پرش سریع
+2	i18n.js,tg12.js	همین راهنما
+2	i18n.js,tg12.js	بستن پنجرهٔ باز
+2	i18n.js,tg12.js	دوبار کلیک روی پیام
+2	i18n.js,tg12.js	نام گفتگو یا کاربر را بنویسید…
+2	i18n.js,tg10.js	عضو ·
+2	i18n.js,tg10.js	پیام ·
+2	i18n.js,tg10.js	شمارهٔ پیام (۱ تا
+2	i18n.js,recbar.js	رها کنید تا ارسال شود · برای قفل به بالا بکشید
+2	i18n.js,recbar.js	ضبط قفل است — برای ارسال دکمهٔ ارسال را بزنید
+2	i18n.js,settings6.js	پوسته‌های رنگی
+2	i18n.js,settings6.js	بازگشت به پوستهٔ پیش‌فرض
+2	i18n.js,themes.js	شبِ تلگرام
+2	i18n.js,themes.js	نیلی
+2	i18n.js,themes.js	جنگل
+2	i18n.js,themes.js	شفق
+2	i18n.js,themes.js	ارغوان
+2	i18n.js,themes.js	نیمه‌شب
+2	i18n.js,themes.js	کاغذ
+2	i18n.js,themes.js	مرجانی
+2	i18n.js,themes.js	سنگی
+2	i18n.js,themes.js	وایس سیتی
+2	i18n.js,intro7.js	پیام‌رسان شما
+2	i18n.js,intro7.js	یک پیام‌رسان کامل که فقط روی شبکهٔ داخلی شما کار می‌کند — بدون اینترنت، بدون شمارهٔ تلفن.
+2	i18n.js,intro7.js	بسیار سریع
+2	i18n.js,intro7.js	پیام‌ها در همان لحظه روی همهٔ دستگاه‌ها همگام می‌شوند؛ حتی روی یک مینی‌پی‌سی خانگی.
+2	i18n.js,intro7.js	امن و خصوصی
+2	i18n.js,intro7.js	داده‌ها فقط روی سرور خودتان می‌مانند. رمزها با scrypt ذخیره می‌شوند و هیچ چیز بیرون نمی‌رود.
+2	i18n.js,intro7.js	گروه، کانال، پوشه
+2	i18n.js,intro7.js	گروه‌های بزرگ، کانال با شمارندهٔ بازدید، پوشه‌بندی گفتگوها و دسترسی‌های مدیریتی.
+2	i18n.js,intro7.js	برچسب و ایموجی
+2	i18n.js,intro7.js	بیش از ۱۲۰۰ ایموجی، واکنش سریع، و ساخت بستهٔ برچسب اختصاصی برای تیم شما.
+2	i18n.js,intro7.js	تماس صوتی و تصویری
+2	i18n.js,intro7.js	تماس مستقیم روی شبکهٔ محلی با WebRTC — بدون سرور واسط و بدون اینترنت.
+2	i18n.js,intro7.js	رد کردن
+2	i18n.js,tg6.js	مانند تلگرام می‌توانید گفتگوها را دسته‌بندی کنید.
+2	i18n.js,tg6.js	+ پوشهٔ جدید
+2	i18n.js,tg6.js	نام پوشه لازم است
+2	i18n.js,tg6.js	زمان ارسال
+2	i18n.js,tg6.js	متن و زمان لازم است
+2	i18n.js,tg6.js	زمان باید در آینده باشد
+2	i18n.js,tg6.js	ارسال فوری
+2	i18n.js,settings6.js	بسته‌های نصب‌شده و ساخت بستهٔ تازه
+2	i18n.js,tg19.js	پیام ویدیویی
+2	i18n.js,tg8.js	عکس بارگیری نشد
+2	i18n.js,tg9.js	— گفتگو
+2	i18n.js,tg9.js	— نمایش نمایه
+2	i18n.js,tg13.js	پوشه‌ای از تصاویر انتخاب کنید که نام هر فایل، کد یونیکد آن ایموجی باشد —
+2	i18n.js,stickers7.js	حذف بسته (سوپرادمین)
+2	i18n.js,tg10.js	گفتگوی «
+2	i18n.js,tg10.js	» با همهٔ پیام‌ها و اعضایش برای همیشه حذف می‌شود. این کار بازگشت‌پذیر نیست.
+1	app.js	٪
+1	app.js	آخرین بازدید ${faNum(Math.floor(d / 60e3))} دقیقه پیش
+1	app.js	آخرین بازدید ${faNum(Math.floor(d / 3600e3))} ساعت پیش
+1	app.js	»؟
+1	app.js	<div class="p-name">جستجوی کاربر با شناسه برای افزودن</div>
+1	app.js	<div class="p-name">پیدا کردن مخاطبین با شمارهٔ تلفن</div>
+1	app.js	<span>خصوصی</span>
+1	app.js	<span>عمومی</span>
+1	app.js	<span>افزودن گزینه</span>
+1	i18n.js	یک گفتگو را انتخاب کنید
+1	i18n.js	پیوست
+1	i18n.js	هدایت
+1	i18n.js	واکنش
+1	i18n.js	رونوشت شد
+1	i18n.js	زبان
+1	i18n.js	Persian digits (۱۲۳)
+1	i18n.js	مخاطب جدید
+1	i18n.js	استیکر
+1	i18n.js	پیام تصویری
+1	i18n.js	فایل صوتی
+1	i18n.js	عکس با ویرایشگر
+1	i18n.js	ساخت و مدیریت برچسب
+1	i18n.js	رأی‌گیری
+1	i18n.js	افزودن گزینه
+1	i18n.js	ارسال بی‌صدا
+1	i18n.js	شمارهٔ تلفن نامعتبر است
+1	i18n.js	این شماره قبلاً ثبت شده است
+1	i18n.js	پیدا کردن مخاطبین با شمارهٔ تلفن
+1	i18n.js	ویدیو با ویرایشگر
+1	i18n.js	گذرواژه
+1	i18n.js	خیر
+1	i18n.js	دانلود عکس
+1	i18n.js	دانلود ویدیو
+1	i18n.js	دانلود گیف
+1	i18n.js	دانلود پیام ویدیویی
+1	i18n.js	دانلود فایل
+1	i18n.js	انجام نشد
+1	i18n.js	ورود به حساب
+1	i18n.js	سنجاق شد
+1	i18n.js	از سنجاق برداشته شد
+1	i18n.js	گوشه‌های گرد حباب‌ها
+1	i18n.js	چیدمان فشرده
+1	i18n.js	فاصلهٔ کمتر بین پیام‌ها
+1	i18n.js	انیمیشن‌ها
+1	i18n.js	ارسال با کلید Enter
+1	i18n.js	در غیر این صورت Enter خط جدید می‌سازد
+1	i18n.js	حالت پیام ویدیویی
+1	i18n.js	برای ارسال رها کنید · برای لغو به بیرون بکشید
+1	i18n.js	تغییر دوربین
+1	i18n.js	در حال اتصال دوباره…
+1	i18n.js	بایگانی شد
+1	i18n.js	فایل را اینجا رها کنید
+1	i18n.js	پیام‌های سنجاق‌شده
+1	i18n.js	پیام سنجاق‌شده‌ای نیست
+1	i18n.js	درباره (بیو)
+1	i18n.js	عبارت بازیابی، رمز دومرحله‌ای، دستگاه‌ها
+1	i18n.js	بزرگ‌نمایی
+1	i18n.js	کوچک‌نمایی
+1	i18n.js	چرخش
+1	i18n.js	سرعت پخش
+1	i18n.js	تمام‌صفحه
+1	i18n.js	پخش
+1	i18n.js	صدا
+1	i18n.js	قبلی
+1	i18n.js	جستجوی کاربر با شناسه برای افزودن
+1	i18n.js	قفلِ ضبط
+1	i18n.js	نام کاربری یا رمز عبور اشتباه است
+1	i18n.js	این نام کاربری قبلاً گرفته شده
+1	i18n.js	این شناسه قبلاً گرفته شده است
+1	i18n.js	این نام گرفته شده است
+1	i18n.js	این شناسه رزرو شده است
+1	i18n.js	این حساب از پیش وجود دارد — وارد شوید
+1	i18n.js	این حساب مسدود شده است
+1	i18n.js	حساب شما مسدود شده است
+1	i18n.js	رمز نادرست است
+1	i18n.js	رمز عبور فعلی اشتباه است
+1	i18n.js	گذرواژهٔ فعلی درست نیست
+1	i18n.js	رمز عبور حداقل ۴ کاراکتر باشد
+1	i18n.js	رمز باید دست‌کم ۴ نویسه باشد
+1	i18n.js	رمز تازه دست‌کم ۴ نویسه باشد
+1	i18n.js	رمز دوم حداقل ۴ کاراکتر باشد
+1	i18n.js	رمز دومرحله‌ای اشتباه است
+1	i18n.js	رمز دومرحله‌ای لازم است
+1	i18n.js	نام باید دست‌کم ۲ نویسه باشد
+1	i18n.js	نام معتبر وارد کنید
+1	i18n.js	نام نامعتبر است
+1	i18n.js	نام نمایشی را وارد کنید
+1	i18n.js	نام کاربری باید ۳ تا ۳۲ حرف انگلیسی/عدد/زیرخط باشد
+1	i18n.js	نام کاربری ۵ تا ۳۲ حرف انگلیسی/عدد/زیرخط باشد
+1	i18n.js	شناسه باید ۳ تا ۳۲ حرف انگلیسی، عدد یا زیرخط باشد
+1	i18n.js	شناسه باید ۵ تا ۳۲ نویسه، فقط حروف انگلیسی، عدد و خط زیر باشد
+1	i18n.js	شناسهٔ عمومی را وارد کنید
+1	i18n.js	کاربر یافت نشد
+1	i18n.js	کاربری با این نام پیدا نشد
+1	i18n.js	کاربر عضو نیست
+1	i18n.js	مخاطب پیدا نشد
+1	i18n.js	ابتدا وارد شوید
+1	i18n.js	اجازه ندارید
+1	i18n.js	دسترسی ندارید
+1	i18n.js	فقط سوپرادمین دسترسی دارد
+1	i18n.js	فقط مدیران دسترسی دارند
+1	i18n.js	فقط برای گروه و کانال
+1	i18n.js	فقط در گروه و کانال ممکن است
+1	i18n.js	فقط سازنده می‌تواند ویرایش کند
+1	i18n.js	فقط سازنده می‌تواند عضو اضافه کند
+1	i18n.js	فقط سازنده می‌تواند مدیر تعیین کند
+1	i18n.js	فقط سازنده می‌تواند تاریخچه را پاک کند
+1	i18n.js	فقط مدیران می‌توانند عضو حذف کنند
+1	i18n.js	فقط مدیران می‌توانند عنوان بگذارند
+1	i18n.js	اجازهٔ ویرایش ندارید
+1	i18n.js	اجازهٔ سنجاق کردن ندارید
+1	i18n.js	اجازهٔ ساخت لینک دعوت ندارید
+1	i18n.js	سازنده را نمی‌توان حذف کرد
+1	i18n.js	سوپرادمین را نمی‌توان حذف کرد
+1	i18n.js	سوپرادمین را نمی‌توان مسدود کرد
+1	i18n.js	نمی‌توانید دسترسی خودتان را بردارید
+1	i18n.js	شما از این گفتگو محروم شده‌اید
+1	i18n.js	این کاربر را مسدود کرده‌اید
+1	i18n.js	این کاربر شما را مسدود کرده است
+1	i18n.js	گفتگو یافت نشد
+1	i18n.js	گفتگوی مبدأ یافت نشد
+1	i18n.js	این گفتگو قابل ویرایش نیست
+1	i18n.js	کانال عمومی حذف نمی‌شود
+1	i18n.js	کانال عمومی پاک نمی‌شود
+1	i18n.js	گفتگوی عمومی حذف نمی‌شود
+1	i18n.js	کانال عمومی را نمی‌توان ترک کرد
+1	i18n.js	کانال عمومی یافت نشد
+1	i18n.js	در کانال عمومی ممکن نیست
+1	i18n.js	برای گفتگو با خودتان از پیام‌های ذخیره‌شده استفاده کنید
+1	i18n.js	حذف دوطرفه فقط در گفتگوی خصوصی ممکن است
+1	i18n.js	پیام یافت نشد
+1	i18n.js	پیامی انتخاب نشد
+1	i18n.js	پیام یا مقصد انتخاب نشد
+1	i18n.js	پیام خودتان را نمی‌توانید گزارش کنید
+1	i18n.js	پیام زمان‌بندی‌شده یافت نشد
+1	i18n.js	متن پیام خالی است
+1	i18n.js	متن پیام طولانی است
+1	i18n.js	متن پیام نامعتبر است
+1	i18n.js	حالت آهسته فعال است —
+1	i18n.js	تلاش بیش از حد؛
+1	i18n.js	تلاش بیش از حد؛ کد تازه بگیرید
+1	i18n.js	ثانیه صبر کنید
+1	i18n.js	کد نامعتبر یا منقضی شده است
+1	i18n.js	عبارت بازیابی نادرست است
+1	i18n.js	عبارت بازیابی پیدا نشد
+1	i18n.js	عبارت بازیابی وجود ندارد
+1	i18n.js	عبارت واردشده با عبارت شما یکی نیست
+1	i18n.js	حداکثر ۳ واکنش برای هر پیام
+1	i18n.js	ایموجی نامعتبر
+1	i18n.js	رأی‌گیری یافت نشد
+1	i18n.js	رأی‌گیری بسته شده است
+1	i18n.js	حجم فایل بیشتر از ۵۰ مگابایت است
+1	i18n.js	ذخیرهٔ فایل ناموفق بود
+1	i18n.js	آدرس عکس معتبر نیست
+1	i18n.js	نشانی تصویر نامعتبر است
+1	i18n.js	آدرس گیف نامعتبر است
+1	i18n.js	این عکس پیدا نشد
+1	i18n.js	حداکثر ۱۰ عکس پروفایل
+1	i18n.js	فایل برچسب نامعتبر است
+1	i18n.js	بسته یافت نشد
+1	i18n.js	بسته خالی است
+1	i18n.js	این بسته خصوصی است
+1	i18n.js	بستهٔ پیش‌فرض حذف نمی‌شود
+1	i18n.js	نام بسته لازم است
+1	i18n.js	حداکثر ۳۰ بسته می‌توانید بسازید
+1	i18n.js	هر بسته حداکثر ۱۲۰ برچسب دارد
+1	i18n.js	هیچ تصویر معتبری در بسته نبود
+1	i18n.js	نقشهٔ ایموجی نامعتبر است
+1	i18n.js	تعداد ایموجی بیش از حد مجاز است
+1	i18n.js	دلیل گزارش نامعتبر است
+1	i18n.js	نام گروه را وارد کنید
+1	i18n.js	نام پوشه را وارد کنید
+1	i18n.js	عضو جدیدی انتخاب نشد
+1	i18n.js	لینک یا نام کاربری را وارد کنید
+1	i18n.js	امکان تماس نیست
+1	i18n.js	نوع سیگنال نامعتبر
+1	i18n.js	دادهٔ صدا نامعتبر است
+1	i18n.js	قطعهٔ صدا بزرگ است
+1	i18n.js	خطای داخلی سرور
+1	i18n.js	ثبت‌نام ناموفق بود:
+1	i18n.js	خطای ثبت‌نام/ورود:
+1	i18n.js	عکس پروفایل
+1	i18n.js	مسیر مدیریتی یافت نشد
+1	i18n.js	یافت نشد
+1	i18n.js	نامعتبر
+1	phone7.js	ایران
+1	phone7.js	افغانستان
+1	phone7.js	امارات متحدهٔ عربی
+1	phone7.js	آلمان
+1	phone7.js	ایالات متحدهٔ آمریکا
+1	phone7.js	ایتالیا
+1	phone7.js	استرالیا
+1	phone7.js	اسپانیا
+1	phone7.js	انگلستان
+1	phone7.js	اندونزی
+1	phone7.js	برزیل
+1	phone7.js	بنگلادش
+1	phone7.js	پاکستان
+1	phone7.js	ترکیه
+1	phone7.js	ژاپن
+1	phone7.js	سوئد
+1	phone7.js	سوئیس
+1	phone7.js	عربستان سعودی
+1	phone7.js	عراق
+1	phone7.js	فرانسه
+1	phone7.js	قطر
+1	phone7.js	کانادا
+1	phone7.js	کویت
+1	phone7.js	مالزی
+1	phone7.js	مصر
+1	phone7.js	هلند
+1	phone7.js	هند
+1	phone7.js	چین
+1	phone7.js	روسیه
+1	phone7.js	کرهٔ جنوبی
+1	phone7.js	عمان
+1	phone7.js	آذربایجان
+1	phone7.js	ارمنستان
+1	phone7.js	گرجستان
+1	phone7.js	ترکمنستان
+1	phone7.js	تاجیکستان
+1	phone7.js	ازبکستان
+1	phone7.js	قزاقستان
+1	phone7.js	سوریه
+1	phone7.js	لبنان
+1	phone7.js	اردن
+1	phone7.js	بحرین
+1	phone7.js	اتریش
+1	phone7.js	بلژیک
+1	phone7.js	دانمارک
+1	phone7.js	فینلاند
+1	phone7.js	نروژ
+1	phone7.js	لهستان
+1	phone7.js	پرتغال
+1	phone7.js	یونان
+1	phone7.js	اوکراین
+1	phone7.js	آفریقای جنوبی
+1	phone7.js	نیجریه
+1	phone7.js	مکزیک
+1	phone7.js	آرژانتین
+1	phone7.js	تایلند
+1	phone7.js	ویتنام
+1	phone7.js	فیلیپین
+1	phone7.js	سنگاپور
+1	phone7.js	نیوزیلند
+1	phone7.js	ایرلند
+1	phone7.js	٠١٢٣٤٥٦٧٨٩
+1	phone7.js	یا
+1	recbar.js	<span class="rb-time">۰:۰۰</span>
+1	recbar.js	<button type="button" class="rb-lock" title="قفلِ ضبط"></button>
+1	recbar.js	<button type="button" class="rb-cancel" title="لغو"></button>
+1	settings6.js	<label>شمارهٔ تلفن (اختیاری)</label>
+1	settings6.js	<label>آدرس سرور (برای اپ موبایل یا دستگاه دیگر)</label>
+1	tg11.js	<div class="vn-time">۰:۰۰</div>
+1	tg11.js	<button class="vn-flip" type="button" title="تغییر دوربین" aria-label="تغییر دوربین">
+1	tg11.js	<div class="vn-hint">برای ارسال رها کنید · برای لغو به بیرون بکشید</div>
+1	tg11.js	۰:۰۰
+1	tg12.js	۰
+1	tg12.js	۱
+1	tg12.js	۲
+1	tg12.js	۳
+1	tg12.js	۴
+1	tg12.js	۵
+1	tg12.js	۶
+1	tg12.js	۷
+1	tg12.js	۸
+1	tg12.js	۹
+1	tg12.js	<span class="spoiler" title="برای نمایش کلیک کنید">$1</span>
+1	tg13.js	مثل <code>1f600.png</code> یا <code>1f1ee-1f1f7.png</code>.
+1	tg19.js	<span class="cp-spin"></span><span class="cp-tx">در حال اتصال</span><span class="cp-dots"><i></i><i></i><i></i></span>
+1	tg19.js	<span class="pp-title">پیام‌های سنجاق‌شده</span></div>
+1	tg19.js	<div class="pp-tx">پیام سنجاق‌شده‌ای نیست</div>
+1	tg19.js	<button class="icon-btn cs-read" type="button" title="خوانده شد"></button>
+1	tg19.js	<button class="icon-btn cs-mute" type="button" title="بی‌صدا"></button>
+1	tg19.js	<button class="icon-btn cs-pin" type="button" title="سنجاق"></button>
+1	tg19.js	<button class="icon-btn cs-arch" type="button" title="بایگانی"></button>
+1	tg19.js	<button class="icon-btn cs-del" type="button" title="حذف"></button>
+1	tg8.js	<button type="button" class="mv8-ib" data-a="zin" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">
+1	tg8.js	<button type="button" class="mv8-ib" data-a="zout" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">
+1	tg8.js	<button type="button" class="mv8-ib" data-a="rot" title="چرخش" aria-label="چرخش">
+1	tg8.js	<button type="button" class="mv8-ib" data-a="dl" title="دانلود" aria-label="دانلود">
+1	tg8.js	<button type="button" class="mv8-ib mv8-x" data-a="close" title="بستن" aria-label="بستن">
+1	tg8.js	<button type="button" class="mv8-nav prev" title="قبلی" aria-label="قبلی">
+1	tg8.js	<button type="button" class="mv8-nav next" title="بعدی" aria-label="بعدی">
+1	tg8.js	<button type="button" class="mv8-vb play" data-v="play" aria-label="پخش">
+1	tg8.js	<span class="mv8-t cur">۰:۰۰</span>
+1	tg8.js	<span class="mv8-t dur">۰:۰۰</span>
+1	tg8.js	<button type="button" class="mv8-vb" data-v="mute" aria-label="صدا">
+1	tg8.js	<button type="button" class="mv8-vb rate" data-v="rate" aria-label="سرعت پخش">۱×</button>
+1	tg8.js	<button type="button" class="mv8-vb" data-v="full" aria-label="تمام‌صفحه">
+1	tg8.js	۱×
+1	tg8.js	<span class="nb-dot"></span><span class="nb-tx">در حال اتصال دوباره…</span>
+1	tg8.js	<div class="dz-box">فایل را اینجا رها کنید</div>
+1	tg9.js	<div class="sr-main"><div>امنیت و ورود</div>
+1	tg9.js	<div class="sr-sub">عبارت بازیابی، رمز دومرحله‌ای، دستگاه‌ها</div></div>

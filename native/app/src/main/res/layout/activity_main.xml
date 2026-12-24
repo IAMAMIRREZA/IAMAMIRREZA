@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/main_root"
+    android:layoutDirection="locale"
+    android:background="@color/bg">
+
+    <!-- v14.0.89: the chat list scrolls under the glass bars -->
+    <ir.local.messenger.GlassSource
+        android:id="@+id/main_src"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/chat_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="none"
+                android:clipToPadding="false"
+                android:paddingTop="118dp"
+                android:paddingBottom="96dp"
+                android:overScrollMode="ifContentScrolls" />
+
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <LinearLayout
+            android:id="@+id/chat_skeleton_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingTop="118dp"
+            android:visibility="gone">
+
+            <include layout="@layout/item_chat_skeleton" />
+            <include layout="@layout/item_chat_skeleton" />
+            <include layout="@layout/item_chat_skeleton" />
+            <include layout="@layout/item_chat_skeleton" />
+            <include layout="@layout/item_chat_skeleton" />
+            <include layout="@layout/item_chat_skeleton" />
+            <include layout="@layout/item_chat_skeleton" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/empty_view"
+            style="@style/TypeRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/no_chats"
+            android:textColor="@color/sub"
+            android:visibility="gone" />
+
+    </ir.local.messenger.GlassSource>
+
+    <LinearLayout
+        android:id="@+id/main_sel_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/pill_glass_head"
+            android:elevation="4dp"
+            android:paddingHorizontal="6dp">
+
+            <ImageButton
+                android:id="@+id/ms_close"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="10dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close"
+                android:tint="@color/text"
+                android:contentDescription="@string/cancel" />
+
+            <TextView
+                android:id="@+id/ms_count"
+                style="@style/TypeStrong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/text"
+                android:textSize="15sp" />
+
+            <ImageButton
+                android:id="@+id/ms_read"
+                android:tag="accent"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="9dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_check"
+                android:tint="@color/icon_tint"
+                android:contentDescription="@string/mute_do" />
+
+            <ImageButton
+                android:id="@+id/ms_mute"
+                android:tag="accent"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="9dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_bell_off"
+                android:tint="@color/icon_tint"
+                android:contentDescription="@string/mute_do" />
+
+            <ImageButton
+                android:id="@+id/ms_pin"
+                android:tag="accent"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="9dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_pin"
+                android:tint="@color/icon_tint"
+                android:contentDescription="@string/pin_chat_do" />
+
+            <ImageButton
+                android:id="@+id/ms_delete"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="9dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_trash"
+                android:tint="@color/danger"
+                android:contentDescription="@string/chat_delete" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/head_box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingTop="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/pill_glass_head"
+            android:elevation="3dp"
+            android:paddingHorizontal="6dp">
+
+            <ImageButton
+                android:id="@+id/settings_btn"
+                android:tag="accent"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="8dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_edit"
+                android:contentDescription="@string/settings" />
+
+            <LinearLayout
+                android:id="@+id/main_stories_mini_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:id="@+id/main_stories_mini_stack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/title_view"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:text="@string/chats"
+                android:textColor="@color/text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/search_btn"
+                android:tag="accent"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="8dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_search"
+                android:contentDescription="@string/search" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/conn_bar"
+            style="@style/TypeSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/pill_soft"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="@string/connecting"
+            android:textColor="@color/conn_text"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <EditText
+            android:id="@+id/search_input"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/search_bg"
+            android:hint="@string/search"
+            android:inputType="text"
+            android:imeOptions="actionSearch"
+            android:maxLines="1"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/text"
+            android:textColorHint="@color/sub"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/stories_tray_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/pill_glass_head"
+            android:layout_marginTop="4dp"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="4dp"
+            android:visibility="gone">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/stories_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:overScrollMode="never"
+                android:scrollbars="none" />
+
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/filter_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:overScrollMode="never"
+            android:paddingTop="8dp">
+
+            <LinearLayout
+                android:id="@+id/filter_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/fab"
+                android:tag="accentbg"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="18dp"
+        android:layout_marginBottom="92dp"
+        android:background="@drawable/fab_bg"
+        android:tint="@color/on_accent"
+        android:src="@drawable/ic_plus"
+        android:elevation="9dp"
+        android:contentDescription="@string/new_group" />
+
+    <include
+        layout="@layout/view_tabbar"
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_gravity="bottom" />
+
+</FrameLayout>

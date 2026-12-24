@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ir.local.messenger.ZoomImageView
+        android:id="@+id/p_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/media_photo" />
+
+    <FrameLayout
+        android:id="@+id/p_video_box"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <VideoView
+            android:id="@+id/p_video"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center" />
+
+        <ImageView
+            android:id="@+id/p_play_big"
+            android:layout_width="66dp"
+            android:layout_height="66dp"
+            android:layout_gravity="center"
+            android:padding="18dp"
+            android:background="@drawable/play_bg"
+            android:tint="@color/white"
+            android:src="@drawable/ic_play"
+            android:contentDescription="@string/media_video" />
+
+        <LinearLayout
+            android:id="@+id/p_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingBottom="70dp"
+            android:paddingTop="10dp"
+            android:layoutDirection="ltr">
+
+            <ImageButton
+                android:id="@+id/p_play"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="9dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:tint="@color/white"
+                android:src="@drawable/ic_pause"
+                android:contentDescription="@string/media_video" />
+
+            <TextView
+                android:id="@+id/p_pos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="42dp"
+                android:gravity="center"
+                android:text="0:00"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/p_seek"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxHeight="3dp"
+                android:minHeight="3dp"
+                android:progressDrawable="@drawable/seek_track"
+                android:thumb="@drawable/seek_thumb" />
+
+            <TextView
+                android:id="@+id/p_dur"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="42dp"
+                android:gravity="center"
+                android:text="0:00"
+                android:textColor="#FFFFFFFF"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/p_speed_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="6dp"
+                android:paddingHorizontal="8dp"
+                android:gravity="center"
+                android:text="1×"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/pill_accent" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <ProgressBar
+        android:id="@+id/p_progress"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="center" />
+
+</FrameLayout>

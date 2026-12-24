@@ -1,0 +1,72 @@
+<resources>
+    <string name="rec_pause_recording_14025">مکث ضبط</string>
+    <string name="rec_resume_recording_14025">ادامه ضبط</string>
+    <string name="rec_input_14025">انتخاب ورودی میکروفن</string>
+
+    <string name="applock_scope_title">محدودهٔ قفل برنامه</string>
+    <string name="applock_scope_device">فقط روی این دستگاه (پیشنهادی)</string>
+    <string name="applock_scope_device_sub">قفل فقط روی این گوشی فعال است و در سرور ذخیره نمی‌شود</string>
+    <string name="applock_scope_account">همگام با حساب کاربری</string>
+    <string name="applock_scope_account_sub">تنظیمات قفل روی سرور ذخیره و همگام می‌شود</string>
+    <string name="applock_scope_device_toast">محدودهٔ قفل: فقط روی این دستگاه</string>
+    <string name="applock_scope_account_toast">محدودهٔ قفل: همگام با حساب کاربری</string>
+
+    <string name="applock_type_title">نوع قفل برنامه</string>
+    <string name="applock_type_pin">رمز عددی (PIN)</string>
+    <string name="applock_type_pattern">الگوی نقطه‌ای (Pattern)</string>
+    <string name="applock_type_sub">انتخاب میان رمز عددی یا الگوی ۹ نقطه‌ای</string>
+    <string name="applock_pattern_draw">الگوی دلخواه خود را رسم کنید (دست‌کم ۴ نقطه)</string>
+    <string name="applock_pattern_confirm">الگو را دوباره برای تأیید رسم کنید</string>
+    <string name="applock_pattern_short">الگو خیلی کوتاه است؛ دست‌کم ۴ نقطه را وصل کنید</string>
+    <string name="applock_pattern_mismatch">الگوها مطابقت ندارند؛ از ابتدا رسم کنید</string>
+    <string name="applock_pattern_set">تنظیم الگوی قفل</string>
+    <string name="applock_pattern_change">تغییر الگوی قفل (Pattern)</string>
+    <string name="applock_pattern_change_sub">تغییر الگوی ۹ نقطه‌ای بازکردن برنامه</string>
+    <string name="applock_pattern_enter">الگوی قفل برنامه را رسم کنید</string>
+
+    <string name="sec_applock_scope_when">محدوده و زمان قفل</string>
+
+    <string name="edit_admin_rights">اختیارات مدیر</string>
+    <string name="restrict_member">محدود کردن کاربر</string>
+    <string name="admin_right_change_info">تغییر اطلاعات گفتگو</string>
+    <string name="admin_right_delete_messages">حذف پیام دیگران</string>
+    <string name="admin_right_ban_users">مسدود و محدود کردن اعضا</string>
+    <string name="admin_right_invite_users">افزودن عضو با لینک</string>
+    <string name="admin_right_pin_messages">سنجاق کردن پیام</string>
+    <string name="admin_right_manage_call">مدیریت تماس‌های گروهی</string>
+    <string name="admin_right_add_admins">افزودن مدیران جدید</string>
+
+    <string name="member_right_send_messages">ارسال پیام</string>
+    <string name="member_right_send_media">ارسال عکس، فیلم و فایل</string>
+    <string name="member_right_send_stickers">ارسال استیکر و گیف</string>
+    <string name="member_right_send_polls">ارسال نظرسنجی</string>
+    <string name="member_right_embed_links">پیش‌نمایش پیوندها</string>
+    <string name="member_right_add_members">افزودن عضو</string>
+    <string name="member_right_pin_messages">سنجاق کردن پیام</string>
+    <string name="member_right_change_info">تغییر اطلاعات گفتگو</string>
+    <string name="restrict_until_forever">برای همیشه</string>
+    <string name="restrict_until_1d">۱ روز</string>
+    <string name="restrict_until_1w">۱ هفته</string>
+    <string name="restrict_until_1m">۱ ماه</string>
+    <string name="restrictions_saved">محدودیت‌ها ذخیره شد</string>
+    <string name="admin_rights_saved">اختیارات مدیر ذخیره شد</string>
+
+    <string name="preload_apple_emojis">همگام‌سازی و به‌روزرسانی ایموجی‌ها</string>
+    <string name="preload_apple_emojis_sub">ایموجی‌های اصلی داخل برنامه نصب هستند؛ برای دریافت ایموجی‌های جدید بزنید</string>
+    <string name="preload_apple_emojis_start">بررسی و همگام‌سازی ایموجی‌ها در پس‌زمینه آغاز شد…</string>
+    <string name="preload_apple_emojis_done">همگام‌سازی ایموجی‌ها با موفقیت انجام شد (%s ایموجی آماده)</string>
+
+    <string name="only_admins">فقط مدیران به این بخش دسترسی دارند</string>
+
+    <string name="editor_filters">فیلترها</string>
+    <string name="editor_adjust">تنظیم نور</string>
+    <string name="editor_brightness">روشنایی</string>
+    <string name="editor_contrast">کنتراست</string>
+    <string name="editor_saturation">اشباع رنگ</string>
+    <string name="editor_redo">ازنو (Redo)</string>
+
+    <string name="admin_force_update_title">نسخه و به‌روزرسانی اجباری (Killswitch)</string>
+    <string name="admin_force_update_sub">تعیین حداقل نسخه مجاز، قطع دسترسی نسخه‌های قدیمی و ارسال آپدیت</string>
+    <string name="settings_update_available">به‌روزرسانی در دسترس است</string>
+    <string name="settings_update_sub">نسخهٔ جدید آمادهٔ دانلود و نصب است</string>
+</resources>

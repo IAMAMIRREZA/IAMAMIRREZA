@@ -1,0 +1,62 @@
+/* =====================================================================
+   perf15.css — v14.0.87 smoothness pass (Android first)
+   Only removes per-frame work; nothing here changes what a feature does.
+   ===================================================================== */
+
+/* 1. connection pill: while hidden it kept two infinite animations ticking
+      (spinner + dots) and kept its blurred layer alive */
+#conn-pill:not(.on) {
+  visibility: hidden;
+  transition: transform .3s cubic-bezier(.2, .9, .3, 1), opacity .2s, visibility 0s linear .32s;
+}
+#conn-pill.on { visibility: visible }
+#conn-pill:not(.on) .cp-spin,
+#conn-pill:not(.on) .cp-dots i { animation: none }
+
+/* 2. weak phones: content-visibility on every row made never-rendered rows
+      count as 96 px until they scrolled near the viewport, then snap to their
+      real height. With scroll anchoring off (#messages) that was a visible
+      jump while scrolling up through photos/long texts. The row cap in
+      tg18.js already keeps the DOM small on these devices. */
+body.tier-low .msg {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+
+/* 3. big animated emoji loop only while on screen (perf15.js) */
+body.p15-io .msg .bubble.huge.p15-an:not(.p15-iv) .text,
+body.p15-io .msg .bubble.huge.p15-an:not(.p15-iv) .e-img {
+  animation-play-state: paused;
+}
+
+/* 4. touch devices: no backdrop blur inside the moving message list —
+      each one is re-rendered on every scroll frame by the GPU */
+@media (pointer: coarse) {
+  .bubble-sticker.text-sticker {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(18, 26, 38, .95);
+  }
+  body.glass .day-sep {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(var(--lg-deep, 14, 22, 33), .84);
+  }
+  body.glass.light .day-sep { background: rgba(var(--lg-sh, 30, 40, 52), .78) }
+
+  /* the ambient glass backdrop drifts for minutes; a blur filter on a moving
+     full-screen layer is re-applied every frame. Its radial gradients are
+     already soft, so the look stays the same without it. */
+  html:not([data-glass-tier="low"]) body.glass #lg-env,
+  html:not([data-glass-tier="low"]) body.glass.light #lg-env {
+    filter: none;
+  }
+
+  /* text selection handles / long-press callout never fire mid-scroll */
+  #messages { -webkit-tap-highlight-color: transparent }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #conn-pill .cp-spin,
+  #conn-pill .cp-dots i { animation-duration: 2.4s }
+}

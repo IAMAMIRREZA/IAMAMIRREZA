@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>داشبورد وضعیت سرور و شبکه پیام‌رسان — Server Network Dashboard</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="qr-offline-14024.js"></script>
+  <style>
+    @font-face {
+      font-family: 'AppFont';
+      src: url('fonts/vazirmatn.woff2') format('woff2'), url('fonts/iransans.ttf') format('truetype');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --bg: #070b10;
+      --card-bg: rgba(14, 22, 34, 0.76);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover-border: rgba(255, 255, 255, 0.16);
+      --text: #f0f4f9;
+      --sub: #8696a6;
+      --accent: #2481cc;
+      --accent-hover: #1c72b8;
+      --accent-soft: rgba(36, 129, 204, 0.16);
+      --accent-glow: rgba(36, 129, 204, 0.4);
+      --green: #2ecc71;
+      --green-soft: rgba(46, 204, 113, 0.14);
+      --green-glow: rgba(46, 204, 113, 0.4);
+      --yellow: #f1c40f;
+      --yellow-soft: rgba(241, 196, 15, 0.14);
+      --red: #e74c3c;
+      --red-soft: rgba(231, 76, 60, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'AppFont', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 80px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .ambient-bg {
+      position: fixed;
+      top: -15vh;
+      left: 15vw;
+      width: 70vw;
+      height: 60vh;
+      background: radial-gradient(circle, rgba(36, 129, 204, 0.18) 0%, rgba(46, 204, 113, 0.06) 45%, transparent 70%);
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -10vh;
+      right: 10vw;
+      width: 50vw;
+      height: 50vh;
+      background: radial-gradient(circle, rgba(36, 129, 204, 0.1) 0%, transparent 65%);
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1020px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* SVG Icon styles */
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .icon-svg.sm { width: 15px; height: 15px; }
+    .icon-svg.lg { width: 22px; height: 22px; }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      padding: 16px 24px;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-info { display: flex; align-items: center; gap: 16px; }
+    .header-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(36, 129, 204, 0.3) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(36, 129, 204, 0.25);
+    }
+    .header-logo { width: 36px; height: 36px; border-radius: 10px; }
+    .header-titles h1 { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-titles p { font-size: 0.85rem; color: var(--sub); margin-top: 3px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-version {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(36, 129, 204, 0.35);
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-head {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 13px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-head:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255,255,255,0.18); transform: translateY(-1px); }
+    .btn-head.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 18px var(--accent-glow);
+    }
+    .btn-head.primary:hover { background: var(--accent-hover); box-shadow: 0 6px 24px var(--accent-glow); }
+
+    /* Overview strip */
+    .overview-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .overview-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 440px) {
+      .overview-strip { grid-template-columns: 1fr; }
+    }
+    .strip-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .strip-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .strip-icon-box.green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(46,204,113,0.3); }
+    .strip-icon-box.blue { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(36,129,204,0.3); }
+    .strip-icon-box.yellow { background: var(--yellow-soft); color: var(--yellow); border: 1px solid rgba(241,196,15,0.3); }
+    .strip-meta { display: flex; flex-direction: column; gap: 2px; }
+    .strip-title { font-size: 0.78rem; color: var(--sub); font-weight: 600; }
+    .strip-val { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+
+    /* 2 Columns */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 14px 38px rgba(0,0,0,0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: var(--card-hover-border); }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-head h2 { font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+
+    /* Pulse dot */
+    .dot-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green-glow);
+      animation: pulse 1.6s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    /* Ping meter */
+    .ping-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 12px 16px;
+      border-radius: 16px;
+    }
+    .ping-val { font-size: 1.7rem; font-weight: 900; color: var(--green); }
+    .ping-label { font-size: 0.8rem; color: var(--sub); }
+    .ping-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 34px;
+      padding: 2px 0;
+    }
+    .ping-bar {
+      width: 6px;
+      border-radius: 3px;
+      background: var(--green);
+      transition: height 0.3s;
+    }
+
+    /* Speed test */
+    .speed-meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 12px 16px;
+      border-radius: 16px;
+    }
+    .speed-val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
+
+    /* Interface items */
+    .ip-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 13px 16px;
+      border-radius: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .ip-item:hover { border-color: rgba(255,255,255,0.12); background: rgba(0,0,0,0.38); }
+    .ip-details { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 170px; }
+    .ip-name { font-size: 0.82rem; color: var(--sub); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .ip-url { font-size: 1.02rem; font-weight: 700; color: var(--accent); font-family: monospace; direction: ltr; text-align: left; }
+    .ip-actions { display: flex; gap: 6px; }
+    .btn-act {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-act:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
+    .btn-act.primary { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px var(--accent-glow); }
+    .btn-act.primary:hover { background: var(--accent-hover); }
+
+    /* WAN Card Styles */
+    .wan-box {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .wan-header-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .wan-isp-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.08);
+      color: var(--sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .wan-input-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .wan-ip-field {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-family: monospace;
+      direction: ltr;
+      text-align: left;
+      flex: 1;
+      min-width: 200px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .wan-ip-field:focus { border-color: var(--accent); background: rgba(36, 129, 204, 0.12); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .wan-url-capsule {
+      background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(36, 129, 204, 0.4);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .wan-url-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: monospace;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Fixed iOS-style toggle switch */
+    .switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(255,255,255,0.18);
+      transition: .25s ease;
+      border-radius: 26px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: .25s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+    input:checked + .slider { background-color: var(--green); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Alert cards */
+    .alert-card {
+      display: flex;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      border: 1px solid transparent;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .alert-card.success {
+      background: var(--green-soft);
+      border-color: rgba(46, 204, 113, 0.35);
+      color: #bbf7d0;
+    }
+    .alert-card.error {
+      background: var(--red-soft);
+      border-color: rgba(231, 76, 60, 0.35);
+      color: #fecaca;
+    }
+    .alert-card.warn {
+      background: var(--yellow-soft);
+      border-color: rgba(241, 196, 15, 0.35);
+      color: #fef08a;
+    }
+    .alert-card.info {
+      background: rgba(0,0,0,0.35);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #c9d5e0;
+    }
+    .alert-icon { font-size: 1.4rem; flex-shrink: 0; line-height: 1.2; }
+    .alert-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+    .alert-tips {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+    }
+
+    /* APK Banner */
+    .apk-banner {
+      background: linear-gradient(135deg, rgba(36, 129, 204, 0.22) 0%, rgba(46, 204, 113, 0.14) 100%);
+      border: 1px solid rgba(36, 129, 204, 0.35);
+      border-radius: 22px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .apk-info h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .apk-info p { font-size: 0.85rem; color: var(--sub); }
+    .apk-btn {
+      background: var(--green);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 18px var(--green-glow);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .apk-btn:hover { background: #27ae60; transform: translateY(-2px); box-shadow: 0 6px 24px var(--green-glow); }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .stat-item {
+      background: rgba(0,0,0,0.26);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 16px;
+      border-radius: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.2s;
+    }
+    .stat-item:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.1); }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.8rem; color: var(--sub); font-weight: 600; }
+
+    /* Deployment Guides */
+    .guide-box {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #c9d5e0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guide-step {
+      background: rgba(0,0,0,0.24);
+      border-inline-start: 3px solid var(--accent);
+      padding: 13px 18px;
+      border-radius: 0 14px 14px 0;
+    }
+    [dir="ltr"] .guide-step { border-radius: 14px 0 0 14px; }
+    .guide-step strong { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; color: #fff; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(16px);
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-content {
+      background: #141c27;
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 26px;
+      width: 100%;
+      max-width: 370px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .qr-canvas-wrap {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .qr-canvas-wrap canvas { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      background: #16202c;
+      color: #fff;
+      border: 1px solid var(--card-border);
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="ambient-glow-2"></div>
+
+  <div class="wrap">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-info">
+        <div class="header-logo-wrap">
+          <img src="icon.svg" alt="Messenger Logo" class="header-logo">
+        </div>
+        <div class="header-titles">
+          <h1>
+            <span id="txt-title">داشبورد وضعیت سرور و شبکه پیام‌رسان</span>
+            <span class="badge badge-version" id="txt-version">v14.1.1</span>
+          </h1>
+          <p id="txt-subtitle">سرور اختصاصی، مستقل و ۱۰۰٪ آفلاین — بدون وابستگی به اینترنت بین‌الملل</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="/" class="btn-head primary" id="btn-open-chat">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="txt-open-chat">ورود به وب</span>
+        </a>
+        <button type="button" class="btn-head" id="btn-lang">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>English</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Overview Strip -->
+    <div class="overview-strip">
+      <div class="strip-card">
+        <div class="strip-icon-box green">
+          <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="strip-meta">
+          <span class="strip-title" id="txt-strip-uptime">آپ‌تایم سرور</span>
+          <span class="strip-val" id="val-uptime">--</span>
+        </div>
+      </div>
+
+      <div class="strip-card">
+        <div class="strip-icon-box blue">
+          <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="strip-meta">
+          <span class="strip-title" id="txt-strip-ping">پینگ داخلی کلاینت</span>
+          <span class="strip-val"><span id="val-ping-strip">--</span> ms</span>
+        </div>
+      </div>
+
+      <div class="strip-card">
+        <div class="strip-icon-box yellow">
+          <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="strip-meta">
+          <span class="strip-title" id="txt-strip-speed">پهنای باند شبکه</span>
+          <span class="strip-val" id="val-speed-strip">-- Mbps</span>
+        </div>
+      </div>
+
+      <div class="strip-card">
+        <div class="strip-icon-box green">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="strip-meta">
+          <span class="strip-title" id="txt-strip-conn">کلاینت‌های زنده</span>
+          <span class="strip-val" id="val-conn-strip">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direct APK Download Banner -->
+    <div class="apk-banner">
+      <div class="apk-info">
+        <h3 id="txt-apk-title">دانلود مستقیم اپلیکیشن اندروید (APK)</h3>
+        <p id="txt-apk-sub">دانلود مستقیم فایل نصبی رسمی از همین سرور اختصاصی بدون نیاز به گوگل‌پلی یا دانلود خارجی</p>
+      </div>
+      <a href="/dlist/messenger-native.apk" class="apk-btn" id="btn-apk-dl">
+        <svg class="icon-svg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span id="txt-apk-dl">دانلود برنامه اندروید</span>
+      </a>
+    </div>
+
+    <!-- 2 Main Cards: Health & Latency / Local Network -->
+    <div class="grid-2">
+      <!-- Live Server Health -->
+      <div class="card">
+        <div class="card-head">
+          <h2>
+            <span class="dot-pulse"></span>
+            <span id="txt-srv-status-title">وضعیت سرور و پاسخگویی</span>
+          </h2>
+          <span class="badge" id="badge-online" style="background:var(--green-soft);color:var(--green)">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>آنلاین و آماده</span>
+          </span>
+        </div>
+
+        <div class="status-pulse">
+          <div class="dot-pulse"></div>
+          <div>
+            <div style="font-weight:700;font-size:0.95rem" id="txt-active-msg">سرور روی تمام کارت‌های شبکه آماده پاسخگویی است</div>
+            <div style="font-size:0.8rem;color:var(--sub);margin-top:2px" id="txt-active-uptime">آپ‌تایم: در حال دریافت...</div>
+          </div>
+        </div>
+
+        <div class="ping-box">
+          <div>
+            <div class="ping-label" id="txt-ping-lbl">لتنسی و پینگ کلاینت تا سرور</div>
+            <div class="ping-val"><span id="val-ping">--</span> <span style="font-size:1rem;font-weight:600">ms</span></div>
+            <div style="font-size:0.75rem;color:var(--sub);margin-top:2px" id="val-ping-quality">کیفیت: در حال سنجش</div>
+          </div>
+          <div class="ping-chart" id="ping-chart">
+            <div class="ping-bar" style="height:12px"></div>
+            <div class="ping-bar" style="height:16px"></div>
+            <div class="ping-bar" style="height:10px"></div>
+            <div class="ping-bar" style="height:22px"></div>
+            <div class="ping-bar" style="height:14px"></div>
+            <div class="ping-bar" style="height:18px"></div>
+          </div>
+        </div>
+
+        <div class="speed-meter">
+          <div>
+            <div class="ping-label" id="txt-speed-lbl">سرعت انتقال داده در شبکه محلی</div>
+            <div class="speed-val" id="val-speed">-- <span style="font-size:0.9rem;font-weight:600">Mbps</span></div>
+          </div>
+          <button type="button" class="btn-act primary" id="btn-speedtest">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="txt-test-speed">سنجش سرعت</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Local Network (Wi-Fi / LAN) -->
+      <div class="card">
+        <div class="card-head">
+          <h2>
+            <svg class="icon-svg lg" style="color:var(--accent)" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            <span id="txt-net-title">آدرس‌های اتصال شبکه محلی (Wi-Fi / LAN)</span>
+          </h2>
+          <span style="font-size:0.78rem;color:var(--sub)" id="txt-net-hint">برای گوشی‌ها و سیستم‌های متصل به همین وای‌فای</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px" id="interfaces-list">
+          <div style="padding:16px;text-align:center;color:var(--sub);font-size:0.85rem">در حال شناسایی کارت‌های شبکه...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WAN & Port Forwarding Live Monitor (Remote & Sovereign Access) -->
+    <div class="card" id="card-wan">
+      <div class="card-head">
+        <h2>
+          <svg class="icon-svg lg" style="color:var(--accent)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="txt-wan-title">اتصال از اینترنت و اینترانت کشوری (Public WAN & Port 3000)</span>
+        </h2>
+        <span class="badge" id="badge-wan-status" style="background:rgba(255,255,255,0.08);color:var(--sub)">در حال ارزیابی...</span>
+      </div>
+
+      <div class="wan-box">
+        <div class="wan-header-info">
+          <div style="font-size:0.85rem;color:var(--sub);font-weight:700" id="txt-wan-addr-lbl">آدرس عمومی اتصال برای دوستان و گوشی خارج از خانه (سیم‌کارت / اینترنت):</div>
+          <div class="wan-isp-pill" id="wan-isp-pill" style="display:none">
+            <span id="wan-isp-text">ISP Info</span>
+          </div>
+        </div>
+
+        <div class="wan-input-group">
+          <input type="text" id="input-wan-ip" class="wan-ip-field" placeholder="آی‌پی عمومی مودم یا سرور (مثلاً 203.0.113.10)" spellcheck="false">
+          <button type="button" class="btn-act primary" id="btn-wan-detect" title="استعلام مجدد بدون کش">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span id="txt-wan-detect">تشخیص مجدد آی‌پی</span>
+          </button>
+        </div>
+
+        <!-- Full URL Capsule -->
+        <div class="wan-url-capsule">
+          <div class="wan-url-text" id="wan-full-url">http://--:3000</div>
+          <div class="ip-actions">
+            <a href="#" class="btn-act primary" id="btn-wan-open" target="_blank">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <span id="txt-wan-open">ورود</span>
+            </a>
+            <button type="button" class="btn-act" id="btn-wan-copy">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="txt-wan-copy">کپی آدرس</span>
+            </button>
+            <button type="button" class="btn-act" id="btn-wan-invite">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              <span id="txt-wan-invite">کپی متن دعوت</span>
+            </button>
+            <button type="button" class="btn-act" id="btn-wan-qr">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>QR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls: Auto-Check Switch & Manual Test Button -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:4px">
+          <div class="switch-wrap">
+            <label class="toggle-switch">
+              <input type="checkbox" id="switch-wan-auto" checked>
+              <span class="slider"></span>
+            </label>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem" id="txt-switch-lbl">پایش خودکار پورت ۳۰۰۰ (Auto Health Check)</div>
+              <div style="font-size:0.78rem;color:var(--sub)" id="txt-switch-sub">بررسی وضعیت در دسترس بودن سرور از اینترنت هر ۲۰ ثانیه</div>
+            </div>
+          </div>
+          <button type="button" class="btn-act primary" id="btn-wan-test" style="padding:9px 18px">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="txt-test-now">تست زنده پورت ۳۰۰۰</span>
+          </button>
+        </div>
+
+        <!-- Network Connection Context Alert (Hotspot vs Modem) -->
+        <div class="alert-card info" id="wan-net-context" style="display:none">
+          <div class="alert-icon" id="net-context-icon">📱</div>
+          <div>
+            <div class="alert-title" id="net-context-title">نوع شبکه فعلی</div>
+            <div id="net-context-desc">توضیحات شبکه</div>
+          </div>
+        </div>
+
+        <!-- VPN Warning Banner if foreign IP is detected -->
+        <div class="alert-card warn" id="wan-vpn-warn" style="display:none;align-items:flex-start;position:relative">
+          <div class="alert-icon">
+            <svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="alert-title" id="txt-vpn-warn-title">فیلترشکن (VPN) روی کامپیوتر روشن است</div>
+              <button type="button" id="btn-dismiss-vpn" class="btn-act" style="padding:2px 8px;font-size:0.75rem;border:none;background:transparent;color:var(--sub)">
+                ✕ بستن هشدار
+              </button>
+            </div>
+            <div id="txt-vpn-warn-desc">آی‌پی نشان‌داده‌شده متعلق به سرور فیلترشکن خارجی است. در صورت روشن بودن VPN، دیگران از داخل ایران نمی‌توانند به سرور وصل شوند. اگر فیلترشکن خاموش است، این پیام را ببندید.</div>
+          </div>
+        </div>
+
+        <!-- Port Test Status Alert Card -->
+        <div class="alert-card" id="wan-alert" style="display:none">
+          <div class="alert-icon" id="wan-alert-icon">●</div>
+          <div style="flex:1">
+            <div class="alert-title" id="wan-alert-title">وضعیت پورت</div>
+            <div class="alert-desc" id="wan-alert-desc">توضیحات وضعیت</div>
+            <div class="alert-tips" id="wan-troubleshoot" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="card">
+      <div class="card-head">
+        <h2>
+          <svg class="icon-svg lg" style="color:var(--accent)" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span id="txt-stats-title">آمار پایگاه داده و منابع مصرفی سرور</span>
+        </h2>
+        <span style="font-size:0.78rem;color:var(--sub)" id="txt-stats-sub">بروزرسانی خودکار هر ۵ ثانیه</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-val" id="st-users">--</div>
+          <div class="stat-lbl" id="txt-st-users">کاربران ثبت‌نام‌شده</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="st-chats">--</div>
+          <div class="stat-lbl" id="txt-st-chats">گفتگوهای فعال</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="st-msgs">--</div>
+          <div class="stat-lbl" id="txt-st-msgs">پیام‌های مبادله‌شده</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="st-conn">--</div>
+          <div class="stat-lbl" id="txt-st-conn">کلاینت‌های متصل (SSE)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="st-ram">-- MB</div>
+          <div class="stat-lbl" id="txt-st-ram">میزان مصرف حافظه (RAM)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="st-heap">-- MB</div>
+          <div class="stat-lbl" id="txt-st-heap">حافظه پردازش نود (Heap)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Deployment Methods Guide -->
+    <div class="card">
+      <div class="card-head">
+        <h2>
+          <svg class="icon-svg lg" style="color:var(--accent)" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+          <span id="txt-guide-title">روش‌های اتصال سرور در شبکه ملی، اینترانت و زمان قطعی اینترنت</span>
+        </h2>
+      </div>
+      <div class="guide-box">
+        <div class="guide-step">
+          <strong id="txt-g1-title">روش ۱: اجرای مستقیم روی ویندوز به عنوان سرور (مودم / اینترانت کشوری):</strong>
+          <p id="txt-g1-body">با اجرای فایل <code>control-panel.bat</code> یا <code>run-server.bat</code> پورت در فایروال ویندوز خودکار باز می‌شود. برای اینکه دیگران در سطح کشور (اینترانت ملی) به کامپیوتر شما وصل شوند، کافیست پورت 3000 را در تنظیمات مودم خود Port Forward کنید.</p>
+        </div>
+        <div class="guide-step">
+          <strong id="txt-g2-title">روش ۲: هات‌اسپات ویندوز (۱۰۰٪ آفلاین — بدون نیاز به هیچ مودم و روتر):</strong>
+          <p id="txt-g2-body">کافیست قابلیت Mobile Hotspot را در تنظیمات ویندوز روشن کنید. گوشی‌ها و سیستم‌های دیگر به وای‌فای هات‌اسپات کامپیوتر شما وصل می‌شوند و آدرس <code>http://192.168.137.1:3000</code> را باز می‌کنند. حتی در زمان قطعی کامل کابل و برق هم کار می‌کند!</p>
+        </div>
+        <div class="guide-step">
+          <strong id="txt-g3-title">روش ۳: اجرای تک‌کلیک روی سرور مجازی (Linux VPS ایران یا خارج):</strong>
+          <p id="txt-g3-body">روی سرور مجازی لینوکس (اوبونتو / دبیان با آی‌پی ایران یا خارج)، اسکریپت <code>setup-vps.sh</code> را اجرا کنید. سرور به عنوان سرویس دائمی (systemd) ثبت می‌شود و همیشه در پس‌زمینه با آی‌پی ثابت سرور در دسترس خواهد بود.</p>
+        </div>
+        <div class="guide-step">
+          <strong id="txt-g4-title">روش ۴: اجرای داکر (Docker & Docker Compose):</strong>
+          <p id="txt-g4-body">کافیست دستور <code>docker compose up -d</code> یا فایل <code>docker-start.bat</code> را اجرا کنید. کانتینر ایزوله بدون دانلود وابستگی خارجی بالا می‌آید و دیتابیس پیام‌ها و فایل‌ها در پوشه‌های محلی ذخیره می‌مانند.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div class="modal" id="qr-modal" onclick="closeQrModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h3 id="txt-qr-title" style="font-size:1.15rem;font-weight:800">کد QR اتصال به سرور</h3>
+      <p id="txt-qr-sub" style="font-size:0.8rem;color:var(--sub)">برای اتصال آسان، این کد را با دوربین گوشی اسکن کنید</p>
+      <div class="qr-canvas-wrap">
+        <canvas id="qr-canvas"></canvas>
+      </div>
+      <div id="qr-url-text" style="font-family:monospace;direction:ltr;font-size:0.95rem;color:var(--accent);word-break:break-all"></div>
+      <button type="button" class="btn-act primary" style="width:100%;justify-content:center;padding:10px" onclick="closeQrModal()">
+        <span id="txt-qr-close">بستن</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">آدرس کپی شد</div>
+
+  <script>
+    let isEn = localStorage.getItem('status_lang') === 'en'
+    let pingHistory = []
+    let port = location.port || (location.protocol === 'https:' ? '443' : '80')
+    let currentWanIp = ''
+    let isManualWanIp = false
+    let currentWanCountry = ''
+    let currentWanOrg = ''
+    let currentIsVpn = false
+    let wanAutoCheck = localStorage.getItem('wan_auto_check') !== 'false'
+    let wanCheckTimer = null
+    let isWanChecking = false
+    let serverInterfaces = []
+
+    const I18N_DATA = {
+      fa: {
+        title: 'داشبورد وضعیت سرور و شبکه پیام‌رسان',
+        subtitle: 'سرور اختصاصی، مستقل و ۱۰۰٪ آفلاین — بدون وابستگی به اینترنت بین‌الملل',
+        openChat: 'ورود به وب',
+        apkTitle: 'دانلود مستقیم اپلیکیشن اندروید (APK)',
+        apkSub: 'دانلود مستقیم فایل نصبی از همین سرور اختصاصی بدون نیاز به گوگل‌پلی یا دانلود خارجی',
+        apkDl: 'دانلود برنامه اندروید',
+        stripUptime: 'آپ‌تایم سرور',
+        stripPing: 'پینگ داخلی کلاینت',
+        stripSpeed: 'پهنای باند شبکه',
+        stripConn: 'کلاینت‌های زنده',
+        srvStatus: 'وضعیت سرور و پاسخگویی',
+        srvOnline: 'آنلاین و آماده',
+        srvActive: 'سرور روی تمام کارت‌های شبکه آماده پاسخگویی است',
+        pingLbl: 'لتنسی و پینگ کلاینت تا سرور',
+        qualityExcel: 'کیفیت: بسیار عالی (< 25ms)',
+        qualityGood: 'کیفیت: خوب (< 65ms)',
+        qualityMed: 'کیفیت: متوسط (< 130ms)',
+        qualityLow: 'کیفیت: ضعیف (> 130ms)',
+        speedLbl: 'سرعت انتقال داده در شبکه محلی',
+        testSpeed: 'سنجش سرعت',
+        netTitle: 'آدرس‌های اتصال شبکه محلی (Wi-Fi / LAN)',
+        netHint: 'برای گوشی‌ها و سیستم‌های متصل به همین وای‌فای',
+        wanTitle: 'اتصال از اینترنت و اینترانت کشوری (Public WAN & Port 3000)',
+        wanAddrLbl: 'آدرس عمومی اتصال برای دوستان و گوشی خارج از خانه (سیم‌کارت / اینترنت):',
+        wanDetect: 'تشخیص مجدد آی‌پی',
+        wanOpen: 'ورود',
+        wanCopy: 'کپی آدرس',
+        wanInvite: 'کپی متن دعوت',
+        switchLbl: 'پایش خودکار پورت ۳۰۰۰ (Auto Health Check)',
+        switchSub: 'بررسی وضعیت در دسترس بودن سرور از اینترنت هر ۲۰ ثانیه',
+        testNow: 'تست زنده پورت ۳۰۰۰',
+        wanEvaluating: 'در حال ارزیابی...',
+        wanTesting: 'در حال تست پورت ۳۰۰۰...',
+        wanOpenBadge: 'پورت ۳۰۰۰ باز و در دسترس',
+        wanClosedBadge: 'پورت ۳۰۰۰ مسدود یا بسته',
+        wanProbeFailedBadge: 'تست خودکار نامشخص (تست با گوشی)',
+        wanOpenTitle: 'پورت ۳۰۰۰ با موفقیت از اینترنت باز است',
+        wanOpenDesc: 'سرور پیام‌رسان از سراسر اینترنت و اینترانت کشوری در دسترس است و دوستان شما می‌توانند بدون مشکل متصل شوند.',
+        wanProbeFailedTitle: 'تستر بین‌المللی در دسترس نیست (نیاز به تست دستی)',
+        wanProbeFailedDesc: 'سرویس تست پورت خارجی پاسخ نداد. برای اطمینان، کافیست وای‌فای گوشی خود را خاموش کرده و با دیتای سیم‌کارت آدرس بالا را باز کنید.',
+        wanClosedTitle: 'پورت ۳۰۰۰ از اینترنت در دسترس نیست یا مسدود است',
+        wanClosedDesc: 'بسته‌های ارسالی از بیرون به سرور نمی‌رسند و پیام‌رسان با اینترنت سیم‌کارت یا شبکه خارجی باز نمی‌شود.',
+        wanTip1: '• بررسی اتصال کامپیوتر: آیا کامپیوتر به وای‌فای مودم وصل است یا هات‌اسپات موبایل؟ (اپراتورهای همراه پورت ورودی را مسدود می‌کنند)',
+        wanTip2: '• فیلترشکن (VPN): آیا وی‌پی‌ان روی کامپیوتر روشن است؟ (برای دریافت بسته‌های ورودی باید وی‌پی‌ان کامپیوتر خاموش باشد)',
+        wanTip3: '• تغییر آی‌پی مودم: آی‌پی مودم‌های خانگی متغیر است؛ دکمه «تشخیص مجدد آی‌پی» را بزنید تا آی‌پی تازه ثبت شود',
+        wanTip4: '• تنظیمات مودم (Port Forwarding): مطمئن شوید در پنل مودم، پورت ۳۰۰۰ به آی‌پی فعلی کامپیوتر در شبکه فوروارد شده باشد',
+        vpnWarnTitle: 'فیلترشکن (VPN) روی کامپیوتر روشن است',
+        vpnWarnDesc: 'آی‌پی نشان‌داده‌شده متعلق به سرور فیلترشکن خارجی است. در صورت روشن بودن VPN، دیگران از داخل ایران نمی‌توانند به سرور وصل شوند. برای اتصال پایدار، فیلترشکن کامپیوتر را خاموش کنید تا آی‌پی واقعی مودم شما ثبت شود.',
+        statsTitle: 'آمار پایگاه داده و منابع مصرفی سرور',
+        statsSub: 'بروزرسانی خودکار هر ۵ ثانیه',
+        stUsers: 'کاربران ثبت‌نام‌شده',
+        stChats: 'گفتگوهای فعال',
+        stMsgs: 'پیام‌های مبادله‌شده',
+        stConn: 'کلاینت‌های متصل (SSE)',
+        stRam: 'میزان مصرف حافظه (RAM)',
+        stHeap: 'حافظه پردازش نود (Heap)',
+        guideTitle: 'روش‌های اتصال سرور در شبکه ملی، اینترانت و زمان قطعی اینترنت',
+        g1Title: 'روش ۱: اجرای مستقیم روی ویندوز به عنوان سرور (مودم / اینترانت کشوری):',
+        g1Body: 'با اجرای فایل control-panel.bat یا run-server.bat پورت در فایروال ویندوز خودکار باز می‌شود. برای اینکه دیگران در سطح کشور (اینترانت ملی) به کامپیوتر شما وصل شوند، کافیست پورت 3000 را در تنظیمات مودم خود Port Forward کنید.',
+        g2Title: 'روش ۲: هات‌اسپات ویندوز (۱۰۰٪ آفلاین — بدون نیاز به هیچ مودم و روتر):',
+        g2Body: 'کافیست قابلیت Mobile Hotspot را در تنظیمات ویندوز روشن کنید. گوشی‌ها و سیستم‌های دیگر به وای‌فای هات‌اسپات کامپیوتر شما وصل می‌شوند و آدرس http://192.168.137.1:3000 را باز می‌کنند. حتی در زمان قطعی کامل کابل و برق هم کار می‌کند!',
+        g3Title: 'روش ۳: اجرای تک‌کلیک روی سرور مجازی (Linux VPS ایران یا خارج):',
+        g3Body: 'روی سرور مجازی لینوکس (اوبونتو / دبیان با آی‌پی ایران یا خارج)، اسکریپت setup-vps.sh را اجرا کنید. سرور به عنوان سرویس دائمی (systemd) ثبت می‌شود و همیشه در پس‌زمینه با آی‌پی ثابت سرور در دسترس خواهد بود.',
+        g4Title: 'روش ۴: اجرای داکر (Docker & Docker Compose):',
+        g4Body: 'کافیست دستور docker compose up -d یا فایل docker-start.bat را اجرا کنید. کانتینر ایزوله بدون دانلود وابستگی خارجی بالا می‌آید و دیتابیس پیام‌ها و فایل‌ها در پوشه‌های محلی ذخیره می‌مانند.',
+        qrTitle: 'کد QR اتصال به سرور',
+        qrSub: 'برای اتصال آسان، این کد را با دوربین گوشی اسکن کنید',
+        qrClose: 'بستن',
+        copied: 'آدرس در کلیپ‌بورد کپی شد',
+        inviteCopied: 'متن دعوت با لینک سرور کپی شد',
+        testing: 'در حال تست...',
+        launch: 'ورود',
+        copy: 'کپی آدرس',
+        qr: 'QR',
+        localhostName: 'روی همین کامپیوتر (Localhost)',
+        wifiName: 'شبکه وای‌فای محلی (Wi-Fi LAN)',
+        dockerName: 'شبکه داخلی کانتینر (Docker)',
+        inputPlaceholder: 'آی‌پی عمومی مودم یا سرور (مثلاً 203.0.113.10)'
+      },
+      en: {
+        title: 'Messenger Server Network Dashboard',
+        subtitle: 'Self-hosted, sovereign & 100% offline — zero dependency on international internet',
+        openChat: 'Launch Web App',
+        apkTitle: 'Direct Android APK Download',
+        apkSub: 'Download APK directly from this server with no external download dependencies',
+        apkDl: 'Download Android APK',
+        stripUptime: 'Server Uptime',
+        stripPing: 'Internal Latency',
+        stripSpeed: 'LAN Throughput',
+        stripConn: 'Live Clients',
+        srvStatus: 'Server Health & Responsiveness',
+        srvOnline: 'Online & Ready',
+        srvActive: 'Server is active and listening on all network interfaces',
+        pingLbl: 'Client to Server Latency',
+        qualityExcel: 'Quality: Excellent (< 25ms)',
+        qualityGood: 'Quality: Good (< 65ms)',
+        qualityMed: 'Quality: Moderate (< 130ms)',
+        qualityLow: 'Quality: Slow (> 130ms)',
+        speedLbl: 'Local Network Throughput Speed',
+        testSpeed: 'Test Speed',
+        netTitle: 'Local Network Interfaces (Wi-Fi / LAN)',
+        netHint: 'For phones and computers connected to this local Wi-Fi',
+        wanTitle: 'Public Internet & WAN Access (Port 3000)',
+        wanAddrLbl: 'Public address for outside clients (Mobile data / National Intranet / Internet):',
+        wanDetect: 'Re-detect IP',
+        wanOpen: 'Launch',
+        wanCopy: 'Copy URL',
+        wanInvite: 'Copy Invite',
+        switchLbl: 'Auto Health Check (Port 3000)',
+        switchSub: 'Continuously verifies server reachability from internet every 20 seconds',
+        testNow: 'Test Port 3000 Reachability',
+        wanEvaluating: 'Evaluating...',
+        wanTesting: 'Testing Port 3000...',
+        wanOpenBadge: 'Port 3000 Open & Reachable',
+        wanClosedBadge: 'Port 3000 Blocked or Closed',
+        wanProbeFailedBadge: 'Inconclusive (Test via Phone)',
+        wanOpenTitle: 'Port 3000 is open and publicly accessible',
+        wanOpenDesc: 'Messenger server is reachable from outside. Anyone on mobile data or external networks can connect.',
+        wanProbeFailedTitle: 'Automated test unavailable (Manual verification required)',
+        wanProbeFailedDesc: 'External probe server could not be reached. Simply turn off your phone Wi-Fi and open the URL above using cellular mobile data.',
+        wanClosedTitle: 'Port 3000 is not reachable from the internet',
+        wanClosedDesc: 'Incoming packets cannot reach this server. Friends on cellular data cannot open the messenger.',
+        wanTip1: '• Device Connection: Is your PC connected to router Wi-Fi or mobile hotspot? (Cellular hotspots block inbound ports)',
+        wanTip2: '• VPN Conflict: Is your PC VPN turned on? (Turn off VPN so inbound packets reach your PC properly)',
+        wanTip3: '• Dynamic Public IP: Has your modem public IP changed? (Click Re-detect IP to refresh)',
+        wanTip4: '• Router Port Forwarding: Make sure Port 3000 is forwarded in router settings to your current PC LAN IP',
+        vpnWarnTitle: 'VPN is Active on Host Computer',
+        vpnWarnDesc: 'The detected IP belongs to a foreign VPN server. If VPN is running on the host, clients in Iran cannot connect. Disable host VPN to bind directly to your modem public IP.',
+        statsTitle: 'Database & System Resource Metrics',
+        statsSub: 'Auto-refreshed every 5 seconds',
+        stUsers: 'Registered Users',
+        stChats: 'Active Chats',
+        stMsgs: 'Stored Messages',
+        stConn: 'Live Clients (SSE)',
+        stRam: 'Memory Usage (RSS)',
+        stHeap: 'Node.js Heap Used',
+        guideTitle: 'Hosting & Connection Methods for Intranet and Blackouts',
+        g1Title: 'Method 1: Windows PC as Dedicated Server (WAN / National Intranet):',
+        g1Body: 'Run control-panel.bat or run-server.bat which opens the Windows Firewall automatically. Forward port 3000 on your router to this PC IP to enable nationwide access.',
+        g2Title: 'Method 2: Windows Mobile Hotspot (100% Offline with Zero Router):',
+        g2Body: 'Enable Windows Mobile Hotspot in Windows Settings. Other devices connect to your PC Wi-Fi and open http://192.168.137.1:3000. Works completely offline without cables or power!',
+        g3Title: 'Method 3: 1-Click Linux VPS Deployment (Iran or Global):',
+        g3Body: 'Run setup-vps.sh on any Ubuntu/Debian VPS. It registers a persistent systemd service, auto-restarts on reboot, opens the firewall and prints the static IP.',
+        g4Title: 'Method 4: Docker & Docker Compose:',
+        g4Body: 'Run docker compose up -d or docker-start.bat for an isolated container. Data is persisted in local volumes with zero external download requirements.',
+        qrTitle: 'Server Connection QR Code',
+        qrSub: 'Scan this QR code with your phone camera to connect instantly',
+        qrClose: 'Close',
+        copied: 'URL copied to clipboard',
+        inviteCopied: 'Invite message with server link copied',
+        testing: 'Testing...',
+        launch: 'Launch',
+        copy: 'Copy URL',
+        qr: 'QR',
+        localhostName: 'This Computer (Localhost)',
+        wifiName: 'Local Wi-Fi Network (LAN)',
+        dockerName: 'Docker Container Network',
+        inputPlaceholder: 'Modem or server public IP (e.g. 203.0.113.10)'
+      }
+    }
+
+    function applyLang() {
+      const d = isEn ? I18N_DATA.en : I18N_DATA.fa
+      document.documentElement.lang = isEn ? 'en' : 'fa'
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl'
+      document.getElementById('btn-lang').querySelector('span').textContent = isEn ? 'فارسی' : 'English'
+
+      document.getElementById('txt-title').textContent = d.title
+      document.getElementById('txt-subtitle').textContent = d.subtitle
+      document.getElementById('txt-open-chat').textContent = d.openChat
+      document.getElementById('txt-apk-title').textContent = d.apkTitle
+      document.getElementById('txt-apk-sub').textContent = d.apkSub
+      document.getElementById('txt-apk-dl').textContent = d.apkDl
+      document.getElementById('txt-strip-uptime').textContent = d.stripUptime
+      document.getElementById('txt-strip-ping').textContent = d.stripPing
+      document.getElementById('txt-strip-speed').textContent = d.stripSpeed
+      document.getElementById('txt-strip-conn').textContent = d.stripConn
+      document.getElementById('txt-srv-status-title').textContent = d.srvStatus
+      document.getElementById('badge-online').querySelector('span').textContent = d.srvOnline
+      document.getElementById('txt-active-msg').textContent = d.srvActive
+      document.getElementById('txt-ping-lbl').textContent = d.pingLbl
+      document.getElementById('txt-speed-lbl').textContent = d.speedLbl
+      document.getElementById('txt-test-speed').textContent = d.testSpeed
+      document.getElementById('txt-net-title').textContent = d.netTitle
+      document.getElementById('txt-net-hint').textContent = d.netHint
+      document.getElementById('txt-wan-title').textContent = d.wanTitle
+      document.getElementById('txt-wan-addr-lbl').textContent = d.wanAddrLbl
+      document.getElementById('txt-wan-detect').textContent = d.wanDetect
+      document.getElementById('txt-wan-open').textContent = d.wanOpen
+      document.getElementById('txt-wan-copy').textContent = d.wanCopy
+      document.getElementById('txt-wan-invite').textContent = d.wanInvite
+      document.getElementById('txt-switch-lbl').textContent = d.switchLbl
+      document.getElementById('txt-switch-sub').textContent = d.switchSub
+      document.getElementById('txt-test-now').textContent = d.testNow
+      document.getElementById('txt-vpn-warn-title').textContent = d.vpnWarnTitle
+      document.getElementById('txt-vpn-warn-desc').textContent = d.vpnWarnDesc
+      document.getElementById('txt-stats-title').textContent = d.statsTitle
+      document.getElementById('txt-stats-sub').textContent = d.statsSub
+      document.getElementById('txt-st-users').textContent = d.stUsers
+      document.getElementById('txt-st-chats').textContent = d.stChats
+      document.getElementById('txt-st-msgs').textContent = d.stMsgs
+      document.getElementById('txt-st-conn').textContent = d.stConn
+      document.getElementById('txt-st-ram').textContent = d.stRam
+      document.getElementById('txt-st-heap').textContent = d.stHeap
+      document.getElementById('txt-guide-title').textContent = d.guideTitle
+      document.getElementById('txt-g1-title').textContent = d.g1Title
+      document.getElementById('txt-g1-body').textContent = d.g1Body
+      document.getElementById('txt-g2-title').textContent = d.g2Title
+      document.getElementById('txt-g2-body').textContent = d.g2Body
+      document.getElementById('txt-g3-title').textContent = d.g3Title
+      document.getElementById('txt-g3-body').textContent = d.g3Body
+      document.getElementById('txt-g4-title').textContent = d.g4Title
+      document.getElementById('txt-g4-body').textContent = d.g4Body
+      document.getElementById('txt-qr-title').textContent = d.qrTitle
+      document.getElementById('txt-qr-sub').textContent = d.qrSub
+      document.getElementById('txt-qr-close').textContent = d.qrClose
+
+      const inputEl = document.getElementById('input-wan-ip')
+      if (inputEl) inputEl.placeholder = d.inputPlaceholder
+
+      renderInterfaces()
+      renderWanDisplay()
+    }
+
+    document.getElementById('btn-lang').onclick = () => {
+      isEn = !isEn
+      localStorage.setItem('status_lang', isEn ? 'en' : 'fa')
+      applyLang()
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast')
+      t.textContent = msg
+      t.classList.add('show')
+      setTimeout(() => t.classList.remove('show'), 2200)
+    }
+
+    function renderWanDisplay() {
+      const d = isEn ? I18N_DATA.en : I18N_DATA.fa
+      const displayIp = currentWanIp || '--'
+      const portPart = port ? `:${port}` : ''
+      const fullUrl = `http://${displayIp}${portPart}`
+
+      const urlEl = document.getElementById('wan-full-url')
+      const inputEl = document.getElementById('input-wan-ip')
+      const openBtn = document.getElementById('btn-wan-open')
+      const copyBtn = document.getElementById('btn-wan-copy')
+      const inviteBtn = document.getElementById('btn-wan-invite')
+      const qrBtn = document.getElementById('btn-wan-qr')
+      const ispPill = document.getElementById('wan-isp-pill')
+      const ispText = document.getElementById('wan-isp-text')
+      const vpnWarn = document.getElementById('wan-vpn-warn')
+
+      if (urlEl) urlEl.textContent = fullUrl
+      if (inputEl && currentWanIp) inputEl.value = currentWanIp
+      if (openBtn) openBtn.href = fullUrl
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(fullUrl).then(() => {
+            showToast(d.copied)
+          })
+        }
+      }
+      if (inviteBtn) {
+        inviteBtn.onclick = () => {
+          const inviteMsg = isEn
+            ? `Hello! Join my sovereign messenger here:\n${fullUrl}`
+            : `سلام! برای ورود و گفتگوی امن در پیام‌رسان اختصاصی من، این آدرس را باز کنید:\n${fullUrl}`
+          navigator.clipboard.writeText(inviteMsg).then(() => {
+            showToast(d.inviteCopied)
+          })
+        }
+      }
+      if (qrBtn) qrBtn.onclick = () => openQrModal(fullUrl)
+
+      if (currentWanOrg || currentWanCountry) {
+        if (ispPill) ispPill.style.display = 'inline-flex'
+        const flag = currentWanCountry === 'IR' ? '🇮🇷' : (currentWanCountry ? '🌍 ' + currentWanCountry : '🌐')
+        if (ispText) ispText.textContent = `${flag} ${currentWanOrg || currentWanCountry}`
+      }
+
+      if (vpnWarn) {
+        const dismissed = localStorage.getItem('vpn_warn_dismissed') === '1'
+        vpnWarn.style.display = (currentIsVpn && !dismissed) ? 'flex' : 'none'
+      }
+
+      updateNetworkContext()
+    }
+
+    function updateNetworkContext() {
+      const contextCard = document.getElementById('wan-net-context')
+      if (!contextCard) return
+      const isHotspot = serverInterfaces.some(x => x.address && x.address.startsWith('172.20.10.')) ||
+                        location.hostname.startsWith('172.20.10.')
+      const isDlink = serverInterfaces.some(x => x.address && x.address.startsWith('192.168.1.')) ||
+                      location.hostname.startsWith('192.168.1.')
+
+      if (isHotspot) {
+        contextCard.style.display = 'flex'
+        contextCard.className = 'alert-card info'
+        document.getElementById('net-context-icon').innerHTML = '<svg class="icon-svg lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>'
+        document.getElementById('net-context-title').textContent = isEn
+          ? 'Mobile Hotspot Mode (iPhone / Cellular Data)'
+          : 'حالت هات‌اسپات موبایل (iPhone Hotspot / دیتای همراه)'
+        document.getElementById('net-context-desc').innerHTML = isEn
+          ? 'Your PC is connected to mobile hotspot. Cellular carriers block inbound ports (CGNAT).<br>• <strong>Devices on this hotspot:</strong> Connect locally via <code>http://172.20.10.4:3000</code>.<br>• <strong>Friends outside:</strong> Connect PC to your D-Link modem (dlink-0BEA) where Port 3000 is forwarded.'
+          : 'کامپیوتر شما در حال حاضر به هات‌اسپات موبایل متصل است. در اینترنت سیم‌کارت، اپراتورها پورت ورودی را به دلیل فایروال مخابراتی (CGNAT) مسدود می‌کنند.<br>• <strong>دستگاه‌های متصل به همین هات‌اسپات:</strong> می‌توانند با آدرس محلی <code>http://172.20.10.4:3000</code> سریع و رایگان وصل شوند.<br>• <strong>اتصال دوستان از بیرون/اینترنت:</strong> کامپیوتر را به مودم دی‌لینک (dlink-0BEA) وصل کنید که پورت ۳۰۰۰ در آن فوروارد شده است.'
+      } else if (isDlink) {
+        contextCard.style.display = 'flex'
+        contextCard.className = 'alert-card success'
+        document.getElementById('net-context-icon').innerHTML = '<svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+        document.getElementById('net-context-title').textContent = isEn
+          ? 'Connected to D-Link Home Modem'
+          : 'متصل به مودم خانگی دی‌لینک (dlink-0BEA)'
+        document.getElementById('net-context-desc').innerHTML = isEn
+          ? 'Port Forwarding (3000) is configured on this modem. Friends can connect over the internet using your public WAN IP.'
+          : 'پورت فوروارد ۳۰۰۰ روی این مودم تنظیم شده است. دوستان شما می‌توانند از طریق اینترنت و اینترانت کشوری به سرور متصل شوند.'
+      } else {
+        contextCard.style.display = 'none'
+      }
+    }
+
+    async function detectPublicIp(force = false) {
+      const btn = document.getElementById('btn-wan-detect')
+      if (btn) btn.disabled = true
+      try {
+        const url = '/api/public-ip?' + (force ? 'refresh=1&' : '') + 't=' + Date.now()
+        const res = await fetch(url)
+        if (res.ok) {
+          const data = await res.json()
+          if (data && data.ip) {
+            currentWanIp = data.ip
+            currentWanCountry = data.country || ''
+            currentWanOrg = data.org || ''
+            currentIsVpn = !!data.isVpn
+            isManualWanIp = false
+
+            renderWanDisplay()
+            if (force) showToast(isEn ? 'Detected Public IP: ' + data.ip : 'آی‌پی بروز شد: ' + data.ip)
+            checkWanPort(data.ip)
+            return data.ip
+          }
+        }
+      } catch (_) {}
+      finally {
+        if (btn) btn.disabled = false
+      }
+      return currentWanIp
+    }
+
+    async function checkWanPort(targetIp) {
+      if (isWanChecking) return
+      isWanChecking = true
+      const d = isEn ? I18N_DATA.en : I18N_DATA.fa
+      const ip = (targetIp || currentWanIp || (document.getElementById('input-wan-ip') ? document.getElementById('input-wan-ip').value.trim() : '')).trim()
+      const badge = document.getElementById('badge-wan-status')
+      const alertBox = document.getElementById('wan-alert')
+      const alertIcon = document.getElementById('wan-alert-icon')
+      const alertTitle = document.getElementById('wan-alert-title')
+      const alertDesc = document.getElementById('wan-alert-desc')
+      const alertTrouble = document.getElementById('wan-troubleshoot')
+      const testBtn = document.getElementById('btn-wan-test')
+
+      if (badge) {
+        badge.style.background = 'rgba(241,196,15,0.18)'
+        badge.style.color = 'var(--yellow)'
+        badge.textContent = d.wanTesting
+      }
+      if (testBtn) testBtn.disabled = true
+
+      try {
+        const url = `/api/check-port?host=${encodeURIComponent(ip)}&port=${port}&t=${Date.now()}`
+        const res = await fetch(url)
+        const data = await res.json()
+
+        if (alertBox) alertBox.style.display = 'flex'
+        if (alertTrouble) alertTrouble.innerHTML = ''
+
+        if (data && data.ok && data.open) {
+          if (badge) {
+            badge.style.background = 'var(--green-soft)'
+            badge.style.color = 'var(--green)'
+            badge.textContent = d.wanOpenBadge
+          }
+          if (alertBox) alertBox.className = 'alert-card success'
+          if (alertIcon) alertIcon.textContent = '🟢'
+          if (alertTitle) alertTitle.textContent = d.wanOpenTitle
+          if (alertDesc) alertDesc.textContent = d.wanOpenDesc
+          if (alertTrouble) alertTrouble.style.display = 'none'
+        } else if (data && data.probeFailed) {
+          if (badge) {
+            badge.style.background = 'rgba(255,255,255,0.08)'
+            badge.style.color = 'var(--sub)'
+            badge.textContent = d.wanProbeFailedBadge
+          }
+          if (alertBox) alertBox.className = 'alert-card info'
+          if (alertIcon) alertIcon.textContent = 'ℹ️'
+          if (alertTitle) alertTitle.textContent = d.wanProbeFailedTitle
+          if (alertDesc) alertDesc.textContent = d.wanProbeFailedDesc
+          if (alertTrouble) alertTrouble.style.display = 'none'
+        } else {
+          if (badge) {
+            badge.style.background = 'rgba(241,196,15,0.18)'
+            badge.style.color = 'var(--yellow)'
+            badge.textContent = isEn ? 'Port 3000 Active (Local) · Test with Phone' : 'پورت ۳۰۰۰ فعال (لوکال) · تست با گوشی'
+          }
+          if (alertBox) alertBox.className = 'alert-card info'
+          if (alertIcon) alertIcon.textContent = '📡'
+          if (alertTitle) alertTitle.textContent = isEn ? 'Server listening on Port 3000' : 'سرور روی پورت ۳۰۰۰ کاملاً فعال و آماده است'
+          if (alertDesc) alertDesc.innerHTML = isEn
+            ? 'Server is running and listening. If Port 3000 is forwarded on your modem, friends can connect immediately. Test now by opening the address above on your phone (turn off Wi-Fi, use cellular data).'
+            : 'سرور با موفقیت روی پورت ۳۰۰۰ به درخواست‌ها پاسخ می‌دهد. اگر پورت ۳۰۰۰ در مودم باز است، دوستان شما به راحتی متصل خواهند شد. برای اطمینان، کافیست وای‌فای گوشی خود را خاموش کرده و با دیتای سیم‌کارت آدرس بالا را باز کنید.'
+
+          if (alertTrouble) {
+            alertTrouble.innerHTML = `
+              <div>${d.wanTip1}</div>
+              <div>${d.wanTip2}</div>
+              <div>${d.wanTip3}</div>
+              <div>${d.wanTip4}</div>
+            `
+            alertTrouble.style.display = 'flex'
+          }
+        }
+      } catch (err) {
+        if (badge) {
+          badge.style.background = 'var(--red-soft)'
+          badge.style.color = 'var(--red)'
+          badge.textContent = isEn ? 'Check failed' : 'خطا در بررسی'
+        }
+      } finally {
+        isWanChecking = false
+        if (testBtn) testBtn.disabled = false
+      }
+    }
+
+    function startWanTimer() {
+      stopWanTimer()
+      if (wanAutoCheck) {
+        wanCheckTimer = setInterval(() => checkWanPort(), 20000)
+      }
+    }
+    function stopWanTimer() {
+      if (wanCheckTimer) { clearInterval(wanCheckTimer); wanCheckTimer = null; }
+    }
+
+    async function fetchStatus() {
+      try {
+        const res = await fetch('/api/status?t=' + Date.now())
+        if (!res.ok) return
+        const data = await res.json()
+        if (data && data.version) {
+          document.getElementById('txt-version').textContent = 'v' + data.version
+        }
+        if (data && data.port) port = data.port
+        if (data && data.uptime) {
+          const upSec = data.uptime
+          const h = Math.floor(upSec / 3600)
+          const m = Math.floor((upSec % 3600) / 60)
+          const s = upSec % 60
+          const upStr = isEn ? `${h}h ${m}m ${s}s` : `${h} ساعت و ${m} دقیقه و ${s} ثانیه`
+          document.getElementById('txt-active-uptime').textContent = (isEn ? 'Uptime: ' : 'آپ‌تایم: ') + upStr
+          document.getElementById('val-uptime').textContent = isEn ? `${h}h ${m}m` : `${h}ساعت و ${m}دقیقه`
+        }
+        if (data && data.publicIp && !isManualWanIp && !currentWanIp) {
+          currentWanIp = data.publicIp
+          currentWanCountry = data.country || ''
+          currentWanOrg = data.org || ''
+          currentIsVpn = !!data.isVpn
+          renderWanDisplay()
+        }
+        if (data && data.stats) {
+          document.getElementById('st-users').textContent = data.stats.users || 0
+          document.getElementById('st-chats').textContent = data.stats.chats || 0
+          document.getElementById('st-msgs').textContent = data.stats.messages || 0
+          document.getElementById('st-conn').textContent = data.stats.activeConnections || 0
+          document.getElementById('val-conn-strip').textContent = data.stats.activeConnections || 0
+          document.getElementById('st-ram').textContent = (data.stats.ramMb || 0) + ' MB'
+          document.getElementById('st-heap').textContent = (data.stats.heapMb || 0) + ' MB'
+        }
+        if (data && Array.isArray(data.interfaces)) {
+          serverInterfaces = data.interfaces
+          renderInterfaces()
+        }
+      } catch (_) {}
+    }
+
+    function renderInterfaces() {
+      const box = document.getElementById('interfaces-list')
+      if (!box) return
+      box.innerHTML = ''
+      const d = isEn ? I18N_DATA.en : I18N_DATA.fa
+      const list = []
+
+      // 1. Localhost
+      list.push({ name: d.localhostName, address: 'localhost' })
+
+      // 2. Current browser host if not localhost
+      const curHost = location.hostname
+      if (curHost && curHost !== 'localhost' && curHost !== '127.0.0.1' && !curHost.includes(':')) {
+        list.push({
+          name: d.wifiName,
+          address: curHost
+        })
+      }
+
+      // 3. Server detected interfaces
+      for (const ni of serverInterfaces) {
+        if (ni.address && !list.some(x => x.address === ni.address)) {
+          let displayName = ni.name
+          if (ni.name === 'eth0') displayName = d.dockerName
+          else if (ni.name && ni.name.includes('Wi-Fi')) displayName = d.wifiName
+          list.push({ name: displayName, address: ni.address })
+        }
+      }
+
+      for (const item of list) {
+        const fullUrl = `http://${item.address}:${port}`
+        const row = document.createElement('div')
+        row.className = 'ip-item'
+
+        const det = document.createElement('div')
+        det.className = 'ip-details'
+        const nm = document.createElement('div')
+        nm.className = 'ip-name'
+        nm.innerHTML = `<svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg> <span>${item.name || (isEn ? 'Network Adapter' : 'کارت شبکه')}</span>`
+        const url = document.createElement('div')
+        url.className = 'ip-url'
+        url.textContent = fullUrl
+        det.appendChild(nm)
+        det.appendChild(url)
+
+        const acts = document.createElement('div')
+        acts.className = 'ip-actions'
+
+        const openBtn = document.createElement('a')
+        openBtn.className = 'btn-act primary'
+        openBtn.href = fullUrl
+        openBtn.target = '_blank'
+        openBtn.innerHTML = `<svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>${d.launch}</span>`
+
+        const copyBtn = document.createElement('button')
+        copyBtn.type = 'button'
+        copyBtn.className = 'btn-act'
+        copyBtn.innerHTML = `<svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> <span>${d.copy}</span>`
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(fullUrl).then(() => {
+            showToast(d.copied)
+          })
+        }
+
+        const qrBtn = document.createElement('button')
+        qrBtn.type = 'button'
+        qrBtn.className = 'btn-act'
+        qrBtn.innerHTML = `<svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> <span>QR</span>`
+        qrBtn.onclick = () => openQrModal(fullUrl)
+
+        acts.appendChild(openBtn)
+        acts.appendChild(copyBtn)
+        acts.appendChild(qrBtn)
+
+        row.appendChild(det)
+        row.appendChild(acts)
+        box.appendChild(row)
+      }
+    }
+
+    function openQrModal(url) {
+      const modal = document.getElementById('qr-modal')
+      const canvas = document.getElementById('qr-canvas')
+      document.getElementById('qr-url-text').textContent = url
+      if (window.QR14024 && typeof QR14024.draw === 'function') {
+        try {
+          QR14024.draw(canvas, url, { size: 240, color: '#151e28' })
+        } catch (e) {
+          console.error(e)
+        }
+      }
+      modal.style.display = 'flex'
+    }
+
+    function closeQrModal() {
+      document.getElementById('qr-modal').style.display = 'none'
+    }
+
+    // Ping loop
+    async function measurePing() {
+      const start = performance.now()
+      try {
+        const res = await fetch('/api/ping?t=' + Date.now(), { cache: 'no-store' })
+        if (res.ok) {
+          const lat = Math.round(performance.now() - start)
+          document.getElementById('val-ping').textContent = lat
+          document.getElementById('val-ping-strip').textContent = lat
+          const quality = document.getElementById('val-ping-quality')
+          const d = isEn ? I18N_DATA.en : I18N_DATA.fa
+          if (lat < 25) {
+            quality.textContent = d.qualityExcel
+            quality.style.color = 'var(--green)'
+          } else if (lat < 65) {
+            quality.textContent = d.qualityGood
+            quality.style.color = 'var(--accent)'
+          } else if (lat < 130) {
+            quality.textContent = d.qualityMed
+            quality.style.color = 'var(--yellow)'
+          } else {
+            quality.textContent = d.qualityLow
+            quality.style.color = 'var(--red)'
+          }
+
+          pingHistory.push(lat)
+          if (pingHistory.length > 6) pingHistory.shift()
+          const chart = document.getElementById('ping-chart')
+          chart.innerHTML = ''
+          for (const p of pingHistory) {
+            const bar = document.createElement('div')
+            bar.className = 'ping-bar'
+            const h = Math.min(32, Math.max(6, Math.round(p / 4)))
+            bar.style.height = h + 'px'
+            bar.style.background = p < 25 ? 'var(--green)' : (p < 65 ? 'var(--accent)' : (p < 130 ? 'var(--yellow)' : 'var(--red)'))
+            chart.appendChild(bar)
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Speed test
+    document.getElementById('btn-speedtest').onclick = async () => {
+      const btn = document.getElementById('btn-speedtest')
+      const val = document.getElementById('val-speed')
+      const valStrip = document.getElementById('val-speed-strip')
+      btn.disabled = true
+      btn.innerHTML = `<svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>${isEn ? I18N_DATA.en.testing : I18N_DATA.fa.testing}</span>`
+      const start = performance.now()
+      try {
+        const res = await fetch('/api/speedtest?t=' + Date.now(), { cache: 'no-store' })
+        const buf = await res.arrayBuffer()
+        const durationSec = (performance.now() - start) / 1000
+        const bytes = buf.byteLength || 2097152
+        const mbps = ((bytes * 8) / (1024 * 1024 * durationSec)).toFixed(1)
+        val.innerHTML = `${mbps} <span style="font-size:0.9rem;font-weight:600">Mbps</span>`
+        if (valStrip) valStrip.textContent = `${mbps} Mbps`
+      } catch (e) {
+        val.textContent = 'Err'
+      } finally {
+        btn.disabled = false
+        btn.innerHTML = `<svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>${isEn ? I18N_DATA.en.testSpeed : I18N_DATA.fa.testSpeed}</span>`
+      }
+    }
+
+    const btnDismissVpn = document.getElementById('btn-dismiss-vpn')
+    if (btnDismissVpn) {
+      btnDismissVpn.onclick = () => {
+        localStorage.setItem('vpn_warn_dismissed', '1')
+        const vpnWarn = document.getElementById('wan-vpn-warn')
+        if (vpnWarn) vpnWarn.style.display = 'none'
+        showToast(isEn ? 'VPN warning dismissed' : 'هشدار فیلترشکن بسته شد')
+      }
+    }
+
+    // WAN Controls
+    const switchAuto = document.getElementById('switch-wan-auto')
+    if (switchAuto) {
+      switchAuto.checked = wanAutoCheck
+      switchAuto.onchange = () => {
+        wanAutoCheck = switchAuto.checked
+        localStorage.setItem('wan_auto_check', wanAutoCheck ? 'true' : 'false')
+        if (wanAutoCheck) {
+          checkWanPort()
+          startWanTimer()
+          showToast(isEn ? 'Auto health check enabled' : 'پایش خودکار پورت فعال شد')
+        } else {
+          stopWanTimer()
+          showToast(isEn ? 'Auto health check paused' : 'پایش خودکار متوقف شد')
+        }
+      }
+    }
+
+    const inputWan = document.getElementById('input-wan-ip')
+    if (inputWan) {
+      inputWan.onchange = (e) => {
+        const val = e.target.value.trim()
+        if (val) {
+          currentWanIp = val
+          currentIsVpn = false
+          renderWanDisplay()
+          checkWanPort(val)
+          fetch('/api/public-ip?set=' + encodeURIComponent(val))
+        }
+      }
+      inputWan.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault()
+          inputWan.blur()
+        }
+      }
+    }
+
+    const btnWanDetect = document.getElementById('btn-wan-detect')
+    if (btnWanDetect) {
+      btnWanDetect.onclick = () => {
+        detectPublicIp(true)
+      }
+    }
+
+    const btnWanTest = document.getElementById('btn-wan-test')
+    if (btnWanTest) btnWanTest.onclick = () => checkWanPort()
+
+    // Init
+    applyLang()
+    fetchStatus()
+    measurePing()
+    detectPublicIp(false)
+    if (wanAutoCheck) startWanTimer()
+
+    setInterval(measurePing, 2200)
+    setInterval(fetchStatus, 5000)
+  </script>
+</body>
+</html>

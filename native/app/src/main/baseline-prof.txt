@@ -1,0 +1,19 @@
+# v14.0.89 baseline profile: every class and method of the app is compiled
+# ahead of time (startup + hot), so scrolling, the chat screen and the glass
+# never run in the interpreter or wait for the JIT.
+Lir/local/messenger/**;
+HSPLir/local/messenger/**->**(**)**
+Landroidx/recyclerview/widget/**;
+HSPLandroidx/recyclerview/widget/**->**(**)**
+Landroidx/core/view/**;
+HSPLandroidx/core/view/**->**(**)**
+Landroidx/core/content/**;
+HSPLandroidx/core/content/**->**(**)**
+Landroidx/swiperefreshlayout/widget/**;
+HSPLandroidx/swiperefreshlayout/widget/**->**(**)**
+Lkotlin/collections/**;
+HSPLkotlin/collections/**->**(**)**
+Lkotlin/text/**;
+HSPLkotlin/text/**->**(**)**
+Lkotlinx/coroutines/**;
+HSPLkotlinx/coroutines/**->**(**)**

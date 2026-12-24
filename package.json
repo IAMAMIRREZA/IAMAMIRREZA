@@ -1,0 +1,14 @@
+{
+  "name": "messenger",
+  "version": "14.1.1",
+  "description": "Self-hosted, dependency-free messenger for LAN and low-connectivity deployments (web + PWA + mobile API)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

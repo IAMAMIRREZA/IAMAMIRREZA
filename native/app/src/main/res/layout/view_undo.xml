@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/undo_bar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layoutDirection="locale"
+    android:background="@drawable/card_bg"
+    android:elevation="10dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="8dp"
+    android:paddingVertical="9dp">
+
+    <TextView
+        android:id="@+id/undo_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/text"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:id="@+id/undo_action"
+        android:layout_width="wrap_content"
+        android:layout_height="38dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="14dp"
+        android:background="@drawable/pill_soft"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ir.local.messenger.UndoRing
+            android:id="@+id/undo_ring"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="8dp" />
+
+        <TextView android:tag="accent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/undo"
+            android:textColor="@color/accent"
+            android:textSize="13.5sp"
+            android:includeFontPadding="false"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</LinearLayout>

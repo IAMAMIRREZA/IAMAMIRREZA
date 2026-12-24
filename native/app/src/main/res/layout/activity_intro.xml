@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/intro_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    android:background="@color/bg">
+
+    <ir.local.messenger.Aurora
+        android:id="@+id/intro_aurora"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/intro_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="8dp">
+
+            <TextView
+                android:id="@+id/intro_skip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/pill_soft"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="@string/intro_skip"
+                android:textColor="@color/sub"
+                android:textSize="13.5sp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/intro_glass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/pill_soft"
+                android:gravity="center"
+                android:paddingHorizontal="13dp"
+                android:paddingVertical="8dp"
+                android:text="@string/glass_head"
+                android:textColor="@color/sub"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/intro_lang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/pill_soft"
+                android:minWidth="58dp"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="EN"
+                android:textColor="@color/accent"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/intro_slide"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingHorizontal="30dp">
+
+                <FrameLayout
+                    android:id="@+id/intro_halo"
+                    android:layout_width="@dimen/intro_halo"
+                    android:layout_height="@dimen/intro_halo"
+                    android:background="@drawable/intro_halo">
+
+                    <ImageView
+                        android:id="@+id/intro_art"
+                        android:layout_width="@dimen/intro_art"
+                        android:layout_height="@dimen/intro_art"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_intro_chat"
+                        android:contentDescription="@string/app_name" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/intro_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/intro_gap"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.015"
+                    android:text="@string/intro_t1"
+                    android:textColor="@color/text"
+                    android:textSize="@dimen/intro_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/intro_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="5dp"
+                    android:text="@string/intro_d1"
+                    android:textColor="@color/sub"
+                    android:textSize="15sp" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/intro_dots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:paddingBottom="18dp" />
+
+        <TextView
+            android:id="@+id/intro_next"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginHorizontal="22dp"
+            android:layout_marginBottom="@dimen/intro_btn_gap"
+            android:gravity="center"
+            android:background="@drawable/btn_accent"
+            android:elevation="2dp"
+            android:includeFontPadding="false"
+            android:text="@string/intro_next"
+            android:textColor="@color/on_accent"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</FrameLayout>

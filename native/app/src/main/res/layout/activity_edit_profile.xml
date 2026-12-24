@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    android:background="@color/panel2">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/panel"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:id="@+id/e_back"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:tag="accent"
+                android:src="@drawable/ic_back"
+                android:contentDescription="@string/cancel" />
+
+            <TextView
+                android:id="@+id/e_head"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:text="@string/edit_profile"
+                android:textColor="@color/text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageView android:tag="accent"
+                android:id="@+id/e_save"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_check"
+                android:contentDescription="@string/save" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@color/panel"
+            android:paddingVertical="20dp">
+
+            <TextView
+                android:id="@+id/e_avatar"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:background="@drawable/avatar_bg"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <TextView android:tag="accent"
+                android:id="@+id/e_photo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp"
+                android:text="@string/photo_add"
+                android:textColor="@color/accent"
+                android:textSize="14.5sp"
+                android:background="?android:attr/selectableItemBackground" />
+
+            <HorizontalScrollView
+                android:id="@+id/e_photos_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layoutDirection="locale"
+                android:paddingHorizontal="10dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/e_photos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layoutDirection="locale"
+                    android:orientation="horizontal" />
+
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/e_photo_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/sub"
+                android:textSize="12.5sp" />
+
+        </LinearLayout>
+
+        <TextView android:tag="accent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="6dp"
+            android:text="@string/your_name"
+            android:textColor="@color/accent"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/panel">
+
+            <EditText
+                android:id="@+id/e_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:hint="@string/name_label"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLength="64"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="16dp"
+                android:background="@color/divider" />
+
+            <EditText
+                android:id="@+id/e_bio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:hint="@string/bio_hint"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLength="140"
+                android:maxLines="4"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp"
+                android:textColor="@color/text"
+                android:textColorHint="@color/sub"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/e_bio_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="@string/bio_note"
+            android:textColor="@color/sub"
+            android:textSize="12.5sp" />
+
+        <TextView
+            android:id="@+id/e_remove_photo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/panel"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="15dp"
+            android:text="@string/remove_photo"
+            android:textColor="@color/danger"
+            android:textSize="15.5sp"
+            android:visibility="gone" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="30dp" />
+
+    </LinearLayout>
+
+</ScrollView>

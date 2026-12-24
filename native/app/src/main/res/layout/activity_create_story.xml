@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cs_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Camera / Media Surface -->
+    <SurfaceView
+        android:id="@+id/cs_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ImageView
+        android:id="@+id/cs_preview_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
+    <ir.local.messenger.StoryDrawCanvasView
+        android:id="@+id/cs_draw_canvas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <VideoView
+        android:id="@+id/cs_preview_video"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:id="@+id/cs_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="12dp"
+        android:background="@drawable/scrim_top"
+        android:layoutDirection="locale">
+
+        <ImageButton
+            android:id="@+id/cs_btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close"
+            android:tint="#FFFFFF"
+            android:contentDescription="Close" />
+
+        <TextView
+            android:id="@+id/cs_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:text="@string/new_story" />
+
+        <ImageButton
+            android:id="@+id/cs_btn_undo"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_undo"
+            android:tint="#FFFFFF"
+            android:contentDescription="Undo"
+            android:visibility="gone"
+            android:layout_marginEnd="4dp" />
+
+        <ImageButton
+            android:id="@+id/cs_btn_brush"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_brush"
+            android:tint="#FFFFFF"
+            android:contentDescription="Brush"
+            android:visibility="gone"
+            android:layout_marginEnd="4dp" />
+
+        <ImageButton
+            android:id="@+id/cs_btn_flash"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_flash_off"
+            android:tint="#FFFFFF"
+            android:contentDescription="Flash" />
+
+    </LinearLayout>
+
+    <!-- Brush Color Palette (Visible during Drawing Mode) -->
+    <LinearLayout
+        android:id="@+id/cs_palette_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="70dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/pill_glass_head"
+        android:paddingHorizontal="10dp"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/cs_color_white"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/avatar_bg" />
+
+        <View
+            android:id="@+id/cs_color_yellow"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/avatar_bg" />
+
+        <View
+            android:id="@+id/cs_color_pink"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/avatar_bg" />
+
+        <View
+            android:id="@+id/cs_color_blue"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/avatar_bg" />
+
+        <View
+            android:id="@+id/cs_color_green"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/avatar_bg" />
+
+        <View
+            android:id="@+id/cs_color_black"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/avatar_bg" />
+
+    </LinearLayout>
+
+    <!-- Bottom Capture Controls (Camera Mode) -->
+    <LinearLayout
+        android:id="@+id/cs_capture_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="@drawable/scrim_bottom"
+        android:paddingBottom="30dp">
+
+        <!-- Mode selector: Photo / Video -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/pill_glass_head"
+            android:paddingHorizontal="4dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:id="@+id/cs_mode_photo"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:paddingHorizontal="16dp"
+                android:gravity="center"
+                android:text="عکس"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:background="@drawable/pill_accent" />
+
+            <TextView
+                android:id="@+id/cs_mode_video"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:paddingHorizontal="16dp"
+                android:gravity="center"
+                android:text="ویدیو"
+                android:textColor="#B3FFFFFF"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="32dp">
+
+            <!-- Gallery Button -->
+            <ImageButton
+                android:id="@+id/cs_btn_gallery"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/pill_glass_head"
+                android:src="@drawable/ic_gallery"
+                android:tint="#FFFFFF"
+                android:contentDescription="Gallery" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Circular Shutter Button (Instagram/Telegram style) -->
+            <FrameLayout
+                android:id="@+id/cs_btn_shutter"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/cs_shutter_ring"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="@drawable/shutter_ring" />
+
+                <View
+                    android:id="@+id/cs_shutter_inner"
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/shutter_inner" />
+
+            </FrameLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Flip Camera Button -->
+            <ImageButton
+                android:id="@+id/cs_btn_flip"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/pill_glass_head"
+                android:src="@drawable/ic_flip"
+                android:tint="#FFFFFF"
+                android:contentDescription="Flip Camera" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom Edit / Send Bar (Preview Mode) -->
+    <LinearLayout
+        android:id="@+id/cs_edit_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="@drawable/scrim_bottom"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="20dp"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/cs_caption_input"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="@drawable/composer_bg"
+            android:hint="افزودن توضیح (کپشن)…"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#99FFFFFF"
+            android:textSize="14.5sp"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/cs_btn_close_friends"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:paddingHorizontal="12dp"
+                android:gravity="center"
+                android:background="@drawable/pill_glass_head"
+                android:textColor="#34C759"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:text="★ دوستان نزدیک" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/cs_btn_send"
+                android:tag="accent"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:background="@drawable/pill_accent"
+                android:textColor="#FFFFFF"
+                android:text="ارسال استوری >"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:paddingHorizontal="22dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

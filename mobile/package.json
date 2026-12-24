@@ -1,0 +1,35 @@
+{
+  "name": "messenger-mobile",
+  "version": "11.9.0",
+  "private": true,
+  "description": "اپ موبایل پیام‌رسان — همان کلاینت وب، بسته‌بندی‌شده با Capacitor",
+  "scripts": {
+    "sync:web": "node scripts/copy-web.js",
+    "add:android": "npm run sync:web && npx cap add android",
+    "add:ios": "npm run sync:web && npx cap add ios",
+    "sync": "npm run sync:web && npx cap sync",
+    "open:android": "npm run sync:web && npx cap sync android && npx cap open android",
+    "open:ios": "npm run sync:web && npx cap sync ios && npx cap open ios",
+    "run:android": "npm run sync:web && npx cap run android",
+    "build:apk": "npm run sync:web && npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/ios": "^6.0.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/keyboard": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/share": "^6.0.0",
+    "@capacitor/network": "^6.0.0",
+    "@capacitor/camera": "^6.0.0",
+    "@capacitor/push-notifications": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0"
+  }
+}

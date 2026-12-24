@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layoutDirection="locale"
+    android:background="?android:attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="74dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="14dp">
+
+        <FrameLayout
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_gravity="center_vertical">
+
+            <ir.local.messenger.UploadRingView
+                android:id="@+id/chat_upload_ring"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/avatar"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:background="@drawable/avatar_bg"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:includeFontPadding="false"
+                android:textStyle="bold" />
+
+            <View
+                android:id="@+id/online_dot"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="2dp"
+                android:layout_marginBottom="2dp"
+                android:background="@drawable/online_dot"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="13dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- secret dialogs wear the telegram lock: a small green glyph
+                     on the leading edge of the title, and the binder turns the
+                     title green to match. Untagged, so Ui.paintAccent walks past
+                     it and the green survives every accent change. -->
+                <ImageView
+                    android:id="@+id/secret_mark"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:layout_marginEnd="4dp"
+                    android:src="@drawable/ic_lock"
+                    android:tint="@color/secret"
+                    android:contentDescription="@string/secret_chat"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/name"
+                        style="@style/RowName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:textColor="@color/text"
+                        android:textSize="16sp"
+                        android:includeFontPadding="true"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/verified_mark"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:src="@drawable/ic_verified"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/sub"
+                    android:textSize="12sp"
+                    android:includeFontPadding="false"
+                    android:layout_marginStart="6dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="5dp">
+
+                <TextView
+                    android:id="@+id/last"
+                    style="@style/RowName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="@color/sub"
+                    android:textSize="14sp" />
+
+                <ImageView
+                    android:id="@+id/pin_mark"
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="6dp"
+                    android:src="@drawable/ic_pin"
+                    android:contentDescription="@string/pinned_message"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/reaction_mark"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:background="@drawable/badge_bg"
+                    android:gravity="center"
+                    android:text="❤️"
+                    android:textColor="@color/white"
+                    android:textSize="11sp"
+                    android:includeFontPadding="false"
+                    android:layout_marginStart="7dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/mention_mark"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:background="@drawable/badge_bg"
+                    android:gravity="center"
+                    android:text="@"
+                    android:textColor="@color/white"
+                    android:textSize="13sp"
+                    android:includeFontPadding="false"
+                    android:textStyle="bold"
+                    android:layout_marginStart="7dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="22dp"
+                    android:minWidth="22dp"
+                    android:background="@drawable/badge_bg"
+                    android:gravity="center"
+                    android:paddingHorizontal="7dp"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:includeFontPadding="false"
+                    android:textStyle="bold"
+                    android:layout_marginStart="7dp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_marginStart="83dp"
+        android:layout_marginEnd="14dp"
+        android:background="@color/divider" />
+
+</LinearLayout>
