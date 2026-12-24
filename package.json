@@ -1,6 +1,6 @@
 {
   "name": "messenger",
-  "version": "14.1.1",
+  "version": "14.1.2",
   "description": "Self-hosted, dependency-free messenger for LAN and low-connectivity deployments (web + PWA + mobile API)",
   "main": "server.js",
   "scripts": {
