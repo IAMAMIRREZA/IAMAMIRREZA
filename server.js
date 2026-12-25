@@ -2213,7 +2213,7 @@ const MIME = {
   '.torrent': 'application/x-bittorrent',
 }
 
-const APP_VERSION = '14.1.2'
+const APP_VERSION = '14.1.3'
 const DATA_EPOCH = (() => {
   try {
     if (!db.epoch) {

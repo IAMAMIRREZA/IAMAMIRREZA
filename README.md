@@ -1,8 +1,8 @@
 # Messenger
 
-A self-hosted messaging application with a browser client, a Node.js server, a progressive web app, and Android client source. This repository contains the **14.1.2 source release** prepared for a fresh installation. It does not contain the previous installation's database, uploaded files, account-specific Cloudflare resource IDs, signing keys, or bundled Node.js executables.
+A self-hosted messaging application with a browser client, a Node.js server, a progressive web app, and Android client source. This repository contains the **14.1.3 source release** prepared for a fresh installation. It does not contain the previous installation's database, uploaded files, account-specific Cloudflare resource IDs, signing keys, or bundled Node.js executables.
 
-> **Status:** This is a source release, not a security-audited production build. Evaluate the application and your deployment environment before exposing it to untrusted networks. Some mobile and alternative deployment paths require additional setup and testing. The source archive does not include a signed APK. A separate, older Android 14.0.91 APK is available in the GitHub release; it is not a 14.1.2 build.
+> **Status:** This is a source release, not a security-audited production build. Evaluate the application and your deployment environment before exposing it to untrusted networks. Some mobile and alternative deployment paths require additional setup and testing. The source archive does not include a signed APK. The separate Android 14.1.0 APK is a user-supplied **debug/test-only** build; it is older than the 14.1.3 web release and is not a production APK.
 
 ## Features
 
