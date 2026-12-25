@@ -506,7 +506,45 @@
     anim(t, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: DECEL })
   }
 
+  /* Search choreography: animate the live bar on entry; a non-interactive,
+     short-lived snapshot handles exit without changing the app's logic. */
+  var searchExit = null, searchRect = null
+  function searchIn (p) {
+    if (searchExit) { searchExit.remove(); searchExit = null }
+    if (!canAnim(p)) return
+    var r = p.getBoundingClientRect()
+    if (!r.width || !r.height) return
+    searchRect = { left:r.left, top:r.top, width:r.width, height:r.height }
+    anim(p, [{opacity:0,transform:'translateY(-8px) scaleY(.94)'},{opacity:1,transform:'none'}], {duration:220,easing:DECEL})
+  }
+  function searchOut (p) {
+    if (!canAnim(p) || !searchRect || !p.parentElement || !p.parentElement.getBoundingClientRect().width) return
+    if (searchExit) searchExit.remove()
+    var g = p.cloneNode(true), r = searchRect
+    g.removeAttribute('id'); g.classList.remove('hidden'); g.classList.add('wk-ghost')
+    g.setAttribute('aria-hidden','true'); g.setAttribute('inert','')
+    g.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id') })
+    g.style.cssText = 'position:fixed;pointer-events:none;z-index:999;box-sizing:border-box;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;'
+    D.body.appendChild(g); searchExit = g
+    var a = anim(g, [{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px) scaleY(.94)'}], {duration:180,easing:EASE})
+    drop(a,g,180); setTimeout(function () { if (searchExit === g) searchExit = null },260)
+  }
+  function wireSearchMotion () {
+    var bar = $('chat-search'), field = $('search')
+    watchShown(bar, searchIn, searchOut)
+    if (field && field.parentElement) {
+      var wrap = field.parentElement
+      ;['focus','blur'].forEach(function (event) {
+        field.addEventListener(event, function () {
+          if (!canAnim(wrap)) return
+          anim(wrap, event === 'focus' ? [{transform:'scale(.985)'},{transform:'scale(1)'}] : [{transform:'scale(1.01)'},{transform:'scale(1)'}], {duration:200,easing:DECEL})
+        })
+      })
+    }
+  }
+
   function wirePanels () {
+    wireSearchMotion()
     watchShown($('menu'), menuIn, menuOut)
     watchShown($('overlay'), modalIn, modalOut)
     watchShown($('drawer-wrap'), drawerIn, drawerOut)

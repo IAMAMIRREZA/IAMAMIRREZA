@@ -7,11 +7,22 @@
     { art:'people', fa:['گروه‌ها و کانال‌ها','گفتگوها را با پوشه‌ها مرتب کن و از گروه‌ها و کانال‌ها باخبر بمان.'], en:['Groups and channels','Organize conversations with folders and keep up with groups and channels.'] },
     { art:'sticker', fa:['خودت را بیان کن','با ایموجی، واکنش، استیکر و افکت‌های پیام، گفتگو را شخصی‌تر کن.'], en:['Express yourself','Make conversations your own with emoji, reactions, stickers and message effects.'] },
     { art:'call', fa:['نزدیک‌تر صحبت کن','از تماس صوتی و تصویری و پیام صوتی در گفتگوها استفاده کن.'], en:['Stay connected','Use voice messages and audio or video calls in your conversations.'] },
-    { art:'lock', fa:['کنترل در دستان تو','تنظیمات حریم خصوصی و قفل برنامه را متناسب با نیازت انتخاب کن.'], en:['You are in control','Choose the privacy and app-lock settings that work for you.'] }
+    { art:'lock', fa:['کنترل در دستان تو','تنظیمات حریم خصوصی و قفل برنامه را متناسب با نیازت انتخاب کن.'], en:['You are in control','Choose the privacy and app-lock settings that work for you.'] },
+    { art:'glass', fa:['نور در حرکت','با جلوه‌ای الهام‌گرفته از شیشه آشنا شو؛ نور و رنگ، در کنار محتوای گفتگو.'], en:['Light in motion','Meet a glass-inspired look, where light and color move alongside your conversations.'] }
   ]
   function art (kind) {
     const a = 'var(--accent)'
     const b = 'var(--accent-2)'
+    if (kind === 'glass') {
+      return '<svg viewBox="0 0 240 240" class="iv iv-glass" role="presentation">' +
+        '<defs><linearGradient id="tour-beam" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#71e7ff"/><stop offset=".48" stop-color="#719bff"/><stop offset="1" stop-color="#d483fa"/></linearGradient>' +
+        '<linearGradient id="tour-pane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".44"/><stop offset=".48" stop-color="#9bdcff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>' +
+        '<clipPath id="tour-lens"><rect x="48" y="38" width="144" height="164" rx="42"/></clipPath>' +
+        '<filter id="tour-refract" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".025 .035" numOctaves="2" seed="5" result="wave"/><feDisplacementMap in="SourceGraphic" in2="wave" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter></defs>' +
+        '<g class="tour-glass-beams" fill="none" stroke="url(#tour-beam)" stroke-linecap="round"><path d="M-12 175C58 155 78 49 160 48S240 75 256 16" stroke-width="26" opacity=".75"/><path d="M-20 206C78 191 82 101 166 104S220 126 262 83" stroke-width="12" opacity=".5"/></g>' +
+        '<g clip-path="url(#tour-lens)"><g filter="url(#tour-refract)" fill="none" stroke="url(#tour-beam)" stroke-linecap="round"><path d="M-6 170C64 150 84 44 166 43S246 70 262 11" stroke-width="28"/><path d="M-14 201C84 186 88 96 172 99S226 121 268 78" stroke-width="14" opacity=".8"/></g><rect x="48" y="38" width="144" height="164" rx="42" fill="url(#tour-pane)"/></g>' +
+        '<rect x="48.5" y="38.5" width="143" height="163" rx="41.5" fill="none" stroke="#fff" stroke-opacity=".7"/><path d="M65 90Q65 55 104 55" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></svg>'
+    }
     if (kind === 'planet') {
       return '<svg viewBox="0 0 200 200" class="iv iv-planet">' +
         '<circle class="p-glow" cx="100" cy="100" r="62" fill="' + a + '" opacity=".12"/>' +
@@ -70,8 +81,11 @@
     if (!root) return
     const slide = SLIDES[idx], copy = slide[lang()]
     root.dir = lang() === 'en' ? 'ltr' : 'rtl'
+    root.dataset.scene = slide.art
+    root.setAttribute('aria-label', label('معرفی ویژگی‌ها','Feature tour'))
+    root.querySelector('.intro-kicker').textContent = label('با مسنجر بیشتر آشنا شو','DISCOVER MESSENGER')
     const visual = root.querySelector('.intro-art')
-    if (animate && visual.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('lite-mode')) {
+    if (animate && visual.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('lite-mode') && !D.body.classList.contains('no-anim') && !D.body.classList.contains('power-saving')) {
       visual.animate([{opacity:.45,transform:'scale(.76) rotate(-8deg)'},{opacity:1,transform:'scale(1) rotate(0)'}], {duration:440,easing:'cubic-bezier(.2,.8,.2,1)'})
       root.querySelector('.intro-copy').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}], {duration:300,easing:'ease-out'})
     }
@@ -90,7 +104,7 @@
   function key (e) { if (!root) return; if (e.key === 'Escape') finish(); else if (e.key === 'ArrowRight') go(idx+(lang()==='en'?1:-1)); else if(e.key==='ArrowLeft') go(idx+(lang()==='en'?-1:1)) }
   function build () {
     root=D.createElement('section'); root.id='intro'; root.className='intro intro-modern'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label',label('معرفی ویژگی‌ها','Feature tour'))
-    root.innerHTML='<div class="intro-sky" aria-hidden="true"><i class="isk isk-a"></i><i class="isk isk-b"></i></div><div class="intro-top"><button type="button" class="intro-skip2"></button><div class="intro-lang"><button type="button" class="il" data-lang="fa">FA</button><button type="button" class="il" data-lang="en">EN</button></div></div><div class="intro-stage"><div class="intro-halo"><div class="intro-art" aria-hidden="true"></div></div><div class="intro-copy" aria-live="polite"><h2 class="intro-title"></h2><p class="intro-text"></p></div></div><div class="intro-step"></div><div class="intro-dots"></div><div class="intro-acts"><button type="button" class="btn intro-next"></button><button type="button" class="intro-prev"></button></div>'
+    root.innerHTML='<div class="intro-sky" aria-hidden="true"><i class="isk isk-a"></i><i class="isk isk-b"></i></div><div class="intro-top"><button type="button" class="intro-skip2"></button><div class="intro-lang"><button type="button" class="il" data-lang="fa">FA</button><button type="button" class="il" data-lang="en">EN</button></div></div><div class="intro-stage"><div class="intro-halo"><span class="intro-orbit intro-orbit-a" aria-hidden="true"></span><span class="intro-orbit intro-orbit-b" aria-hidden="true"></span><div class="intro-art" aria-hidden="true"></div><span class="intro-spark intro-spark-a" aria-hidden="true"></span><span class="intro-spark intro-spark-b" aria-hidden="true"></span></div><div class="intro-copy" aria-live="polite"><div class="intro-kicker"></div><h2 class="intro-title"></h2><p class="intro-text"></p></div></div><div class="intro-step"></div><div class="intro-dots"></div><div class="intro-acts"><button type="button" class="btn intro-next"></button><button type="button" class="intro-prev"></button></div>'
     D.body.appendChild(root)
     const dots=root.querySelector('.intro-dots'); SLIDES.forEach((_,i)=>{const b=D.createElement('button');b.type='button';b.className='intro-dot';b.onclick=()=>go(i);dots.appendChild(b)})
     root.querySelector('.intro-next').onclick=()=>go(idx+1)
